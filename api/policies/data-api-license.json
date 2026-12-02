@@ -1,0 +1,68 @@
+{
+  "mode": "renalshield-policy-index-v1",
+  "updated": "2026-12-01",
+  "policy": {
+    "slug": "data-api-license",
+    "path": "/data-api-license",
+    "title": "Data and API License Terms",
+    "status": "manual-contract-only",
+    "summary": "Rules for structured food-risk, cookbook XREF, and evidence metadata access."
+  },
+  "sources": [
+    {
+      "name": "Groq data handling",
+      "href": "https://console.groq.com/docs/your-data",
+      "use": "External photo recognition processing and retention."
+    },
+    {
+      "name": "Stripe Checkout",
+      "href": "https://docs.stripe.com/payments/checkout",
+      "use": "Checkout and payment-session launch gate."
+    },
+    {
+      "name": "Stripe Billing subscriptions",
+      "href": "https://docs.stripe.com/billing/subscriptions/overview",
+      "use": "Subscription lifecycle, cancellation, failed-payment, and entitlement gate."
+    },
+    {
+      "name": "Stripe Tax",
+      "href": "https://docs.stripe.com/tax",
+      "use": "Tax setup before any paid subscription, service, or data/API license."
+    },
+    {
+      "name": "Stripe restricted businesses",
+      "href": "https://stripe.com/legal/restricted-businesses",
+      "use": "Medical, regulated-product, and high-risk business model screening."
+    },
+    {
+      "name": "FDA device software functions",
+      "href": "https://www.fda.gov/medical-devices/digital-health-center-excellence/device-software-functions-including-mobile-medical-applications",
+      "use": "Software-function boundary between education, clinical decision support, and regulated device claims."
+    },
+    {
+      "name": "NIDDK hemodialysis eating and nutrition",
+      "href": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis/eating-nutrition",
+      "use": "Patient-education baseline and renal-dietitian review cue."
+    },
+    {
+      "name": "HHS HIPAA covered entities and business associates",
+      "href": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html",
+      "use": "HIPAA/BAA scope question for professional, clinic, and organization use."
+    },
+    {
+      "name": "FTC privacy and security guidance",
+      "href": "https://www.ftc.gov/business-guidance/privacy-security",
+      "use": "Privacy/security program and consumer-facing data handling baseline."
+    },
+    {
+      "name": "U.S. Copyright Office",
+      "href": "https://www.copyright.gov/what-is-copyright/",
+      "use": "Copyright and license boundary for app text, UI, data, and images."
+    },
+    {
+      "name": "U.S. Copyright Office AI",
+      "href": "https://www.copyright.gov/ai/",
+      "use": "AI-assisted content provenance and registration-risk tracking."
+    }
+  ]
+}
