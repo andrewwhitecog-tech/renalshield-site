@@ -1,0 +1,8 @@
+    .release-banner{margin:1rem 0;padding:1rem;border:1px solid rgba(71,226,211,.38);border-radius:18px;background:linear-gradient(145deg,rgba(4,47,54,.78),rgba(8,27,39,.9))}
+    .release-meta{display:flex;gap:.55rem;flex-wrap:wrap;margin:.8rem 0 0}
+    .release-meta span{padding:.35rem .58rem;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:#d9fbf6;font-size:.78rem}
+    .registry{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem;margin:1rem 0}
+    .registry article{padding:.8rem;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(3,23,31,.7)}
+    .registry b{display:block;color:#f6ffff;letter-spacing:.02em}
+    .registry small{color:#a9c8c7}
+    .gate-note{padding:.8rem 1rem;border-left:4px solid #e5bd69;background:rgba(79,56,11,.26)}

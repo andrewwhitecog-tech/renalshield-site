@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bring This to the Kidney Team — Appointment Question Sheet — RenalShield</title>
+<meta name="description" content="An organized, printable appointment question sheet and action tracker for nephrology visits, dialysis rounds, transplant evaluations, and social worker meetings.">
+<meta name="theme-color" content="#071e2d">
+<link rel="canonical" href="https://www.renalshield.com/questions">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/questions.css">
+<script src="/static/questions.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#questions-container">Skip to appointment questions</a>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="RenalShield home"><span>R</span>RenalShield</a>
+  <div class="nav-links">
+    <a class="back" href="/resources">Patient help directory</a>
+    <a class="back" href="/research-desk">Research desk</a>
+    <a class="back" href="/">Food screener</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Clinic & Transplant Preparation</p>
+      <h1>Bring this to the<br><em>kidney team.</em></h1>
+      <p class="lede">Appointments are short and emotionally intense. Select the questions that matter most to your daily life, add your own notes, and print or save an ink-friendly summary for your doctor, transplant team, or social worker.</p>
+      <div class="hero-actions">
+        <button type="button" class="button" id="btn-print">Print / Save Worksheet (PDF)</button>
+        <button type="button" class="button ghost" id="btn-select-all">Select all questions</button>
+        <button type="button" class="button ghost" id="btn-clear">Clear selections</button>
+      </div>
+    </div>
+    <div class="signal" aria-hidden="true"><span></span><i></i><b></b></div>
+  </section>
+
+  <section class="boundary" aria-label="Clinical boundary">
+    <strong>Educational questions, not medical orders.</strong>
+    <p>These prompts help patients and care partners explore options with licensed clinicians. RenalShield does not prescribe drugs, set clinical limits, or alter treatment plans. Always defer diagnosis, medicine changes, and dialysis prescriptions to your care team.</p>
+  </section>
+
+  <form id="questions-form">
+    <div id="questions-container" class="domains">
+
+      <!-- DOMAIN 1: NEPHROLOGY & DIALYSIS -->
+      <section class="domain-card" aria-labelledby="domain-1-title">
+        <div class="domain-head">
+          <p class="num">DOMAIN 01</p>
+          <h2 id="domain-1-title">Nephrology & Dialysis Visit</h2>
+          <p class="domain-sub">Questions focusing on daily treatment burden, recovery time, symptoms, and newer modalities.</p>
+        </div>
+        <div class="question-list">
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d1_q1" checked>
+            <span class="q-text">
+              <strong>Assessing daily burden:</strong> What is most limiting my day-to-day life now, and which potentially correctable causes should we assess: recovery time, post-dialysis fatigue, cramping, itching, or sleep disruption?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d1_q2">
+            <span class="q-text">
+              <strong>High-volume hemodiafiltration (HDF):</strong> Is our clinic or health system offering high-volume hemodiafiltration? Would my vascular access and clinical situation permit it? What does current trial evidence (such as the CONVINCE study) say about its benefit and burden for someone in my situation?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d1_q3">
+            <span class="q-text">
+              <strong>Home dialysis modality visit:</strong> Can I schedule a formal home hemodialysis (HHD) or peritoneal dialysis (PD) modality education visit? What are the realistic space, plumbing, caregiver support, and training backup requirements for my home?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d1_q4">
+            <span class="q-text">
+              <strong>Symptom management & newer therapies:</strong> Are my anemia, phosphate control, itching, or catheter-related infection concerns being adequately managed? Would any newer option add value over what I already receive, and what are their specific risks, laboratory monitoring, and insurance coverage?
+            </span>
+          </label>
+        </div>
+        <div class="notes-field">
+          <label for="notes-domain-1">Personal notes for nephrologist / dialysis rounds:</label>
+          <textarea id="notes-domain-1" rows="2" placeholder="e.g. Washout takes 4 hours after treatment; severe calf cramps during last 30 minutes..."></textarea>
+        </div>
+      </section>
+
+      <!-- DOMAIN 2: TRANSPLANT TEAM -->
+      <section class="domain-card" aria-labelledby="domain-2-title">
+        <div class="domain-head">
+          <p class="num">DOMAIN 02</p>
+          <h2 id="domain-2-title">Transplant Team & Evaluation</h2>
+          <p class="domain-sub">Questions clarifying waitlist status, medical barriers, and living donation pathways.</p>
+        </div>
+        <div class="question-list">
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d2_q1" checked>
+            <span class="q-text">
+              <strong>Current waitlist status & barriers:</strong> What is my exact referral, evaluation, or active waitlist status today? What specific barriers, pending consultations, or clinical tests remain before listing?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d2_q2">
+            <span class="q-text">
+              <strong>Second center evaluation:</strong> Should I obtain an evaluation at another transplant center? How do center wait times, organ offer practices, and insurance network coverage compare across regional programs?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d2_q3">
+            <span class="q-text">
+              <strong>Incompatible living donors & paired exchange:</strong> If a living donor is incompatible with me by blood type or antibodies, which paired-exchange programs (such as the National Kidney Registry) does this center participate in? What donor financial protections (such as NLDAC travel/wage assistance) are available before expenses occur?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d2_q4">
+            <span class="q-text">
+              <strong>Sensitization & antibody management:</strong> Do sensitization, antibody titers, or previous treatments affect which donor offers are viable for me? What desensitization protocols or research pathways exist alongside standard listing?
+            </span>
+          </label>
+        </div>
+        <div class="notes-field">
+          <label for="notes-domain-2">Personal notes for transplant coordinator:</label>
+          <textarea id="notes-domain-2" rows="2" placeholder="e.g. Need update on cardiac clearance from July; ask coordinator about NKR paired donor voucher..."></textarea>
+        </div>
+      </section>
+
+      <!-- DOMAIN 3: CLINICAL TRIALS -->
+      <section class="domain-card" aria-labelledby="domain-3-title">
+        <div class="domain-head">
+          <p class="num">DOMAIN 03</p>
+          <h2 id="domain-3-title">Before Considering Any Clinical Trial</h2>
+          <p class="domain-sub">Essential questions to ask before enrolling in experimental studies or clinical trials.</p>
+        </div>
+        <div class="question-list">
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d3_q1">
+            <span class="q-text">
+              <strong>Site-level recruitment check:</strong> Is this specific local facility actively enrolling patients today, and which inclusion or exclusion criteria require formal clinical verification?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d3_q2">
+            <span class="q-text">
+              <strong>Demonstrated evidence & comparison:</strong> What has actually been demonstrated in human trials so far, for how many patients, over what duration, and compared with standard care?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d3_q3">
+            <span class="q-text">
+              <strong>Randomization & failure protocols:</strong> What are the alternatives, randomization probabilities, and potential harms? What medical protocol is followed if the experimental intervention fails or causes side effects?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d3_q4">
+            <span class="q-text">
+              <strong>Financial coverage & obligations:</strong> Who pays for routine care, study medications, diagnostic tests, travel, lodging, and medical care if complications arise? What insurance coordination is required?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d3_q5">
+            <span class="q-text">
+              <strong>Transplant impact & consent review:</strong> What visit frequency and long-term commitments are required? Could participation or antibodies developed during the study affect future transplant eligibility? Can I review the consent document with my primary nephrologist before deciding?
+            </span>
+          </label>
+        </div>
+        <div class="notes-field">
+          <label for="notes-domain-3">Personal notes for trial coordinator:</label>
+          <textarea id="notes-domain-3" rows="2" placeholder="e.g. Ask for written copy of informed consent; verify whether study procedures require weekday visits..."></textarea>
+        </div>
+      </section>
+
+      <!-- DOMAIN 4: SOCIAL WORKER & BENEFITS -->
+      <section class="domain-card" aria-labelledby="domain-4-title">
+        <div class="domain-head">
+          <p class="num">DOMAIN 04</p>
+          <h2 id="domain-4-title">Social Worker & Benefits Counselor</h2>
+          <p class="domain-sub">Questions covering insurance premium aid, emergency grants, transportation, and peer support.</p>
+        </div>
+        <div class="question-list">
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d4_q1" checked>
+            <span class="q-text">
+              <strong>Premium & grant assistance:</strong> Can we review my eligibility for the AKF Health Insurance Premium Program (HIPP), AKF Safety Net Grants, and state kidney assistance programs?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d4_q2">
+            <span class="q-text">
+              <strong>Transportation & peer support:</strong> What medical transit, paratransit, or community ride programs are available for my clinic schedule? Can you help connect me with NKF PEERS for patient-to-patient support?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d4_q3">
+            <span class="q-text">
+              <strong>Paperwork renewals & deadlines:</strong> What annual paperwork, recertifications, or benefit renewal dates are coming up, and what documents do I need to prepare?
+            </span>
+          </label>
+        </div>
+        <div class="notes-field">
+          <label for="notes-domain-4">Personal notes for social worker:</label>
+          <textarea id="notes-domain-4" rows="2" placeholder="e.g. Need AKF HIPP renewal checklist; transit van arriving 45 minutes late on Mondays..."></textarea>
+        </div>
+      </section>
+
+      <!-- DOMAIN 5: SUPPLEMENTS, BOTANICALS & ALTERNATIVE THERAPIES -->
+      <section class="domain-card" aria-labelledby="domain-5-title">
+        <div class="domain-head">
+          <p class="num">DOMAIN 05</p>
+          <h2 id="domain-5-title">Supplements, Botanicals & Alternative Therapies</h2>
+          <p class="domain-sub">Questions reviewing safety, drug-herb interactions, and complementary healing modalities.</p>
+        </div>
+        <div class="question-list">
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d5_q1">
+            <span class="q-text">
+              <strong>Herbal & supplement safety audit:</strong> Can we review every tea, herbal tincture, and supplement I consume against my latest electrolyte panel to screen for hidden potassium, heavy metals, or known nephrotoxic risks (such as aristolochic acid in unstandardized root decoctions)?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d5_q2">
+            <span class="q-text">
+              <strong>Cannabinoids & enzyme interactions:</strong> If I use or consider non-intoxicating Green Tier CBD (for uremic pruritus, restless legs, or sleep), will its inhibition of CYP3A4/CYP2C19 enzymes interfere with my blood pressure medications, blood thinners (warfarin), or transplant immunosuppressants (tacrolimus/cyclosporine)?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d5_q3">
+            <span class="q-text">
+              <strong>Hyperbaric oxygen therapy (HBOT):</strong> If I have chronic non-healing wounds, peripheral ischemia, or calciphylaxis, would an approved course of hyperbaric oxygen therapy be safe and clinically indicated, and what antioxidant support is needed to avoid oxidative stress?
+            </span>
+          </label>
+
+          <label class="q-item">
+            <input type="checkbox" name="q" value="d5_q4">
+            <span class="q-text">
+              <strong>Kidney regeneration & trial realities:</strong> How do emerging breakthroughs (such as xenotransplantation trials, the implantable bioartificial kidney, or cell-free exosome therapies) relate to my specific stage of kidney disease, and what verified clinical criteria would I need to meet?
+            </span>
+          </label>
+        </div>
+        <div class="notes-field">
+          <label for="notes-domain-5">Personal notes for nephrologist / dietitian:</label>
+          <textarea id="notes-domain-5" rows="2" placeholder="e.g. Bring ingredient label of evening herbal tea; ask dietitian about topical CBD balm for itching..."></textarea>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ACTION TRACKER TABLE -->
+    <section class="action-tracker" aria-labelledby="tracker-title">
+      <div class="tracker-head">
+        <div>
+          <p class="eyebrow">Agreed Next Steps</p>
+          <h2 id="tracker-title">Action Accountability Table</h2>
+        </div>
+        <button type="button" class="small-button" id="btn-add-row">+ Add action step</button>
+      </div>
+      <p class="tracker-desc">Write down agreed commitments before leaving the clinic so nothing slips through the cracks.</p>
+      
+      <div class="table-wrap">
+        <table id="actions-table">
+          <thead>
+            <tr>
+              <th scope="col">Agreed Action</th>
+              <th scope="col">Person Responsible</th>
+              <th scope="col">Target Due Date</th>
+              <th scope="col">Status / Outcome</th>
+              <th scope="col" class="action-col">Remove</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" placeholder="e.g. Order ferritin & TSAT lab panel" aria-label="Action 1"></td>
+              <td><input type="text" placeholder="Dr. Nephrologist" aria-label="Responsible 1"></td>
+              <td><input type="text" placeholder="Next Monday" aria-label="Due date 1"></td>
+              <td><input type="text" placeholder="Pending lab order" aria-label="Status 1"></td>
+              <td class="action-col"><button type="button" class="btn-remove" aria-label="Remove row">x</button></td>
+            </tr>
+            <tr>
+              <td><input type="text" placeholder="e.g. Submit AKF HIPP application packet" aria-label="Action 2"></td>
+              <td><input type="text" placeholder="Clinic Social Worker" aria-label="Responsible 2"></td>
+              <td><input type="text" placeholder="By Oct 15" aria-label="Due date 2"></td>
+              <td><input type="text" placeholder="Income docs provided" aria-label="Status 2"></td>
+              <td class="action-col"><button type="button" class="btn-remove" aria-label="Remove row">x</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRINT SECTION -->
+    <div class="bottom-actions">
+      <button type="button" class="button" id="btn-print-bottom">Print / Save Worksheet (PDF)</button>
+      <a class="button ghost" href="/resources">View patient help directory</a>
+      <a class="button ghost" href="/">Back to food screener</a>
+    </div>
+  </form>
+
+  <aside class="boundary">
+    <strong>Zero Data Transmission</strong>
+    <p>All checkboxes, notes, and action rows you enter remain strictly inside your browser. Nothing is sent to any server. When you print or save to PDF, your browser renders the document directly.</p>
+  </aside>
+
+  <footer>
+    <span>RenalShield Clinic & Transplant Preparation.</span>
+    <span>Educational question sheet, not medical orders or treatment plans.</span>
+  </footer>
+</main>
+<script src="/static/static-api.js" defer></script>
+</body>
+</html>

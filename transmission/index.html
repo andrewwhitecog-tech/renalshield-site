@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chairside Transmission — RenalShield</title>
+<meta name="description" content="Comfort media for a long session in the chair. Music and ambience, shaped as an arc across the day.">
+<link rel="canonical" href="https://www.renalshield.com/chairside">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.renalshield.com/chairside#webpage","url":"https://www.renalshield.com/chairside","name":"Chairside Transmission — RenalShield","description":"Comfort media for a long session in the chair. Music and ambience, shaped as an arc across the day.","isPartOf":{"@id":"https://www.renalshield.com/#website"},"publisher":{"@id":"https://www.renalshield.com/#organization"}}</script>
+<link rel="stylesheet" href="/static/chairside/chairside.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-nav">
+      <a href="/" class="back-link">← RenalShield</a>
+      <span class="kicker">RenalShield × IDR</span>
+    </div>
+    <h1>Chairside Transmission</h1>
+    <p class="lede">Something to sit with while the hours pass. Built for the real day — shaped as an arc across setup, the deep middle, and unhooking, so time has a shape instead of just dragging.</p>
+  </header>
+
+  <!-- Duration Selector -->
+  <section class="duration-panel" aria-label="Session Duration Target">
+    <div class="duration-header">
+      <span class="duration-label">Planned Session Arc</span>
+      <span class="duration-note" id="durationNote">7 hours (standard clinic / nocturnal + setup)</span>
+    </div>
+    <div class="duration-buttons" role="radiogroup" aria-label="Select session hours">
+      <button type="button" class="duration-btn" data-hours="4" role="radio" aria-checked="false">4h</button>
+      <button type="button" class="duration-btn" data-hours="5" role="radio" aria-checked="false">5h</button>
+      <button type="button" class="duration-btn" data-hours="6" role="radio" aria-checked="false">6h</button>
+      <button type="button" class="duration-btn active" data-hours="7" role="radio" aria-checked="true">7h</button>
+    </div>
+  </section>
+
+  <!-- Circadian Session Arc & Player Stage -->
+  <main class="stage" aria-label="Audio player and session progress">
+    <div class="arc-container">
+      <svg class="session-arc-svg" viewBox="0 0 280 280" role="img" aria-label="Session progress arc dial">
+        <circle class="arc-bg" cx="140" cy="140" r="116" />
+        <circle class="arc-phase-split split-arrival" cx="140" cy="140" r="116" />
+        <circle class="arc-phase-split split-middle" cx="140" cy="140" r="116" />
+        <circle class="arc-phase-split split-departure" cx="140" cy="140" r="116" />
+        <circle class="arc-progress" id="arcProgress" cx="140" cy="140" r="116" />
+      </svg>
+      <div class="arc-center-text">
+        <span class="arc-phase-chip" id="phaseChip">Phase 1 · Arrival</span>
+        <div class="arc-timer" id="arcTimer">00:00:00</div>
+        <div class="arc-remaining" id="arcRemaining">Ready to begin</div>
+      </div>
+    </div>
+
+    <div class="stage-info">
+      <p class="phase-name" id="phaseName">Arrival</p>
+      <p class="phase-note" id="phaseNote">Getting settled. Low and steady — no rush.</p>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="play" class="primary-btn">Start Session</button>
+      <button type="button" id="skip" class="ghost">Next track</button>
+      <button type="button" id="dim" class="ghost">Dim screen</button>
+      <button type="button" id="hollis" class="ghost" aria-label="Hollis narration" aria-pressed="false">Hollis: off</button>
+    </div>
+
+    <p class="now" id="now">Ready when you are.</p>
+    <p class="phase-note page-u01" id="hollisNote">Hollis has done the time too — he'll say a few words when each part begins, then get out of the way.</p>
+  </main>
+
+  <!-- Phase Chapters -->
+  <div class="phases" id="phases" aria-label="Session Chapters"></div>
+
+  <!-- Chairside Care Kit & Thirst Tamers -->
+  <section class="care-kit-section" aria-labelledby="careKitTitle">
+    <div class="care-kit-banner">
+      <img src="/static/chairside/chairside_care_kit.jpg" alt="Dialysis chairside care companion kit with comfortable throw, earbuds, and hydrating thirst tamers" class="care-kit-img" width="800" height="450" loading="lazy">
+      <div class="care-kit-overlay">
+        <span class="care-kit-chip">Patient-Crafted Guide</span>
+        <h2 id="careKitTitle">The Chairside Care Kit &amp; Thirst Tamers</h2>
+        <p>Tactile strategies for the 4-to-7-hour haul. When water is restricted and energy dips, these non-liquid hacks keep you comfortable.</p>
+      </div>
+    </div>
+
+    <div class="kit-grid">
+      <!-- Card 1: 0-Fluid Hacks -->
+      <article class="kit-card">
+        <div class="kit-badge">0-Fluid Hacks</div>
+        <h3>Mouth &amp; Thirst Tamers</h3>
+        <p class="kit-desc">Quench dry mouth without adding milliliters to your interdialytic fluid limit.</p>
+        <ul class="kit-list">
+          <li><strong>Frozen Sour Grapes:</strong> Keep 2–3 seedless red or green grapes frozen solid. Sub-zero cold numbs palate nerve endings; natural malic acid triggers instant saliva flow with negligible liquid.</li>
+          <li><strong>Tart Lemon Spritz:</strong> A single fresh lemon wedge rubbed gently on gums or a mist of cold lemon water directly on the tongue satisfies thirst receptors fast.</li>
+          <li><strong>Sugar-Free Sour Mints:</strong> Zero-phosphate, sugar-free citrus or spearmint drops stimulate salivary glands for 20+ minutes in the chair.</li>
+          <li><strong>Chilled Cucumber Rounds:</strong> Crisp, cold cucumber slices (peeled to eliminate excess potassium) provide satisfying mechanical hydration.</li>
+        </ul>
+      </article>
+
+      <!-- Card 2: Safe Chairside Crunch -->
+      <article class="kit-card">
+        <div class="kit-badge">Safe Crunch</div>
+        <h3>Low-Sodium Chairside Snacks</h3>
+        <p class="kit-desc">Breaking up the monotony with satisfying crunch—without sodium or potassium chloride.</p>
+        <ul class="kit-list">
+          <li><strong>Herb-Dusted Air Popcorn:</strong> Air-popped corn tossed in smoked paprika, garlic powder, and dried thyme. Zero salt substitute, 5 mg sodium per 3-cup bag.</li>
+          <li><strong>Puffed Rice &amp; Dill Crisps:</strong> Low-sodium rice cakes with a thin spread of cream cheese and fresh chopped dill. Light, savory, and clean.</li>
+          <li><strong>Cold Apple Matchsticks:</strong> Crisp honeycrisp slices tossed in a few drops of lemon juice to prevent browning. Safe portioned fruit crunch.</li>
+        </ul>
+      </article>
+
+      <!-- Card 3: Post-Dialysis Recovery -->
+      <article class="kit-card">
+        <div class="kit-badge">Washout Recovery</div>
+        <h3>Post-Treatment Recovery Box</h3>
+        <p class="kit-desc">Dialysis filters out amino acids along with waste. Have clean protein waiting in your clinic bag cooler for the ride home.</p>
+        <ul class="kit-list">
+          <li><strong>Chilled Sage Chicken Slices:</strong> Pre-cooked cutlet from MasterCook Wave 096. 340 mg K, 210 mg organic P, 95 mg Na. Restores protein without heavy sodium.</li>
+          <li><strong>Parsley Turkey Meatballs:</strong> Bite-sized, tender whole turkey breast patties seasoned with garlic and Italian parsley. Zero sodium phosphate preservatives.</li>
+          <li><strong>Hard-Boiled Egg Whites:</strong> Pure albumin protein with zero yolk phosphorus, dusted with cracked black pepper and sweet paprika.</li>
+        </ul>
+        <div class="kit-link-box">
+          <a class="kit-link" href="https://northstarprime.net/ckd-kitchen/" target="_blank" rel="noopener">Browse 200+ MasterCook Recipes on NorthStar Kitchen &rarr;</a>
+          <a class="kit-link" href="https://northstarprime.net/static/downloads/Digital_MasterCook_Book_Freeware_v09.pdf" target="_blank" rel="noopener" download>Download Free 215-Page MasterCook PDF &rarr;</a>
+          <a class="kit-link" href="https://northstarprime.net/ckd-kitchen/chairside-pocket-guide.html" target="_blank" rel="noopener">Print Dialysis Clinic Bag Pocket Guide &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+
+  <footer class="chairside-footer">
+    <p class="note">
+      <strong>This is comfort media, not treatment.</strong> It is here for company and quiet —
+      it does nothing medical and makes no health claims. Anything about your care belongs with
+      your care team. Music and ambience from <a href="https://northstarprime.net" target="_blank" rel="noopener">IDR Records</a>.
+    </p>
+  </footer>
+</div>
+
+<audio id="audio" preload="none"></audio>
+<audio id="hollisAudio" preload="none"></audio>
+
+<script src="/static/chairside/chairside.js"></script>
+<script src="/static/static-api.js" defer></script>
+</body>
+</html>

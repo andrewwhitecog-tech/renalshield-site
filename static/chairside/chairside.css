@@ -1,0 +1,569 @@
+:root {
+  --bg: #0b0e14;
+  --panel: #141a24;
+  --panel-elevated: #1a2230;
+  --edge: #243044;
+  --edge-highlight: #374762;
+  --ink: #e9eef7;
+  --soft: #a9b6cc;
+  --accent: #7fd4c1;
+  --accent-glow: rgba(127, 212, 193, 0.25);
+  --warm: #ffb877;
+  --warm-glow: rgba(255, 184, 119, 0.2);
+  --tap: 88px; /* one-handed accessibility: large tactile touch targets */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 20px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: 0 0 env(safe-area-inset-bottom);
+  transition: filter 0.8s ease;
+}
+
+body.dim {
+  filter: brightness(0.35);
+}
+
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+/* Header & Nav */
+header {
+  padding: 12px 0 16px;
+}
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.back-link {
+  color: var(--soft);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(36, 48, 68, 0.4);
+  transition: color 0.2s, background 0.2s;
+}
+
+.back-link:hover, .back-link:focus-visible {
+  color: var(--ink);
+  background: var(--edge);
+}
+
+.kicker {
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 46px);
+  line-height: 1.15;
+  margin: 0.2em 0 0.15em;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  color: var(--soft);
+  font-size: 19px;
+  max-width: 58ch;
+  margin: 0 0 16px;
+}
+
+/* Duration Selector Panel */
+.duration-panel {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin: 16px 0 24px;
+}
+
+.duration-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.duration-label {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.duration-note {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.duration-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.duration-btn {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--edge);
+  border-radius: 14px;
+  min-height: 52px;
+  min-width: 0;
+  padding: 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all 0.2s ease;
+}
+
+@media (max-width: 480px) {
+  .duration-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.duration-btn:hover {
+  border-color: var(--edge-highlight);
+  background: rgba(36, 48, 68, 0.3);
+}
+
+.duration-btn.active, .duration-btn[aria-checked="true"] {
+  border-color: var(--accent);
+  background: rgba(127, 212, 193, 0.15);
+  color: var(--accent);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+/* Stage & Circadian Arc Dial */
+.stage {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  padding: 28px 24px;
+  margin: 24px 0;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.arc-container {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 8px auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.session-arc-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* Start at 12 o'clock */
+}
+
+.arc-bg {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 12;
+  opacity: 0.5;
+}
+
+.arc-phase-split {
+  fill: none;
+  stroke-width: 12;
+}
+
+.arc-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 12;
+  stroke-linecap: round;
+  /* Circumference = 2 * PI * 116 ≈ 728.85 */
+  stroke-dasharray: 728.85;
+  stroke-dashoffset: 728.85;
+  transition: stroke-dashoffset 0.6s ease;
+  filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+.arc-center-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  padding: 20px;
+}
+
+.arc-phase-chip {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.arc-timer {
+  font-size: 32px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  line-height: 1.1;
+  margin: 4px 0;
+}
+
+.arc-remaining {
+  font-size: 14px;
+  color: var(--soft);
+  font-weight: 500;
+}
+
+.stage-info {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.phase-name {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.phase-note {
+  color: var(--soft);
+  font-size: 17px;
+  margin: 0;
+}
+
+.now {
+  color: var(--warm);
+  font-size: 17px;
+  min-height: 1.6em;
+  margin-top: 16px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 18px;
+  min-height: var(--tap);
+  padding: 0 28px;
+  flex: 1 1 200px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
+}
+
+button.primary-btn {
+  color: var(--bg);
+  background: var(--accent);
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+button.primary-btn:hover {
+  background: #97e4d3;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--edge);
+}
+
+button.ghost:hover {
+  border-color: var(--edge-highlight);
+  background: rgba(36, 48, 68, 0.3);
+}
+
+button:focus-visible {
+  outline: 4px solid var(--warm);
+  outline-offset: 3px;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Phase Navigation Cards */
+.phases {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.phase-btn {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  border-radius: 18px;
+  min-height: var(--tap);
+  padding: 16px 20px;
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.phase-btn:hover {
+  border-color: var(--edge-highlight);
+}
+
+.phase-btn[aria-current="true"] {
+  border-color: var(--accent);
+  background: #172332;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--edge);
+  flex: 0 0 auto;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.phase-btn[aria-current="true"] .dot {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.phase-btn strong {
+  display: block;
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.phase-btn small {
+  display: block;
+  color: var(--soft);
+  font-weight: 500;
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+/* Care Kit & Thirst Tamers Section */
+.care-kit-section {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--edge);
+}
+
+.care-kit-banner {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--edge-highlight);
+  margin-bottom: 28px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.care-kit-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+}
+
+.care-kit-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(11, 14, 20, 0.96) 20%, rgba(11, 14, 20, 0.6) 70%, transparent);
+  padding: 32px 24px 20px;
+}
+
+.care-kit-chip {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.care-kit-overlay h2 {
+  font-size: clamp(22px, 4vw, 30px);
+  margin: 0 0 6px;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.care-kit-overlay p {
+  font-size: 15px;
+  color: var(--soft);
+  margin: 0;
+  max-width: 62ch;
+  line-height: 1.45;
+}
+
+.kit-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kit-card {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 24px;
+  transition: border-color 0.2s ease;
+}
+
+.kit-card:hover {
+  border-color: var(--edge-highlight);
+}
+
+.kit-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--warm);
+  background: rgba(255, 184, 119, 0.1);
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 184, 119, 0.25);
+  margin-bottom: 10px;
+}
+
+.kit-card h3 {
+  font-size: 21px;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.kit-desc {
+  font-size: 15px;
+  color: var(--soft);
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+.kit-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.kit-list li {
+  margin-bottom: 10px;
+}
+
+.kit-list li strong {
+  color: var(--accent);
+}
+
+.kit-link-box {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kit-link {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kit-link:hover {
+  text-decoration: underline;
+}
+
+/* Footer / Disclaimer */
+.chairside-footer {
+  margin-top: 36px;
+}
+
+.note {
+  color: var(--soft);
+  font-size: 16px;
+  border-top: 1px solid var(--edge);
+  padding-top: 20px;
+  line-height: 1.55;
+}
+
+.note strong {
+  color: var(--ink);
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: #97e4d3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .arc-progress, button, .phase-btn {
+    transition: none !important;
+  }
+}
+
+.page-u01 {
+  display: none;
+}
+

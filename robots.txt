@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /static/qr/
+
+Sitemap: https://www.renalshield.com/sitemap.xml

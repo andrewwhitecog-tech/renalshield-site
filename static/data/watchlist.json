@@ -1,0 +1,2419 @@
+{
+  "schema_version": 1,
+  "as_of_pacific": "2026-09-08",
+  "monitoring_service_active": false,
+  "items": [
+    {
+      "id": "NCT06878560",
+      "title": "Study to Evaluate the Safety and Efficacy of the 10 GE Xenokidney in Patients With ESRD",
+      "avenue": "xenotransplantation",
+      "evidence_level": "human_trial",
+      "access_status": "RECRUITING",
+      "country_scope": [
+        "United States"
+      ],
+      "registry_id": "NCT06878560",
+      "source_url": "https://clinicaltrials.gov/study/NCT06878560",
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT06878560",
+      "source_last_updated": "2026-03-27",
+      "verified_at_utc": "2026-09-09T05:21:36.867283+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "official_registry_get",
+      "eligibility_summary": "ESRD on HD at least six months; age 50\u201370, or age 40\u201349 with cPRA \u226599.9%; additional transplant-access, medical and location criteria.",
+      "limits": "50 estimated. Northwestern Chicago and NYU New York listed Recruiting. Lifetime follow-up and infection surveillance.",
+      "site_status_may_differ": true,
+      "contacts_locations": {
+        "centralContacts": [
+          {
+            "name": "United Therapeutics Global Medical Information",
+            "role": "CONTACT",
+            "phone": "919-485-8350",
+            "email": "clinicaltrials@unither.com"
+          }
+        ],
+        "locations": [
+          {
+            "facility": "Northwestern Memorial Hospital",
+            "status": "RECRUITING",
+            "city": "Chicago",
+            "state": "Illinois",
+            "zip": "60611",
+            "country": "United States",
+            "contacts": [
+              {
+                "name": "Michelle Callegari",
+                "role": "CONTACT",
+                "email": "michelle.callegari@northwestern.edu"
+              },
+              {
+                "name": "Satish N Nadig, MD, PhD, FACS",
+                "role": "PRINCIPAL_INVESTIGATOR"
+              }
+            ],
+            "geoPoint": {
+              "lat": 41.85003,
+              "lon": -87.65005
+            }
+          },
+          {
+            "facility": "New York University Langone Health",
+            "status": "RECRUITING",
+            "city": "New York",
+            "state": "New York",
+            "zip": "10016",
+            "country": "United States",
+            "contacts": [
+              {
+                "name": "Karen Khalil",
+                "role": "CONTACT",
+                "phone": "347-514-2758",
+                "email": "karen.khalil@nyulangone.org"
+              },
+              {
+                "name": "Robert A Montgomery, MD, DPhil",
+                "role": "PRINCIPAL_INVESTIGATOR"
+              }
+            ],
+            "geoPoint": {
+              "lat": 40.71427,
+              "lon": -74.00597
+            }
+          }
+        ]
+      },
+      "has_posted_results": false,
+      "raw_path": "sources\\NCT06878560.json",
+      "raw_sha256": "9f5302f75f2ee0ff96581f05f60eb9f5f40e4eeedd2a52e3b03a5ba246675953",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "NCT07508787",
+      "title": "A Study Comparing Siplizumab With Rabbit Anti-Thymocyte Globulin to Help the Body Accept a Kidney Transplant",
+      "avenue": "transplant induction",
+      "evidence_level": "human_trial",
+      "access_status": "RECRUITING",
+      "country_scope": [
+        "United States"
+      ],
+      "registry_id": "NCT07508787",
+      "source_url": "https://clinicaltrials.gov/study/NCT07508787",
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT07508787",
+      "source_last_updated": "2026-09-02",
+      "verified_at_utc": "2026-09-09T05:21:36.867283+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "official_registry_get",
+      "eligibility_summary": "Kidney recipients age 18\u201370, specified living/deceased donor conditions, no prohibited sensitization or infection features.",
+      "limits": "120 estimated. UC Davis is Not yet recruiting even though overall study is Recruiting. Standard anti-rejection medicines continue.",
+      "site_status_may_differ": true,
+      "contacts_locations": {
+        "locations": [
+          {
+            "facility": "UC Davis Medical Center",
+            "status": "NOT_YET_RECRUITING",
+            "city": "Sacramento",
+            "state": "California",
+            "zip": "95817",
+            "country": "United States",
+            "contacts": [
+              {
+                "name": "Timothy Huynh, Clinical Research Coordinator",
+                "role": "CONTACT",
+                "phone": "916-703-4471",
+                "email": "ttihuynh@health.ucdavis.edu"
+              }
+            ],
+            "geoPoint": {
+              "lat": 38.58157,
+              "lon": -121.4944
+            }
+          },
+          {
+            "facility": "Tampa General Hospital",
+            "status": "RECRUITING",
+            "city": "Tampa",
+            "state": "Florida",
+            "zip": "33606",
+            "country": "United States",
+            "contacts": [
+              {
+                "name": "Jennifer Schmidt, BSN, RN",
+                "role": "CONTACT",
+                "phone": "813-844-7041",
+                "email": "jenniferanilsen@tgh.org"
+              }
+            ],
+            "geoPoint": {
+              "lat": 27.94752,
+              "lon": -82.45843
+            }
+          },
+          {
+            "facility": "Emory University Hospital",
+            "status": "RECRUITING",
+            "city": "Atlanta",
+            "state": "Georgia",
+            "zip": "30322",
+            "country": "United States",
+            "contacts": [
+              {
+                "name": "Emily Temponi, Study Coordinator",
+                "role": "CONTACT",
+                "phone": "404-712-1114",
+                "email": "emily.k.temponi@emory.edu"
+              }
+            ],
+            "geoPoint": {
+              "lat": 33.749,
+              "lon": -84.38798
+            }
+          },
+          {
+            "facility": "University of Michigan - Michigan Medicine",
+            "status": "RECRUITING",
+            "city": "Ann Arbor",
+            "state": "Michigan",
+            "zip": "48109",
+            "country": "United States",
+            "contacts": [
+              {
+                "name": "Nerissa Reister, Clinical Research Coordinator",
+                "role": "CONTACT",
+                "phone": "734-763-5718",
+                "email": "naflow@med.umich.edu"
+              }
+            ],
+            "geoPoint": {
+              "lat": 42.27756,
+              "lon": -83.74088
+            }
+          },
+          {
+            "facility": "Cooperman Barnabus Medical Center",
+            "status": "RECRUITING",
+            "city": "Livingston",
+            "state": "New Jersey",
+            "zip": "07039",
+            "country": "United States",
+            "contacts": [
+              {
+                "name": "Jayrol Mock, APN",
+                "role": "CONTACT",
+                "phone": "973-322-2339",
+                "email": "Jayrol.Mock2@rwjbh.org"
+              }
+            ],
+            "geoPoint": {
+              "lat": 40.79593,
+              "lon": -74.31487
+            }
+          },
+          {
+            "facility": "University of Texas Southwestern Medical Center",
+            "status": "RECRUITING",
+            "city": "Dallas",
+            "state": "Texas",
+            "zip": "75390",
+            "country": "United States",
+            "contacts": [
+              {
+                "name": "David Wojciechowski, DO",
+                "role": "CONTACT",
+                "phone": "214-645-7846",
+                "email": "David.Wojciechowski@UTSouthwestern.edu"
+              }
+            ],
+            "geoPoint": {
+              "lat": 32.78306,
+              "lon": -96.80667
+            }
+          },
+          {
+            "facility": "University of Washington Medical Center",
+            "status": "RECRUITING",
+            "city": "Seattle",
+            "state": "Washington",
+            "zip": "98195",
+            "country": "United States",
+            "contacts": [
+              {
+                "name": "Belinda Pan, Research Coordinator",
+                "role": "CONTACT",
+                "phone": "206-598-1562",
+                "email": "bcpan@uw.edu"
+              }
+            ],
+            "geoPoint": {
+              "lat": 47.60621,
+              "lon": -122.33207
+            }
+          }
+        ]
+      },
+      "has_posted_results": false,
+      "raw_path": "sources\\NCT07508787.json",
+      "raw_sha256": "2a3cb5a4961c1842062490d6987eced6da03985c343c1afc370133f2225b0d9b",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "NCT06972069",
+      "title": "Tolerance Through Mixed Chimerism (Sip-Tego)",
+      "avenue": "transplant tolerance",
+      "evidence_level": "human_trial",
+      "access_status": "RECRUITING",
+      "country_scope": [
+        "United States"
+      ],
+      "registry_id": "NCT06972069",
+      "source_url": "https://clinicaltrials.gov/study/NCT06972069",
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT06972069",
+      "source_last_updated": "2026-07-22",
+      "verified_at_utc": "2026-09-09T05:22:02.373235+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "official_registry_get",
+      "eligibility_summary": "Adult stage V/ESRD living-donor candidates age 18\u201365 meeting sensitization and intensive protocol criteria.",
+      "limits": "Massachusetts General Hospital. Registry enrollment 12; narrative describes six treated recipients. Do not collapse donor/recipient design into twelve treated patients.",
+      "site_status_may_differ": true,
+      "contacts_locations": {
+        "centralContacts": [
+          {
+            "name": "Kerry Augusta, RN",
+            "role": "CONTACT",
+            "phone": "617-724-8570",
+            "email": "kaugusta@mgb.org"
+          }
+        ],
+        "overallOfficials": [
+          {
+            "name": "Tatsuo Kawai, MD PhD",
+            "affiliation": "Principal Investigator / Transplant Surgeon",
+            "role": "PRINCIPAL_INVESTIGATOR"
+          }
+        ],
+        "locations": [
+          {
+            "facility": "Massachusetts General Hospital",
+            "status": "RECRUITING",
+            "city": "Boston",
+            "state": "Massachusetts",
+            "zip": "02114",
+            "country": "United States",
+            "contacts": [
+              {
+                "name": "Kerry Augusta, RN",
+                "role": "CONTACT",
+                "phone": "617-724-8570",
+                "email": "kaugusta@mgh.harvard.edu"
+              },
+              {
+                "name": "Tatsuo Kawai, MD PhD",
+                "role": "PRINCIPAL_INVESTIGATOR"
+              }
+            ],
+            "geoPoint": {
+              "lat": 42.35843,
+              "lon": -71.05977
+            }
+          }
+        ]
+      },
+      "has_posted_results": false,
+      "raw_path": "sources\\NCT06972069.json",
+      "raw_sha256": "2b1212a4b5a2bc7d3527208dd08f0fd9fe3e0bf2d3829fb9171cc6cc67141ff7",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "NCT04803058",
+      "title": "A Study of TCD601 in the Induction of Tolerance in Renal Transplantation (PERSPECTIVE)",
+      "avenue": "transplant tolerance",
+      "evidence_level": "human_trial",
+      "access_status": "TERMINATED",
+      "country_scope": [
+        "South Korea",
+        "United States"
+      ],
+      "registry_id": "NCT04803058",
+      "source_url": "https://clinicaltrials.gov/study/NCT04803058",
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT04803058",
+      "source_last_updated": "2026-07-13",
+      "verified_at_utc": "2026-09-09T05:22:02.373235+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "official_registry_get",
+      "eligibility_summary": "Historical PERSPECTIVE TCD601 protocol.",
+      "limits": "Terminated; not an enrollment opportunity.",
+      "site_status_may_differ": true,
+      "contacts_locations": {
+        "overallOfficials": [
+          {
+            "name": "Tracy Killingsworth",
+            "affiliation": "Nefro Avillion",
+            "role": "STUDY_DIRECTOR"
+          }
+        ],
+        "locations": [
+          {
+            "facility": "Massachusetts General Hospital",
+            "city": "Boston",
+            "state": "Massachusetts",
+            "zip": "02114",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 42.35843,
+              "lon": -71.05977
+            }
+          },
+          {
+            "facility": "Mayo Clinic",
+            "city": "Rochester",
+            "state": "Minnesota",
+            "zip": "55905",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 44.02163,
+              "lon": -92.4699
+            }
+          },
+          {
+            "facility": "Samsung Medical University",
+            "city": "Seoul",
+            "country": "South Korea",
+            "geoPoint": {
+              "lat": 37.566,
+              "lon": 126.9784
+            }
+          }
+        ]
+      },
+      "has_posted_results": false,
+      "raw_path": "sources\\NCT04803058.json",
+      "raw_sha256": "7d4eed165cc6472b80bb329c07803693b056496e3b7f10bb482c3f302eaddcdc",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "NCT04803006",
+      "title": "A Study of TCD601 in the Induction of Tolerance in Renal Transplantation (PANORAMA)",
+      "avenue": "transplant tolerance",
+      "evidence_level": "human_trial",
+      "access_status": "TERMINATED",
+      "country_scope": [
+        "United States"
+      ],
+      "registry_id": "NCT04803006",
+      "source_url": "https://clinicaltrials.gov/study/NCT04803006",
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT04803006",
+      "source_last_updated": "2026-02-06",
+      "verified_at_utc": "2026-09-09T05:22:02.373235+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "official_registry_get",
+      "eligibility_summary": "Historical PANORAMA TCD601 protocol.",
+      "limits": "Terminated; not an enrollment opportunity.",
+      "site_status_may_differ": true,
+      "contacts_locations": {
+        "overallOfficials": [
+          {
+            "name": "Tracy Killingsworth",
+            "affiliation": "Nefro Avillion",
+            "role": "STUDY_DIRECTOR"
+          }
+        ],
+        "locations": [
+          {
+            "facility": "Columbia University Irving Medical Center",
+            "city": "New York",
+            "state": "New York",
+            "zip": "10032",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 40.71427,
+              "lon": -74.00597
+            }
+          }
+        ]
+      },
+      "has_posted_results": false,
+      "raw_path": "sources\\NCT04803006.json",
+      "raw_sha256": "fea65c101102105e54527a536f5f2f6dcac219175997b192d11b0feccd607103",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "NCT04935177",
+      "title": "Renal Function in Highly Sensitized Patients 1 Year After Desensitization With Imlifidase Prior to DD Kidney Tx",
+      "avenue": "desensitization",
+      "evidence_level": "human_trial",
+      "access_status": "COMPLETED",
+      "country_scope": [
+        "United States"
+      ],
+      "registry_id": "NCT04935177",
+      "source_url": "https://clinicaltrials.gov/study/NCT04935177",
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT04935177",
+      "source_last_updated": "2026-04-30",
+      "verified_at_utc": "2026-09-09T05:22:14.896051+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "official_registry_get",
+      "eligibility_summary": "Highly sensitized deceased-donor kidney transplant recipients.",
+      "limits": "ConfIdeS completed; no registry results posted in retrieved record. Regulatory application is a separate matter.",
+      "site_status_may_differ": true,
+      "contacts_locations": {
+        "overallOfficials": [
+          {
+            "name": "Clinical Operations",
+            "affiliation": "Hansa Biopharma AB",
+            "role": "STUDY_DIRECTOR"
+          }
+        ],
+        "locations": [
+          {
+            "facility": "University of Alabama at Birmingham (UAB) Hospital",
+            "city": "Birmingham",
+            "state": "Alabama",
+            "zip": "35249",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 33.52066,
+              "lon": -86.80249
+            }
+          },
+          {
+            "facility": "Banner Health - University Medical Center - Phoenix",
+            "city": "Phoenix",
+            "state": "Arizona",
+            "zip": "85006",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 33.44838,
+              "lon": -112.07404
+            }
+          },
+          {
+            "facility": "Mayo Clinic Phoenix",
+            "city": "Phoenix",
+            "state": "Arizona",
+            "zip": "85054",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 33.44838,
+              "lon": -112.07404
+            }
+          },
+          {
+            "facility": "Keck Hospital of University of Southern California (USC)",
+            "city": "Los Angeles",
+            "state": "California",
+            "zip": "90033",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.05223,
+              "lon": -118.24368
+            }
+          },
+          {
+            "facility": "Cedars-Sinai Medical Center",
+            "city": "Los Angeles",
+            "state": "California",
+            "zip": "90048",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.05223,
+              "lon": -118.24368
+            }
+          },
+          {
+            "facility": "Sutter Health - California Pacific Medical Center",
+            "city": "San Francisco",
+            "state": "California",
+            "zip": "94115",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 37.77493,
+              "lon": -122.41942
+            }
+          },
+          {
+            "facility": "University of California San Francisco (UCSF) Medical Center",
+            "city": "San Francisco",
+            "state": "California",
+            "zip": "94143-0780",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 37.77493,
+              "lon": -122.41942
+            }
+          },
+          {
+            "facility": "Georgetown Transplant Institute",
+            "city": "Washington D.C.",
+            "state": "District of Columbia",
+            "zip": "20007",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 38.89511,
+              "lon": -77.03637
+            }
+          },
+          {
+            "facility": "Northwestern University",
+            "city": "Chicago",
+            "state": "Illinois",
+            "zip": "60611",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 41.85003,
+              "lon": -87.65005
+            }
+          },
+          {
+            "facility": "University of Chicago Medical Center",
+            "city": "Chicago",
+            "state": "Illinois",
+            "zip": "60637",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 41.85003,
+              "lon": -87.65005
+            }
+          },
+          {
+            "facility": "University of Iowa Hospitals and Clinics",
+            "city": "Iowa City",
+            "state": "Iowa",
+            "zip": "52242",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 41.66113,
+              "lon": -91.53017
+            }
+          },
+          {
+            "facility": "John Hopkins Hospital",
+            "city": "Baltimore",
+            "state": "Maryland",
+            "zip": "21287",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 39.29038,
+              "lon": -76.61219
+            }
+          },
+          {
+            "facility": "Massachusetts General Hospital",
+            "city": "Boston",
+            "state": "Massachusetts",
+            "zip": "02114",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 42.35843,
+              "lon": -71.05977
+            }
+          },
+          {
+            "facility": "University of Minnesota Medical School",
+            "city": "Minneapolis",
+            "state": "Minnesota",
+            "zip": "55455",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 44.97997,
+              "lon": -93.26384
+            }
+          },
+          {
+            "facility": "Mayo Clinic Rochester",
+            "city": "Rochester",
+            "state": "Minnesota",
+            "zip": "55905",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 44.02163,
+              "lon": -92.4699
+            }
+          },
+          {
+            "facility": "Washington University School of Medicine",
+            "city": "St Louis",
+            "state": "Missouri",
+            "zip": "63110",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 38.62727,
+              "lon": -90.19789
+            }
+          },
+          {
+            "facility": "Saint Barnabas Medical Center",
+            "city": "Livingston",
+            "state": "New Jersey",
+            "zip": "07039",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 40.79593,
+              "lon": -74.31487
+            }
+          },
+          {
+            "facility": "New York University (NYU) Langone Transplant Institute, NYU Langone Health",
+            "city": "New York",
+            "state": "New York",
+            "zip": "10016",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 40.71427,
+              "lon": -74.00597
+            }
+          },
+          {
+            "facility": "Columbia University",
+            "city": "New York",
+            "state": "New York",
+            "zip": "10032",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 40.71427,
+              "lon": -74.00597
+            }
+          },
+          {
+            "facility": "New York-Presbyterian - Weill Cornell Medical Center",
+            "city": "New York",
+            "state": "New York",
+            "zip": "10065",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 40.71427,
+              "lon": -74.00597
+            }
+          },
+          {
+            "facility": "Hospital of the University of Pennsylvania, Penn Medicine",
+            "city": "Philadelphia",
+            "state": "Pennsylvania",
+            "zip": "19104",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 39.95238,
+              "lon": -75.16362
+            }
+          },
+          {
+            "facility": "Houston Methodist Hospital",
+            "city": "Houston",
+            "state": "Texas",
+            "zip": "77030",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.76328,
+              "lon": -95.36327
+            }
+          },
+          {
+            "facility": "Methodist Hospital Specialty and Transplant",
+            "city": "San Antonio",
+            "state": "Texas",
+            "zip": "78229",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.42412,
+              "lon": -98.49363
+            }
+          },
+          {
+            "facility": "University of Washington Medical Center",
+            "city": "Seattle",
+            "state": "Washington",
+            "zip": "98195",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 47.60621,
+              "lon": -122.33207
+            }
+          },
+          {
+            "facility": "Medical College of Wisconsin",
+            "city": "Milwaukee",
+            "state": "Wisconsin",
+            "zip": "53226",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 43.0389,
+              "lon": -87.90647
+            }
+          }
+        ]
+      },
+      "has_posted_results": false,
+      "raw_path": "sources\\NCT04935177.json",
+      "raw_sha256": "51e34fe6aafd5b9d9508388730a577b442394b38a61249d575bed2df1466f90a",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "NCT03363945",
+      "title": "Cellular Immunotherapy in Recipients of HLA-matched, Living Donor Kidney Transplants",
+      "avenue": "transplant tolerance",
+      "evidence_level": "human_trial",
+      "access_status": "COMPLETED",
+      "country_scope": [
+        "Canada",
+        "United States"
+      ],
+      "registry_id": "NCT03363945",
+      "source_url": "https://clinicaltrials.gov/study/NCT03363945",
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT03363945",
+      "source_last_updated": "2024-06-07",
+      "verified_at_utc": "2026-09-09T05:22:14.896051+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "official_registry_get",
+      "eligibility_summary": "HLA-matched living sibling recipients.",
+      "limits": "Completed. Small randomized trial has a peer-reviewed publication; registry has no posted results module.",
+      "site_status_may_differ": true,
+      "contacts_locations": {
+        "overallOfficials": [
+          {
+            "name": "Lenuta Micsa, MD",
+            "affiliation": "Medeor Therapeutics",
+            "role": "STUDY_DIRECTOR"
+          }
+        ],
+        "locations": [
+          {
+            "facility": "Loma Linda University Medical Center",
+            "city": "Loma Linda",
+            "state": "California",
+            "zip": "92354",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.04835,
+              "lon": -117.26115
+            }
+          },
+          {
+            "facility": "USC",
+            "city": "Los Angeles",
+            "state": "California",
+            "zip": "90033",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.05223,
+              "lon": -118.24368
+            }
+          },
+          {
+            "facility": "Stanford University Medical Center",
+            "city": "Stanford",
+            "state": "California",
+            "zip": "94305",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 37.42411,
+              "lon": -122.16608
+            }
+          },
+          {
+            "facility": "University of Colorado Denver",
+            "city": "Aurora",
+            "state": "Colorado",
+            "zip": "80045",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 39.72943,
+              "lon": -104.83192
+            }
+          },
+          {
+            "facility": "Yale University",
+            "city": "New Haven",
+            "state": "Connecticut",
+            "zip": "06519",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 41.30815,
+              "lon": -72.92816
+            }
+          },
+          {
+            "facility": "Georgetown University Medical Center",
+            "city": "Washington D.C.",
+            "state": "District of Columbia",
+            "zip": "20007",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 38.89511,
+              "lon": -77.03637
+            }
+          },
+          {
+            "facility": "Mayo Clinic Hospital",
+            "city": "Jacksonville",
+            "state": "Florida",
+            "zip": "32224",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 30.33218,
+              "lon": -81.65565
+            }
+          },
+          {
+            "facility": "Loyola University Medical Center",
+            "city": "Maywood",
+            "state": "Illinois",
+            "zip": "60153-3328",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 41.8792,
+              "lon": -87.84312
+            }
+          },
+          {
+            "facility": "Mayo Clinic",
+            "city": "Rochester",
+            "state": "Minnesota",
+            "zip": "55905",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 44.02163,
+              "lon": -92.4699
+            }
+          },
+          {
+            "facility": "RWJBarnabas Health",
+            "city": "Orange",
+            "state": "New Jersey",
+            "zip": "07052",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 40.77066,
+              "lon": -74.23265
+            }
+          },
+          {
+            "facility": "Upstate University Hospital",
+            "city": "Syracuse",
+            "state": "New York",
+            "zip": "13210",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 43.04812,
+              "lon": -76.14742
+            }
+          },
+          {
+            "facility": "University Hospitals Cleveland Medical Center",
+            "city": "Cleveland",
+            "state": "Ohio",
+            "zip": "44106",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 41.4995,
+              "lon": -81.69541
+            }
+          },
+          {
+            "facility": "Thomas Jefferson University",
+            "city": "Philadelphia",
+            "state": "Pennsylvania",
+            "zip": "19107",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 39.95238,
+              "lon": -75.16362
+            }
+          },
+          {
+            "facility": "Baylor University Medical Center",
+            "city": "Dallas",
+            "state": "Texas",
+            "zip": "75246",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 32.78306,
+              "lon": -96.80667
+            }
+          },
+          {
+            "facility": "The Methodist Hospital",
+            "city": "Houston",
+            "state": "Texas",
+            "zip": "77030",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.76328,
+              "lon": -95.36327
+            }
+          },
+          {
+            "facility": "Intermountain Transplant Center",
+            "city": "Murray",
+            "state": "Utah",
+            "zip": "84107",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 40.66689,
+              "lon": -111.88799
+            }
+          },
+          {
+            "facility": "INOVA Fairfax Hospital",
+            "city": "Fairfax",
+            "state": "Virginia",
+            "zip": "22031",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 38.84622,
+              "lon": -77.30637
+            }
+          },
+          {
+            "facility": "University of Wisconsin School of Medicine",
+            "city": "Madison",
+            "state": "Wisconsin",
+            "zip": "53792",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 43.07305,
+              "lon": -89.40123
+            }
+          },
+          {
+            "facility": "CIUSSS de l'Est- de-l'\u00cele-de-Montr\u00e9al Installation Hopital Maisonneuve-Rosemont",
+            "city": "Montreal",
+            "state": "Quebec",
+            "zip": "H1T 2M4",
+            "country": "Canada",
+            "geoPoint": {
+              "lat": 45.50884,
+              "lon": -73.58781
+            }
+          }
+        ]
+      },
+      "has_posted_results": false,
+      "raw_path": "sources\\NCT03363945.json",
+      "raw_sha256": "19bfedb6b366c9858eeeb77c80433dc76b20dd8a557577e0fde651d607a4246b",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "NCT05099770",
+      "title": "Proact: A Study of REACT in Subjects With Type 2 Diabetes Mellitus and Chronic Kidney Disease",
+      "avenue": "cell therapy before dialysis",
+      "evidence_level": "human_trial",
+      "access_status": "ACTIVE_NOT_RECRUITING",
+      "country_scope": [
+        "Mexico",
+        "Puerto Rico",
+        "Taiwan",
+        "United States"
+      ],
+      "registry_id": "NCT05099770",
+      "source_url": "https://clinicaltrials.gov/study/NCT05099770",
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT05099770",
+      "source_last_updated": "2026-08-11",
+      "verified_at_utc": "2026-09-09T05:22:14.896051+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "official_registry_get",
+      "eligibility_summary": "Type 2 diabetes with CKD; kidney biopsy/injection study, not an established dialysis-replacement procedure.",
+      "limits": "Active, not recruiting. Detailed public criteria do not by themselves establish a dialysis patient is eligible.",
+      "site_status_may_differ": true,
+      "contacts_locations": {
+        "overallOfficials": [
+          {
+            "name": "Study Director",
+            "affiliation": "Prokidney",
+            "role": "STUDY_DIRECTOR"
+          }
+        ],
+        "locations": [
+          {
+            "facility": "Nephrology Consultants",
+            "city": "Huntsville",
+            "state": "Alabama",
+            "zip": "35805",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.7304,
+              "lon": -86.58594
+            }
+          },
+          {
+            "facility": "University of Arizona",
+            "city": "Tucson",
+            "state": "Arizona",
+            "zip": "85724",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 32.22174,
+              "lon": -110.92648
+            }
+          },
+          {
+            "facility": "Amicis Research Center",
+            "city": "Beverly Hills",
+            "state": "California",
+            "zip": "90211",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.07362,
+              "lon": -118.40036
+            }
+          },
+          {
+            "facility": "Kidney Consultants Medical Group",
+            "city": "Granada Hills",
+            "state": "California",
+            "zip": "91344",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.26472,
+              "lon": -118.52314
+            }
+          },
+          {
+            "facility": "IMD Clinical Trials",
+            "city": "Huntington Park",
+            "state": "California",
+            "zip": "90255",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 33.98168,
+              "lon": -118.22507
+            }
+          },
+          {
+            "facility": "Advanced Medical Research, LLC",
+            "city": "Lakewood",
+            "state": "California",
+            "zip": "90712",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 33.85363,
+              "lon": -118.13396
+            }
+          },
+          {
+            "facility": "Medicine and Nephrology Associates",
+            "city": "Los Alamitos",
+            "state": "California",
+            "zip": "90720",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 33.80307,
+              "lon": -118.07256
+            }
+          },
+          {
+            "facility": "Academic Medical Research Institute",
+            "city": "Los Angeles",
+            "state": "California",
+            "zip": "90022",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.05223,
+              "lon": -118.24368
+            }
+          },
+          {
+            "facility": "Southern California Hospital",
+            "city": "Los Angeles",
+            "state": "California",
+            "zip": "90095",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.05223,
+              "lon": -118.24368
+            }
+          },
+          {
+            "facility": "Allameh Medical Corporation",
+            "city": "Mission Viejo",
+            "state": "California",
+            "zip": "92691",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 33.60002,
+              "lon": -117.672
+            }
+          },
+          {
+            "facility": "Golden Pacific Nephrology Medical Clinic Inc",
+            "city": "Monterey Park",
+            "state": "California",
+            "zip": "91755",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.06251,
+              "lon": -118.12285
+            }
+          },
+          {
+            "facility": "Northridge Kidney Care Center",
+            "city": "Northridge",
+            "state": "California",
+            "zip": "91324",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.22834,
+              "lon": -118.53675
+            }
+          },
+          {
+            "facility": "Valley Renal Medical Group",
+            "city": "Northridge",
+            "state": "California",
+            "zip": "91324",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.22834,
+              "lon": -118.53675
+            }
+          },
+          {
+            "facility": "Valley Clinical Trials",
+            "city": "Northridge",
+            "state": "California",
+            "zip": "91325",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.22834,
+              "lon": -118.53675
+            }
+          },
+          {
+            "facility": "Integrity Medical Discovery",
+            "city": "Pico Rivera",
+            "state": "California",
+            "zip": "90660",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 33.98307,
+              "lon": -118.09673
+            }
+          },
+          {
+            "facility": "National Institute of Clinical Research",
+            "city": "Pomona",
+            "state": "California",
+            "zip": "91768",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.05529,
+              "lon": -117.75228
+            }
+          },
+          {
+            "facility": "Nephrology Associates Medical Group",
+            "city": "Riverside",
+            "state": "California",
+            "zip": "92505",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 33.95335,
+              "lon": -117.39616
+            }
+          },
+          {
+            "facility": "UC Davis Medical Group GI Unit",
+            "city": "Sacramento",
+            "state": "California",
+            "zip": "95817",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 38.58157,
+              "lon": -121.4944
+            }
+          },
+          {
+            "facility": "North America Research Institute",
+            "city": "San Dimas",
+            "state": "California",
+            "zip": "91773",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.10668,
+              "lon": -117.80673
+            }
+          },
+          {
+            "facility": "Henry Mayo Newhall Hospital",
+            "city": "Valencia",
+            "state": "California",
+            "zip": "91355",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.44361,
+              "lon": -118.60953
+            }
+          },
+          {
+            "facility": "Nephrology Associates PA",
+            "city": "Newark",
+            "state": "Delaware",
+            "zip": "19713",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 39.68372,
+              "lon": -75.74966
+            }
+          },
+          {
+            "facility": "West Broward Research Institute",
+            "city": "Coral Springs",
+            "state": "Florida",
+            "zip": "33313",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 26.27119,
+              "lon": -80.2706
+            }
+          },
+          {
+            "facility": "Florida Kidney Physicians",
+            "city": "Fort Lauderdale",
+            "state": "Florida",
+            "zip": "33316",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 26.12231,
+              "lon": -80.14338
+            }
+          },
+          {
+            "facility": "South Fort Lauderdale Nephrology",
+            "city": "Fort Lauderdale",
+            "state": "Florida",
+            "zip": "33316",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 26.12231,
+              "lon": -80.14338
+            }
+          },
+          {
+            "facility": "University of Florida",
+            "city": "Gainesville",
+            "state": "Florida",
+            "zip": "32608",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.65163,
+              "lon": -82.32483
+            }
+          },
+          {
+            "facility": "Mayo Clinic",
+            "city": "Jacksonville",
+            "state": "Florida",
+            "zip": "32224",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 30.33218,
+              "lon": -81.65565
+            }
+          },
+          {
+            "facility": "Ethos Palm Beach",
+            "city": "Loxahatchee Groves",
+            "state": "Florida",
+            "zip": "33470",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 26.68368,
+              "lon": -80.27977
+            }
+          },
+          {
+            "facility": "Global Clinix, LLC",
+            "city": "Miami",
+            "state": "Florida",
+            "zip": "33155",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 25.77427,
+              "lon": -80.19366
+            }
+          },
+          {
+            "facility": "Professional Research Center, Inc.",
+            "city": "Miami",
+            "state": "Florida",
+            "zip": "33172",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 25.77427,
+              "lon": -80.19366
+            }
+          },
+          {
+            "facility": "New Phase Clinical Trials",
+            "city": "Miami Beach",
+            "state": "Florida",
+            "zip": "33140",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 25.79065,
+              "lon": -80.13005
+            }
+          },
+          {
+            "facility": "Infigo Clinical Research",
+            "city": "Sanford",
+            "state": "Florida",
+            "zip": "32771",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 28.80055,
+              "lon": -81.27312
+            }
+          },
+          {
+            "facility": "Genesis Clinical Research",
+            "city": "Tampa",
+            "state": "Florida",
+            "zip": "33603",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 27.94752,
+              "lon": -82.45843
+            }
+          },
+          {
+            "facility": "American Clinical Trials",
+            "city": "Acworth",
+            "state": "Georgia",
+            "zip": "30101",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.06635,
+              "lon": -84.67837
+            }
+          },
+          {
+            "facility": "Wellstar Health System",
+            "city": "Augusta",
+            "state": "Georgia",
+            "zip": "30912",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 33.47097,
+              "lon": -81.97484
+            }
+          },
+          {
+            "facility": "Boise Kidney and Hypertension PLLC",
+            "city": "Boise",
+            "state": "Idaho",
+            "zip": "83706",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 43.6135,
+              "lon": -116.20345
+            }
+          },
+          {
+            "facility": "Care Institute",
+            "city": "Chubbuck",
+            "state": "Idaho",
+            "zip": "83202",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 42.92075,
+              "lon": -112.46609
+            }
+          },
+          {
+            "facility": "Insight Hospital & Medical Center Chicago",
+            "city": "Chicago",
+            "state": "Illinois",
+            "zip": "60616",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 41.85003,
+              "lon": -87.65005
+            }
+          },
+          {
+            "facility": "The University of Chicago Medical Center",
+            "city": "Chicago",
+            "state": "Illinois",
+            "zip": "60637",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 41.85003,
+              "lon": -87.65005
+            }
+          },
+          {
+            "facility": "Indiana Nephrology",
+            "city": "Fishers",
+            "state": "Indiana",
+            "zip": "46037",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 39.95559,
+              "lon": -86.01387
+            }
+          },
+          {
+            "facility": "Fresenius Kidney Care Mishawaka",
+            "city": "Mishawaka",
+            "state": "Indiana",
+            "zip": "46545",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 41.66199,
+              "lon": -86.15862
+            }
+          },
+          {
+            "facility": "University of Iowa",
+            "city": "Iowa City",
+            "state": "Iowa",
+            "zip": "52242",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 41.66113,
+              "lon": -91.53017
+            }
+          },
+          {
+            "facility": "Nephrology Associates of Lexington",
+            "city": "Lexington",
+            "state": "Kentucky",
+            "zip": "40504",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 37.98869,
+              "lon": -84.47772
+            }
+          },
+          {
+            "facility": "LSU Health Sciences Center",
+            "city": "Shreveport",
+            "state": "Louisiana",
+            "zip": "71103",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 32.52515,
+              "lon": -93.75018
+            }
+          },
+          {
+            "facility": "Washington Nephrology Associates",
+            "city": "Takoma Park",
+            "state": "Maryland",
+            "zip": "20854",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 38.97789,
+              "lon": -77.00748
+            }
+          },
+          {
+            "facility": "Holyoke Medical Center",
+            "city": "Springfield",
+            "state": "Massachusetts",
+            "zip": "01107",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 42.10148,
+              "lon": -72.58981
+            }
+          },
+          {
+            "facility": "University of Michigan",
+            "city": "Ann Arbor",
+            "state": "Michigan",
+            "zip": "48109",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 42.27756,
+              "lon": -83.74088
+            }
+          },
+          {
+            "facility": "Nephrology Center, PC",
+            "city": "Kalamazoo",
+            "state": "Michigan",
+            "zip": "49007",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 42.29171,
+              "lon": -85.58723
+            }
+          },
+          {
+            "facility": "St. Clair Nephrology Research",
+            "city": "Roseville",
+            "state": "Michigan",
+            "zip": "48066",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 42.49726,
+              "lon": -82.93714
+            }
+          },
+          {
+            "facility": "Southwest MS Nephrology",
+            "city": "Brookhaven",
+            "state": "Mississippi",
+            "zip": "39601",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 31.57906,
+              "lon": -90.44065
+            }
+          },
+          {
+            "facility": "Nephrology Associates",
+            "city": "Columbus",
+            "state": "Mississippi",
+            "zip": "39705",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 33.49567,
+              "lon": -88.42726
+            }
+          },
+          {
+            "facility": "Nephrology and Hypertension Associates",
+            "city": "Tupelo",
+            "state": "Mississippi",
+            "zip": "38801",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 34.25807,
+              "lon": -88.70464
+            }
+          },
+          {
+            "facility": "Seacoast Kidney & Hypertension Specialists",
+            "city": "Portsmouth",
+            "state": "New Hampshire",
+            "zip": "03801",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 43.07704,
+              "lon": -70.75766
+            }
+          },
+          {
+            "facility": "NYU Langone",
+            "city": "New York",
+            "state": "New York",
+            "zip": "10017",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 40.71427,
+              "lon": -74.00597
+            }
+          },
+          {
+            "facility": "ICAHN School of Medicine at Mount Sinai",
+            "city": "New York",
+            "state": "New York",
+            "zip": "10029",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 40.71427,
+              "lon": -74.00597
+            }
+          },
+          {
+            "facility": "Jacobi Medical Center",
+            "city": "The Bronx",
+            "state": "New York",
+            "zip": "10461",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 40.84985,
+              "lon": -73.86641
+            }
+          },
+          {
+            "facility": "UNC Chapel Hill",
+            "city": "Chapel Hill",
+            "state": "North Carolina",
+            "zip": "27514",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 35.9132,
+              "lon": -79.05584
+            }
+          },
+          {
+            "facility": "Lifespan Clinical Research Center",
+            "city": "East Providence",
+            "state": "Rhode Island",
+            "zip": "02915",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 41.81371,
+              "lon": -71.37005
+            }
+          },
+          {
+            "facility": "Dunes Clinical Research",
+            "city": "Dakota Dunes",
+            "state": "South Dakota",
+            "zip": "57049",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 42.48749,
+              "lon": -96.48642
+            }
+          },
+          {
+            "facility": "Knoxville Kidney Center",
+            "city": "Knoxville",
+            "state": "Tennessee",
+            "zip": "37923",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 35.96064,
+              "lon": -83.92074
+            }
+          },
+          {
+            "facility": "Vanderbilt University Medical Center",
+            "city": "Nashville",
+            "state": "Tennessee",
+            "zip": "37232",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 36.16589,
+              "lon": -86.78444
+            }
+          },
+          {
+            "facility": "Pioneer Research Solutions, Inc.",
+            "city": "Cypress",
+            "state": "Texas",
+            "zip": "77429",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.96911,
+              "lon": -95.69717
+            }
+          },
+          {
+            "facility": "Texas Tech Health Sciences",
+            "city": "El Paso",
+            "state": "Texas",
+            "zip": "79905",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 31.75872,
+              "lon": -106.48693
+            }
+          },
+          {
+            "facility": "Texas Tech University Health",
+            "city": "El Paso",
+            "state": "Texas",
+            "zip": "79905",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 31.75872,
+              "lon": -106.48693
+            }
+          },
+          {
+            "facility": "Plaza Nephrology",
+            "city": "Houston",
+            "state": "Texas",
+            "zip": "77004",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.76328,
+              "lon": -95.36327
+            }
+          },
+          {
+            "facility": "Biopharma Informatic, LLC",
+            "city": "Houston",
+            "state": "Texas",
+            "zip": "77043",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.76328,
+              "lon": -95.36327
+            }
+          },
+          {
+            "facility": "Prolato Clinical Research Center",
+            "city": "Houston",
+            "state": "Texas",
+            "zip": "77054",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.76328,
+              "lon": -95.36327
+            }
+          },
+          {
+            "facility": "Clinical Research Strategies, Inc",
+            "city": "Houston",
+            "state": "Texas",
+            "zip": "77090",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.76328,
+              "lon": -95.36327
+            }
+          },
+          {
+            "facility": "United Memorial Medical Center",
+            "city": "Houston",
+            "state": "Texas",
+            "zip": "77091",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.76328,
+              "lon": -95.36327
+            }
+          },
+          {
+            "facility": "Clinical Advancement Center, PLLC",
+            "city": "San Antonio",
+            "state": "Texas",
+            "zip": "78212",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.42412,
+              "lon": -98.49363
+            }
+          },
+          {
+            "facility": "University Health System",
+            "city": "San Antonio",
+            "state": "Texas",
+            "zip": "78229",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.42412,
+              "lon": -98.49363
+            }
+          },
+          {
+            "facility": "Prolato Clinical Research Center - Sugar Land",
+            "city": "Sugar Land",
+            "state": "Texas",
+            "zip": "77479",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 29.61968,
+              "lon": -95.63495
+            }
+          },
+          {
+            "facility": "Renal Physicians of Montgomery County",
+            "city": "The Woodlands",
+            "state": "Texas",
+            "zip": "77384",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 30.15799,
+              "lon": -95.48938
+            }
+          },
+          {
+            "facility": "Salem VA Medical Center",
+            "city": "Salem",
+            "state": "Virginia",
+            "zip": "24153",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 37.29347,
+              "lon": -80.05476
+            }
+          },
+          {
+            "facility": "Providence Medical Research Ctr",
+            "city": "Spokane",
+            "state": "Washington",
+            "zip": "99204",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 47.65966,
+              "lon": -117.42908
+            }
+          },
+          {
+            "facility": "University of Wisconsin-Madison",
+            "city": "Madison",
+            "state": "Wisconsin",
+            "zip": "53792",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 43.07305,
+              "lon": -89.40123
+            }
+          },
+          {
+            "facility": "\"Ignacio Chavez\" National Cardiology Institute",
+            "city": "Tlalpan",
+            "state": "Mexico City",
+            "zip": "14080",
+            "country": "Mexico",
+            "geoPoint": {
+              "lat": 19.29513,
+              "lon": -99.16206
+            }
+          },
+          {
+            "facility": "National Institute of Medical Sciences and Nutrition Salvador Zubiran",
+            "city": "Tlalpan",
+            "state": "Mexico City",
+            "zip": "14080",
+            "country": "Mexico",
+            "geoPoint": {
+              "lat": 19.29513,
+              "lon": -99.16206
+            }
+          },
+          {
+            "facility": "Torre Medica San Lucas",
+            "city": "Ponce",
+            "zip": "00716",
+            "country": "Puerto Rico",
+            "geoPoint": {
+              "lat": 18.01031,
+              "lon": -66.62398
+            }
+          },
+          {
+            "facility": "San Miguel Medical",
+            "city": "Trujillo Alto",
+            "zip": "00976",
+            "country": "Puerto Rico",
+            "geoPoint": {
+              "lat": 18.35467,
+              "lon": -66.00739
+            }
+          },
+          {
+            "facility": "Far Eastern Memorial Hospital",
+            "city": "New Taipei City",
+            "zip": "220",
+            "country": "Taiwan",
+            "geoPoint": {
+              "lat": 25.06199,
+              "lon": 121.45703
+            }
+          },
+          {
+            "facility": "Taipei Medical University - Shuang Ho Hospital, Ministry of Health and Welfare",
+            "city": "New Taipei City",
+            "zip": "23561",
+            "country": "Taiwan",
+            "geoPoint": {
+              "lat": 25.06199,
+              "lon": 121.45703
+            }
+          },
+          {
+            "facility": "China Medical University Hospital",
+            "city": "Taichung",
+            "zip": "40447",
+            "country": "Taiwan",
+            "geoPoint": {
+              "lat": 24.1469,
+              "lon": 120.6839
+            }
+          },
+          {
+            "facility": "Taichung Veterans General Hospital",
+            "city": "Taichung",
+            "country": "Taiwan",
+            "geoPoint": {
+              "lat": 24.1469,
+              "lon": 120.6839
+            }
+          },
+          {
+            "facility": "National Taiwan University Hospital",
+            "city": "Taipei",
+            "zip": "100225",
+            "country": "Taiwan",
+            "geoPoint": {
+              "lat": 25.05306,
+              "lon": 121.52639
+            }
+          },
+          {
+            "facility": "Taipei Medical University Hospital",
+            "city": "Taipei",
+            "zip": "110",
+            "country": "Taiwan",
+            "geoPoint": {
+              "lat": 25.05306,
+              "lon": 121.52639
+            }
+          },
+          {
+            "facility": "Tri-Service General Hospital",
+            "city": "Taipei",
+            "zip": "11490",
+            "country": "Taiwan",
+            "geoPoint": {
+              "lat": 25.05306,
+              "lon": 121.52639
+            }
+          },
+          {
+            "facility": "Taipei Municipal Wanfang Hospital Managed by Taipei Medical University",
+            "city": "Taipei",
+            "zip": "116",
+            "country": "Taiwan",
+            "geoPoint": {
+              "lat": 25.05306,
+              "lon": 121.52639
+            }
+          },
+          {
+            "facility": "Taipei Municipal Wanfang Hospital",
+            "city": "Taipei",
+            "country": "Taiwan",
+            "geoPoint": {
+              "lat": 25.05306,
+              "lon": 121.52639
+            }
+          }
+        ]
+      },
+      "has_posted_results": false,
+      "raw_path": "sources\\NCT05099770.json",
+      "raw_sha256": "470465c2d8897e017cdbc7d38c1412057deb98a6d965135f9f11ac61459e2316",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "NCT06314503",
+      "title": "First-in-human Study to Examine Safety of a New Peritoneal Dialysis Device (WEAKID) in End-stage Kidney Disease Patients",
+      "avenue": "portable peritoneal dialysis",
+      "evidence_level": "human_trial",
+      "access_status": "RECRUITING",
+      "country_scope": [
+        "Italy",
+        "Netherlands",
+        "Spain"
+      ],
+      "registry_id": "NCT06314503",
+      "source_url": "https://clinicaltrials.gov/study/NCT06314503",
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT06314503",
+      "source_last_updated": "2025-07-18",
+      "verified_at_utc": "2026-09-09T05:22:51.328985+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "official_registry_get",
+      "eligibility_summary": "Established PD patients meeting infection, access and metabolic criteria.",
+      "limits": "Utrecht Recruiting; Italy and Spain sites Not yet recruiting. Last update >1 year old.",
+      "site_status_may_differ": true,
+      "contacts_locations": {
+        "centralContacts": [
+          {
+            "name": "Karin GF Gerritsen, MD. PhD",
+            "role": "CONTACT",
+            "phone": "+31887557375",
+            "email": "k.g.f.gerritsen@umcutrecht.nl"
+          },
+          {
+            "name": "Dian P Bolhuis, MSc",
+            "role": "CONTACT",
+            "phone": "+31887557375",
+            "email": "d.p.bolhuis-3@umcutrecht.nl"
+          }
+        ],
+        "overallOfficials": [
+          {
+            "name": "Karin GF Gerritsen, MD, PhD",
+            "affiliation": "UMC Utrecht",
+            "role": "PRINCIPAL_INVESTIGATOR"
+          }
+        ],
+        "locations": [
+          {
+            "facility": "Universit\u00e0 degli studi di Modena e Reggio Emilia (UNIMORE)",
+            "status": "NOT_YET_RECRUITING",
+            "city": "Modena",
+            "state": "Modena",
+            "zip": "41121",
+            "country": "Italy",
+            "contacts": [
+              {
+                "name": "Gabriele Donati, Prof., MD, PhD",
+                "role": "CONTACT",
+                "phone": "+39-0594225331",
+                "email": "gabriele.donati@unimore.it"
+              },
+              {
+                "name": "Giulia Ligabue, MSc, PhD",
+                "role": "CONTACT",
+                "phone": "+39-0594224175",
+                "email": "giulia.ligabue@unimore.it"
+              }
+            ],
+            "geoPoint": {
+              "lat": 44.64783,
+              "lon": 10.92539
+            }
+          },
+          {
+            "facility": "University Medical Center Utrecht (UMCU)",
+            "status": "RECRUITING",
+            "city": "Utrecht",
+            "state": "Utrecht",
+            "zip": "3584 CX",
+            "country": "Netherlands",
+            "contacts": [
+              {
+                "name": "Karin GF Gerritsen, MD, PhD",
+                "role": "CONTACT",
+                "phone": "+31-887557375",
+                "email": "k.g.f.gerritsen@umcutrecht.nl"
+              },
+              {
+                "name": "Dian P Bolhuis, MSc",
+                "role": "CONTACT",
+                "phone": "+31-887557375",
+                "email": "d.p.bolhuis-3@umcutrecht.nl"
+              }
+            ],
+            "geoPoint": {
+              "lat": 52.09083,
+              "lon": 5.12222
+            }
+          },
+          {
+            "facility": "Hospital Universario La Paz (SERMAS)",
+            "status": "NOT_YET_RECRUITING",
+            "city": "Madrid",
+            "state": "Madrid",
+            "zip": "28029",
+            "country": "Spain",
+            "contacts": [
+              {
+                "name": "Gloria del Peso Gilsanz, MD, PhD",
+                "role": "CONTACT",
+                "phone": "+34-913585339",
+                "email": "gloria.delpeso@salud.madrid.org"
+              },
+              {
+                "name": "Maria A Bajo Rubio, MD, PhD",
+                "role": "CONTACT",
+                "phone": "+34-913585339",
+                "email": "mauxiliadora.bajo@salud.madrid.org"
+              }
+            ],
+            "geoPoint": {
+              "lat": 40.4165,
+              "lon": -3.70256
+            }
+          }
+        ]
+      },
+      "has_posted_results": false,
+      "raw_path": "sources\\NCT06314503.json",
+      "raw_sha256": "45c3a8b72e25fbde72218e077239560d09b8b4053db25b38726d618057503921",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "NCT06024135",
+      "title": "Safety and Efficacy Assessments of NeoKidney\u00ae in ESRD Patients Treated With Short Daily Hemodialysis",
+      "avenue": "portable hemodialysis",
+      "evidence_level": "human_trial",
+      "access_status": "UNKNOWN",
+      "country_scope": [
+        "France"
+      ],
+      "registry_id": "NCT06024135",
+      "source_url": "https://clinicaltrials.gov/study/NCT06024135",
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT06024135",
+      "source_last_updated": "2024-03-21",
+      "verified_at_utc": "2026-09-09T05:22:51.328985+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "official_registry_get",
+      "eligibility_summary": "Stable short-daily-HD patients; French hospital feasibility study.",
+      "limits": "Overall status Unknown even though an old site field says Recruiting. Do not present as open.",
+      "site_status_may_differ": true,
+      "contacts_locations": {
+        "centralContacts": [
+          {
+            "name": "Baptiste Juillard",
+            "role": "CONTACT",
+            "phone": "+33 1 89 81 71 24",
+            "email": "baptiste.juillard@monitoring-force.fr"
+          },
+          {
+            "name": "Amin Kadi, Dr",
+            "role": "CONTACT",
+            "phone": "+33 1 89 81 71 24",
+            "email": "amin.kadi@monitoring-force.fr"
+          }
+        ],
+        "overallOfficials": [
+          {
+            "name": "Maxence Ficheux, Dr",
+            "affiliation": "University Hospital, Caen",
+            "role": "PRINCIPAL_INVESTIGATOR"
+          }
+        ],
+        "locations": [
+          {
+            "facility": "CHU de Caen",
+            "status": "RECRUITING",
+            "city": "Caen",
+            "state": "Normandy",
+            "zip": "14000",
+            "country": "France",
+            "contacts": [
+              {
+                "name": "Maxence Ficheux, Dr",
+                "role": "CONTACT",
+                "email": "ficheux-m@chu-caen.fr"
+              },
+              {
+                "name": "Maxence Ficheux, Dr",
+                "role": "PRINCIPAL_INVESTIGATOR"
+              },
+              {
+                "name": "Patrick Henry, Dr",
+                "role": "SUB_INVESTIGATOR"
+              }
+            ],
+            "geoPoint": {
+              "lat": 49.18585,
+              "lon": -0.35912
+            }
+          }
+        ]
+      },
+      "has_posted_results": false,
+      "raw_path": "sources\\NCT06024135.json",
+      "raw_sha256": "532f3cb0b1f1d6c974d5f9e8df2a492e2c114e4810df86c1ea32f165e8a6f09d",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "NCT05827588",
+      "title": "Late Feasibility Study to Evaluate Safety and Efficacy of AWAK PD Device in Subjects With ESKD.",
+      "avenue": "wearable peritoneal dialysis",
+      "evidence_level": "human_trial",
+      "access_status": "COMPLETED",
+      "country_scope": [
+        "Singapore"
+      ],
+      "registry_id": "NCT05827588",
+      "source_url": "https://clinicaltrials.gov/study/NCT05827588",
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT05827588",
+      "source_last_updated": "2024-07-31",
+      "verified_at_utc": "2026-09-09T05:22:51.328985+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "official_registry_get",
+      "eligibility_summary": "Adults already on PD in Singapore feasibility study.",
+      "limits": "Completed, actual enrollment 12; no posted registry results.",
+      "site_status_may_differ": true,
+      "contacts_locations": {
+        "overallOfficials": [
+          {
+            "name": "Marjorie Foo",
+            "affiliation": "Singapore General Hospital",
+            "role": "PRINCIPAL_INVESTIGATOR"
+          }
+        ],
+        "locations": [
+          {
+            "facility": "Singapore General Hospital",
+            "city": "Singapore",
+            "country": "Singapore",
+            "geoPoint": {
+              "lat": 1.28967,
+              "lon": 103.85007
+            }
+          }
+        ]
+      },
+      "has_posted_results": false,
+      "raw_path": "sources\\NCT05827588.json",
+      "raw_sha256": "cd7ee105a85ff4452a12fa4b10a587992c84b23509bf7efb1a34dfc8ab648135",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "NCT02280005",
+      "title": "24 Hour Use of the Wearable Artificial Kidney",
+      "avenue": "wearable hemodialysis",
+      "evidence_level": "human_trial",
+      "access_status": "COMPLETED",
+      "country_scope": [
+        "United States"
+      ],
+      "registry_id": "NCT02280005",
+      "source_url": "https://clinicaltrials.gov/study/NCT02280005",
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT02280005",
+      "source_last_updated": "2017-07-18",
+      "verified_at_utc": "2026-09-09T05:22:51.328985+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "official_registry_get",
+      "eligibility_summary": "Historical 24-hour wearable artificial kidney study.",
+      "limits": "Completed in old registry; no evidence of current availability.",
+      "site_status_may_differ": true,
+      "contacts_locations": {
+        "overallOfficials": [
+          {
+            "name": "Jonathan Himmelfarb, MD",
+            "affiliation": "University of Washington",
+            "role": "PRINCIPAL_INVESTIGATOR"
+          }
+        ],
+        "locations": [
+          {
+            "facility": "University of Washington",
+            "city": "Seattle",
+            "state": "Washington",
+            "zip": "98195U",
+            "country": "United States",
+            "geoPoint": {
+              "lat": 47.60621,
+              "lon": -122.33207
+            }
+          }
+        ]
+      },
+      "has_posted_results": false,
+      "raw_path": "sources\\NCT02280005.json",
+      "raw_sha256": "dfbfe79968017674d6a607b4d1166dc5e61133d898c3324a7f0809584576b285",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "RESTORE_EGEN2784",
+      "title": "eGenesis RESTORE / EGEN-2784",
+      "avenue": "xenotransplantation",
+      "evidence_level": "expanded_access_case_experience",
+      "access_status": "trial_planned_Q1_2027",
+      "source_url": "https://egenesisbio.com/news-media/press-releases/egenesis-announces-clinical-update-in-ongoing-expanded-access-study-of-egen-2784-in-patients-with-kidney-failure",
+      "source_last_updated": "2026-09-03",
+      "verified_at_utc": "2026-09-09T05:27:39.072468+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 14,
+      "next_refresh_due": "2026-09-22",
+      "refresh_method": "manual_primary_source_review",
+      "limits": "No matching kidney record found in exact product or sponsor API search. Do not substitute the eGenesis liver trial.",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "UCSF_BIOARTIFICIAL",
+      "title": "UCSF implantable bioartificial kidney / iHemo",
+      "avenue": "engineered kidney",
+      "evidence_level": "preclinical",
+      "access_status": "no_human_trial_yet",
+      "source_url": "https://pharm.ucsf.edu/kidney/device/faq",
+      "source_last_updated": null,
+      "verified_at_utc": "2026-09-09T05:27:39.072468+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 30,
+      "next_refresh_due": "2026-10-08",
+      "refresh_method": "manual_primary_source_review",
+      "limits": "Interest-notification database is not a waitlist; no guaranteed date, eligibility or outcome.",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "IMLIFIDASE_US",
+      "title": "Imlifidase US review",
+      "avenue": "desensitization",
+      "evidence_level": "regulatory_review",
+      "access_status": "US_application_under_review",
+      "source_url": "https://www.hansabiopharma.com/files/Main/1219/4317024/2026-03-04-bla-fda-pdufa-dec-imlifidase-pr-eng-final.pdf",
+      "source_last_updated": "2026-03-04",
+      "verified_at_utc": "2026-09-09T05:27:39.072468+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 30,
+      "next_refresh_due": "2026-10-08",
+      "refresh_method": "manual_primary_source_review",
+      "limits": "Sponsor-reported FDA action target December 19, 2026. EU authorization does not establish US approval.",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "NLDAC_RULES",
+      "title": "NLDAC September eligibility transition",
+      "avenue": "patient financial support",
+      "evidence_level": "program_rules",
+      "access_status": "transition_pending_on_current_page",
+      "source_url": "https://www.livingdonorassistance.org/Get-Help/Who-can-Apply",
+      "source_last_updated": null,
+      "verified_at_utc": "2026-09-09T05:27:39.072468+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 7,
+      "next_refresh_due": "2026-09-15",
+      "refresh_method": "manual_primary_source_review",
+      "limits": "Recheck before applying; current page retains existing criteria until finalized.",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "HDF_US",
+      "title": "U.S. high-volume hemodiafiltration rollout",
+      "avenue": "dialysis",
+      "evidence_level": "randomized_evidence_plus_local_implementation",
+      "access_status": "commercial_rollout",
+      "source_url": "https://freseniusmedicalcare.com/en/media/newsroom/q2-2026/",
+      "source_last_updated": "2026-08",
+      "verified_at_utc": "2026-09-09T05:27:39.072468+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 30,
+      "next_refresh_due": "2026-10-08",
+      "refresh_method": "manual_primary_source_review",
+      "limits": "Need local unit, exact system, treatment prescription, patient suitability and payer confirmation.",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    },
+    {
+      "id": "ORGANOID_PRINTING",
+      "title": "Vascularized kidney organoids and bioprinting",
+      "avenue": "engineered tissue",
+      "evidence_level": "preclinical",
+      "access_status": "research_only",
+      "source_url": "https://www.nature.com/articles/s44385-025-00063-5",
+      "source_last_updated": "2026",
+      "verified_at_utc": "2026-09-09T05:27:39.072468+00:00",
+      "as_of_pacific": "2026-09-08",
+      "refresh_after_days": 90,
+      "next_refresh_due": "2026-12-07",
+      "refresh_method": "manual_primary_source_review",
+      "limits": "No transplantable complete printed human kidney established by these papers.",
+      "personal_eligibility": "not_assessed",
+      "monitoring_service_active": false
+    }
+  ]
+}

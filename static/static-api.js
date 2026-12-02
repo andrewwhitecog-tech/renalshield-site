@@ -1,0 +1,466 @@
+// Client-side static API shim for GitHub Pages deployment of RenalShield.
+// Intercepts same-origin /api/* requests so screening, presets, swaps, cookbook browsing,
+// whole-food lookup, and OpenFoodFacts barcode lookup run without a Python server.
+(function () {
+  "use strict";
+
+  const origFetch = window.fetch.bind(window);
+  let bundlePromise = null;
+
+  function loadBundle() {
+    if (!bundlePromise) {
+      bundlePromise = origFetch("/static/data/static_bundle.json").then((r) => {
+        if (!r.ok) throw new Error("Could not load static food dataset.");
+        return r.json();
+      });
+    }
+    return bundlePromise;
+  }
+
+  function jsonResp(payload, status = 200) {
+    return new Response(JSON.stringify(payload), {
+      status,
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+    });
+  }
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function normalizeText(s) {
+    return " " + String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ") + " ";
+  }
+
+  function phraseIn(text, phrase) {
+    const t = normalizeText(text);
+    const p = String(phrase || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").trim();
+    if (!p) return false;
+    const plural = p.endsWith("o") ? "(?:e?s)?" : "s?";
+    return new RegExp("\\b" + escapeRegex(p) + plural + "\\b").test(t);
+  }
+
+  function findTerms(text, terms) {
+    const t = normalizeText(text);
+    const spans = [];
+    for (const term of terms || []) {
+      const body = escapeRegex(term) + (term.endsWith("o") ? "(?:e?s)?" : "s?");
+      const re = term === "no salt"
+        ? new RegExp("\\b(" + body + ")\\b(?!\\s+added\\b)", "g")
+        : new RegExp("\\b(" + body + ")\\b", "g");
+      let m;
+      while ((m = re.exec(t)) !== null) {
+        spans.push([m.index, m.index + m[1].length, m[1]]);
+      }
+    }
+    spans.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]) || a[0] - b[0]);
+    const kept = [];
+    for (const [s, e, label] of spans) {
+      if (kept.some(([ks, ke]) => s >= ks && e <= ke)) continue;
+      kept.push([s, e, label]);
+    }
+    kept.sort((a, b) => a[0] - b[0]);
+    const seen = new Set();
+    const out = [];
+    for (const [, , label] of kept) {
+      if (!seen.has(label)) {
+        seen.add(label);
+        out.push(label);
+      }
+    }
+    return out;
+  }
+
+  function screenFood(rules, foodName, ingredients, kVal, pVal, naVal) {
+    const flags = [];
+    let score = 0;
+    const text = `${foodName || ""} ${ingredients || ""}`;
+
+    for (const term of findTerms(ingredients, rules.phosphate_additives)) {
+      flags.push({
+        kind: "phosphorus_additive",
+        severity: "high",
+        label: term,
+        detail:
+          "Inorganic phosphate additive — absorbed almost completely and usually NOT counted in the label's phosphorus. A leading hidden phosphorus source for dialysis patients.",
+      });
+      score += 35;
+    }
+    for (const term of findTerms(ingredients, rules.potassium_additives)) {
+      const sev = term.includes("chloride") || term.includes("substitute") || term.includes("salt")
+        ? "high"
+        : "caution";
+      flags.push({
+        kind: "potassium_additive",
+        severity: sev,
+        label: term,
+        detail: "Added potassium — potassium-chloride salt substitutes can spike serum potassium fast.",
+      });
+      score += sev === "high" ? 30 : 15;
+    }
+    for (const term of findTerms(ingredients, rules.sodium_additives)) {
+      flags.push({
+        kind: "sodium_additive",
+        severity: "caution",
+        label: term,
+        detail: "Added sodium — drives thirst, fluid gain between dialysis sessions, and blood pressure.",
+      });
+      score += 10;
+    }
+
+    const nutrientList = [
+      ["potassium", kVal],
+      ["phosphorus", pVal],
+      ["sodium", naVal],
+    ];
+    for (const [key, val] of nutrientList) {
+      if (val === null || val === undefined || !Number.isFinite(Number(val))) continue;
+      const numVal = Number(val);
+      const [caution, high] = rules.thresholds[key];
+      if (numVal >= high) {
+        flags.push({
+          kind: "nutrient",
+          severity: "high",
+          label: `${key} ${Math.round(numVal)} mg`,
+          detail: `${Math.round(numVal)} mg ${key} per serving is high for a dialysis diet (>${high} mg).`,
+        });
+        score += 25;
+      } else if (numVal >= caution) {
+        flags.push({
+          kind: "nutrient",
+          severity: "caution",
+          label: `${key} ${Math.round(numVal)} mg`,
+          detail: `${Math.round(numVal)} mg ${key} per serving is borderline (>${caution} mg) — watch portion.`,
+        });
+        score += 12;
+      }
+    }
+
+    if (kVal === null || kVal === undefined) {
+      for (const f of findTerms(text, rules.high_k_foods)) {
+        flags.push({ kind: "food", severity: "caution", label: f, detail: `'${f}' is naturally high in potassium — portion matters.` });
+        score += 8;
+      }
+    }
+    if (pVal === null || pVal === undefined) {
+      for (const f of findTerms(text, rules.high_p_foods)) {
+        flags.push({ kind: "food", severity: "caution", label: f, detail: `'${f}' is naturally high in phosphorus.` });
+        score += 8;
+      }
+    }
+
+    score = Math.min(score, 100);
+    const hasHigh = flags.some((f) => f.severity === "high");
+    const verdict = hasHigh || score >= 45 ? "avoid" : (flags.length || score >= 15 ? "caution" : "ok");
+
+    const pAdd = flags.filter((f) => f.kind === "phosphorus_additive");
+    const kAdd = flags.filter((f) => f.kind === "potassium_additive");
+    let summary;
+    if (verdict === "ok") {
+      summary = "No renal red flags found in what you entered. Still mind your total daily potassium, phosphorus, sodium, and fluid.";
+    } else {
+      const bits = [];
+      if (pAdd.length) bits.push(`${pAdd.length} hidden phosphate additive(s)`);
+      if (kAdd.length) bits.push("added potassium");
+      const nut = [...new Set(flags.filter((f) => f.kind === "nutrient" && f.severity === "high").map((n) => n.label.split(" ")[0]))];
+      if (nut.length) bits.push("high " + nut.join(", "));
+      summary = (verdict === "avoid" ? "Best avoided" : "Use caution") +
+        (bits.length ? ": " + bits.join("; ") : " — several borderline factors.");
+    }
+
+    const swaps = [];
+    if (pAdd.length) swaps.push("Look for a version whose ingredients contain NO word ending in 'phosphate' or 'phosphoric'.");
+    if (kAdd.length) swaps.push("Avoid 'salt substitute' / 'lite salt' (potassium chloride). Use herbs, or plain salt in moderation.");
+    if (flags.some((f) => f.kind === "sodium_additive")) swaps.push("Choose 'no salt added' / 'low sodium' versions; rinse canned foods.");
+
+    return {
+      verdict,
+      score,
+      flags,
+      summary,
+      swaps,
+      disclaimer: "Educational only — not medical advice. Renal needs are individual; confirm with your renal dietitian or care team.",
+    };
+  }
+
+  function matchWholeFood(wholeFoods, name) {
+    if (!name) return null;
+    const n = String(name).toLowerCase().trim();
+    if (Object.prototype.hasOwnProperty.call(wholeFoods, n)) {
+      return { ...wholeFoods[n], name, matched: n };
+    }
+    const keys = Object.keys(wholeFoods);
+    const contained = keys.filter((k) => phraseIn(n, k));
+    if (contained.length) {
+      contained.sort((a, b) => b.length - a.length);
+      const key = contained[0];
+      return { ...wholeFoods[key], name, matched: key };
+    }
+    const container = keys.find((k) => phraseIn(k, n));
+    if (container) return { ...wholeFoods[container], name, matched: container };
+    return null;
+  }
+
+  function foodCategory(cats, name) {
+    const n = String(name || "").toLowerCase();
+    for (const [cat, kws] of Object.entries(cats || {})) {
+      if (kws.some((kw) => n.includes(kw))) return cat;
+    }
+    return "other";
+  }
+
+  function suggestSwaps(bundle, name, limit = 3) {
+    const f = matchWholeFood(bundle.whole_foods, name);
+    if (!f) return { error: `'${name}' not in the food table.` };
+    const th = bundle.screener_rules.swap_thresholds || { k: 250, p: 150, na: 250 };
+    const risk = {};
+    let worst = "k";
+    let worstRatio = -1;
+    for (const [n, t] of Object.entries(th)) {
+      const val = Number(f[n] || 0);
+      risk[n] = val >= t ? "high" : "ok";
+      const ratio = val / t;
+      if (ratio > worstRatio) {
+        worstRatio = ratio;
+        worst = n;
+      }
+    }
+    const cat = foodCategory(bundle.screener_rules.cats, f.matched || name);
+    const here = Number(f[worst] || 0);
+    const cands = [];
+    for (const [key, v] of Object.entries(bundle.whole_foods)) {
+      if (key === f.matched) continue;
+      if (foodCategory(bundle.screener_rules.cats, key) !== cat) continue;
+      if (Number(v[worst] || 0) < here * 0.75) {
+        cands.push({ name: key, k: v.k, p: v.p, na: v.na, serving: v.serving });
+      }
+    }
+    cands.sort((a, b) => (a[worst] || 0) - (b[worst] || 0));
+    return {
+      food: f.matched || name,
+      category: cat,
+      risk,
+      worst_nutrient: worst,
+      worst_value_mg: here,
+      flag: risk[worst] === "high",
+      swaps: cands.slice(0, limit),
+      note:
+        (risk[worst] === "high" ? "HIGH " + worst.toUpperCase() : "OK on " + worst.toUpperCase()) +
+        " - " +
+        (cands.length ? `try these lower-${worst.toUpperCase()} picks:` : "no clearly-lower swap in this category."),
+    };
+  }
+
+  function filterCookbook(cookbook, q, foodId) {
+    const query = String(q || "").trim().toLowerCase();
+    const fid = String(foodId || "").trim().toLowerCase();
+    const recipes = (cookbook.recipes || []).filter((item) => {
+      if (fid && !((item.food_ids || []).map((x) => String(x).toLowerCase()).includes(fid))) {
+        return false;
+      }
+      if (!query) return true;
+      const hay = [
+        item.name, item.title, item.category, item.notes, item.why,
+        ...(item.ingredients || []), ...(item.tags || []),
+      ].filter(Boolean).join(" ").toLowerCase();
+      return hay.includes(query);
+    });
+    return { ...cookbook, recipes };
+  }
+
+  async function lookupBarcodeOpenFoodFacts(rules, barcode) {
+    const digits = String(barcode || "").replace(/\D/g, "");
+    if (!digits) return { status: 404, body: { error: "Enter a numeric barcode." } };
+    const url = `https://world.openfoodfacts.org/api/v2/product/${digits}.json?fields=product_name,brands,ingredients_text,nutriments,serving_size`;
+    try {
+      const r = await origFetch(url);
+      const data = await r.json();
+      if (data.status !== 1 && !data.product) {
+        return { status: 404, body: { error: "Product not found. Enter the ingredients manually." } };
+      }
+      const p = data.product || {};
+      const nutr = p.nutriments || {};
+      const mg = (...keys) => {
+        for (const k of keys) {
+          const v = nutr[k];
+          if (v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v))) {
+            return Math.round(Number(v) * 1000);
+          }
+        }
+        return null;
+      };
+      let name = String(p.product_name || "").trim();
+      const brand = String(p.brands || "").split(",")[0].trim();
+      if (brand && !name.toLowerCase().includes(brand.toLowerCase())) name = `${brand} ${name}`.trim();
+      const info = {
+        name: name || `Item ${digits}`,
+        ingredients: String(p.ingredients_text || "").trim(),
+        k: mg("potassium_serving", "potassium_100g"),
+        p: mg("phosphorus_serving", "phosphorus_100g"),
+        na: mg("sodium_serving", "sodium_100g"),
+        serving: String(p.serving_size || "").trim(),
+        source: "openfoodfacts",
+        barcode: digits,
+      };
+      const sc = screenFood(rules, info.name, info.ingredients, info.k, info.p, info.na);
+      return { status: 200, body: { food: info, screen: sc } };
+    } catch (_) {
+      return { status: 404, body: { error: "Lookup failed. Check internet or enter ingredients manually." } };
+    }
+  }
+
+  async function handleApi(urlObj, init) {
+    const path = urlObj.pathname;
+    const bundle = await loadBundle();
+    let bodyObj = {};
+    if (init && typeof init.body === "string" && init.body) {
+      try { bodyObj = JSON.parse(init.body); } catch (_) { bodyObj = {}; }
+    }
+
+    if (path === "/api/presets") return jsonResp(bundle.presets);
+    if (path === "/api/recipes") return jsonResp(bundle.recipes);
+    if (path === "/api/business") return jsonResp(bundle.business);
+    if (path === "/api/launch-gates") return jsonResp(bundle.launch_gates);
+    if (path === "/api/glossary") return jsonResp(bundle.glossary);
+    if (path === "/api/grocery-lists") return jsonResp(bundle.grocery_lists);
+    if (path === "/api/clinical-content/status") return jsonResp(bundle.clinical_status);
+    if (path === "/api/policies") return jsonResp(bundle.policies);
+
+    if (path === "/api/screen") {
+      const sc = screenFood(
+        bundle.screener_rules,
+        bodyObj.food_name || "",
+        bodyObj.ingredients || "",
+        bodyObj.potassium_mg ?? null,
+        bodyObj.phosphorus_mg ?? null,
+        bodyObj.sodium_mg ?? null
+      );
+      return jsonResp(sc);
+    }
+
+    if (path === "/api/wholefood") {
+      const q = urlObj.searchParams.get("name") || "";
+      const wf = matchWholeFood(bundle.whole_foods, q);
+      if (!wf) return jsonResp({ error: "Not in the built-in food table. Enter nutrition manually or scan a barcode." }, 404);
+      const sc = screenFood(bundle.screener_rules, wf.name, "", wf.k, wf.p, wf.na);
+      return jsonResp({ food: wf, screen: sc });
+    }
+
+    if (path === "/api/swaps") {
+      const q = urlObj.searchParams.get("name") || "";
+      const lim = Number(urlObj.searchParams.get("limit") || 3);
+      const res = suggestSwaps(bundle, q, Number.isFinite(lim) ? lim : 3);
+      return jsonResp(res, res.error ? 404 : 200);
+    }
+
+    if (path === "/api/lookup") {
+      const res = await lookupBarcodeOpenFoodFacts(bundle.screener_rules, urlObj.searchParams.get("barcode") || "");
+      return jsonResp(res.body, res.status);
+    }
+
+    if (path === "/api/cookbook") {
+      return jsonResp(filterCookbook(bundle.cookbook, urlObj.searchParams.get("q"), urlObj.searchParams.get("food_id")));
+    }
+    if (path === "/api/cookbook/xref") {
+      const fid = String(urlObj.searchParams.get("food_id") || "");
+      const edges = (bundle.cookbook.xref_edges || []).filter((e) => e.food_id === fid);
+      return jsonResp({ food_id: fid, edges });
+    }
+    if (path === "/api/cookbook/migration") {
+      const q = String(urlObj.searchParams.get("q") || "").toLowerCase();
+      const items = (bundle.migration.items || []).filter((it) => !q || JSON.stringify(it).toLowerCase().includes(q));
+      return jsonResp({ ...bundle.migration, items: items.slice(0, 80) });
+    }
+    if (path === "/api/cookbook/import-candidates") {
+      const q = String(urlObj.searchParams.get("q") || "").toLowerCase();
+      const items = (bundle.imports.items || []).filter((it) => !q || JSON.stringify(it).toLowerCase().includes(q));
+      return jsonResp({ ...bundle.imports, items: items.slice(0, 80) });
+    }
+
+    if (path === "/api/photo/capabilities") {
+      return jsonResp({
+        vision_available: false,
+        ocr_available: false,
+        mode: "static-manual",
+        note: "Static web mode: enter or paste package ingredients and label numbers below for instant screening.",
+      });
+    }
+    if (path === "/api/photo/review") {
+      const serv = Math.max(1, Number(bodyObj.servings || 1));
+      const mult = (v) => (v === null || v === undefined ? null : Math.round(Number(v) * serv));
+      const sc = screenFood(
+        bundle.screener_rules,
+        "Reviewed label",
+        bodyObj.ingredients || "",
+        mult(bodyObj.potassium_mg),
+        mult(bodyObj.phosphorus_mg),
+        mult(bodyObj.sodium_mg)
+      );
+      return jsonResp({
+        summary: sc.summary,
+        ingredient_flags: sc.flags,
+        totals: {
+          sodium_mg: mult(bodyObj.sodium_mg),
+          potassium_mg: mult(bodyObj.potassium_mg),
+          phosphorus_mg: mult(bodyObj.phosphorus_mg),
+        },
+        servings: serv,
+        chef_swaps: [],
+        next_step: "Compare these totals against the personal limits set by your nephrologist or renal dietitian.",
+        disclaimer: sc.disclaimer,
+      });
+    }
+
+    if (path === "/api/coach") {
+      const q = String(bodyObj.question || "").trim();
+      const wf = matchWholeFood(bundle.whole_foods, q);
+      const sc = screenFood(bundle.screener_rules, q, q, wf ? wf.k : null, wf ? wf.p : null, wf ? wf.na : null);
+      const grounded = wf ? [wf.matched] : [];
+      const lines = [];
+      if (wf) {
+        lines.push(`Built-in reference for "${wf.matched}" (${wf.serving}): K ${wf.k} mg, P ${wf.p} mg, Na ${wf.na} mg, Fluid ${wf.fluid} mL.`);
+      }
+      lines.push(sc.summary);
+      if (sc.swaps.length) lines.push("Practical label check: " + sc.swaps.join(" "));
+      lines.push("Note: RenalShield is running in static educational mode, so interactive LLM coaching is offline here. Use the Screen tab or Guides for full ingredient & food-table checks, and confirm personal targets with your renal dietitian.");
+      return jsonResp({
+        answer: lines.join("\n\n"),
+        model: "static-food-table",
+        grounded_foods: grounded,
+        pii_stripped: [],
+      });
+    }
+
+    if (path.startsWith("/api/checkout/") && path.endsWith("/session")) {
+      return jsonResp({ ok: false, message: "Paid subscriptions remain off until clinical and release reviews are completed." }, 403);
+    }
+    if (path.startsWith("/api/license-inquiry/")) {
+      const planId = path.split("/").pop();
+      return jsonResp({
+        allowed: true,
+        plan_id: planId,
+        plan_name: planId,
+        next_step: "Email contact@northstarprime.net with your organization and intended educational use (no patient health information).",
+        message: "Static site mode: send non-sensitive licensing inquiries directly to contact@northstarprime.net.",
+      });
+    }
+    if (path === "/api/vip/redeem") {
+      return jsonResp({ valid: false, message: "Family/trial codes require the hosted RenalShield backend." }, 400);
+    }
+
+    return jsonResp({ error: "Not available in static mode." }, 404);
+  }
+
+  window.fetch = function (input, init) {
+    try {
+      const rawUrl = typeof input === "string" ? input : (input && input.url ? input.url : "");
+      const urlObj = new URL(rawUrl, window.location.origin);
+      if (urlObj.origin === window.location.origin && urlObj.pathname.startsWith("/api/")) {
+        return handleApi(urlObj, init);
+      }
+    } catch (_) {
+      // fall through to native fetch
+    }
+    return origFetch(input, init);
+  };
+})();

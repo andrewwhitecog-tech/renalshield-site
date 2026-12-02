@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RenalShield R">
+  <defs>
+    <linearGradient id="g" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2ce0cf"/>
+      <stop offset=".58" stop-color="#087b83"/>
+      <stop offset="1" stop-color="#082b3a"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#g)" stroke="#c7fff6" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M21 47V16h13.1c7.4 0 12 3.7 12 10.1 0 4.2-2.2 7.2-6.1 8.8L48 47h-8.9l-6.6-10.7h-3.8V47H21Zm7.7-17h4.7c3.3 0 5-1.2 5-3.8 0-2.7-1.7-3.9-5-3.9h-4.7V30Z" fill="#f5fffd"/>
+</svg>

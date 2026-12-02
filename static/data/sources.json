@@ -1,0 +1,536 @@
+{
+  "as_of_pacific": "2026-09-08",
+  "prepared_at_utc": "2026-09-09T05:27:39.072468+00:00",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Medicare: End-Stage Renal Disease",
+      "url": "https://www.medicare.gov/basics/end-stage-renal-disease",
+      "publication_or_update_date": null,
+      "source_type": "government patient guidance",
+      "accessed_pacific": "2026-09-08",
+      "claim": "ESRD can establish Medicare eligibility; enrollment, start dates and coordination require individual review.",
+      "limitation": "No determination of Andre's eligibility, payer order or out-of-pocket costs."
+    },
+    {
+      "id": "S02",
+      "title": "Medicare dialysis and transplant coverage, 2026 booklet",
+      "url": "https://www.medicare.gov/publications/10128-medicare-coverage-of-kidney-dialysis-kidney-transplant-services.pdf",
+      "publication_or_update_date": "2026",
+      "source_type": "government benefits publication",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Current benefits reference for dialysis, home training, transplant and immunosuppressive coverage.",
+      "limitation": "Older similarly named PDFs carry obsolete dollar amounts."
+    },
+    {
+      "id": "S03",
+      "title": "AKF Health Insurance Premium Program",
+      "url": "https://www.kidneyfund.org/get-assistance/health-insurance-premium-program",
+      "publication_or_update_date": null,
+      "source_type": "program owner",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Premium grants for eligible kidney failure patients with financial need; existing recipient support after transplant runs through the insurance plan year.",
+      "limitation": "Funding and application rules apply; not unrestricted cash."
+    },
+    {
+      "id": "S04",
+      "title": "AKF HIPP 2026 Patient Handbook",
+      "url": "https://www.kidneyfund.org/sites/default/files/media/documents/AKF-HIPP-Patient-Handbook-1-6-2026.pdf",
+      "publication_or_update_date": "2026-01-06",
+      "source_type": "program rules",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Dated application and administration reference for HIPP.",
+      "limitation": "Use with current program page; do not infer eligibility."
+    },
+    {
+      "id": "S05",
+      "title": "AKF Safety Net grants",
+      "url": "https://www.kidneyfund.org/get-assistance/safety-net-grants",
+      "publication_or_update_date": null,
+      "source_type": "program owner",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Assistance for uncovered urgent needs, including treatment transportation, prescriptions and essential supplies.",
+      "limitation": "Awards and available funding are not guaranteed."
+    },
+    {
+      "id": "S06",
+      "title": "NKF Cares",
+      "url": "https://www.kidney.org/treatment-support/cares",
+      "publication_or_update_date": null,
+      "source_type": "program owner",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Free information support at 855-653-2273, Monday-Friday 9am-7pm Eastern.",
+      "limitation": "Information and referrals, not diagnosis or individual treatment."
+    },
+    {
+      "id": "S07",
+      "title": "NKF PEERS",
+      "url": "https://www.kidney.org/treatment-support/peers",
+      "publication_or_update_date": null,
+      "source_type": "program owner",
+      "accessed_pacific": "2026-09-08",
+      "claim": "One-to-one support for adult US/Puerto Rico patients, living donors and care partners.",
+      "limitation": "Peer experience does not establish medical efficacy."
+    },
+    {
+      "id": "S08",
+      "title": "NKF Home Dialysis Hub",
+      "url": "https://www.kidney.org/treatment-support/dialysis/home-dialysis",
+      "publication_or_update_date": null,
+      "source_type": "patient education publisher",
+      "accessed_pacific": "2026-09-08",
+      "claim": "PD and home-HD education, preparation, household and care-partner resources.",
+      "limitation": "Modality suitability is individual; a home program must assess feasibility."
+    },
+    {
+      "id": "S09",
+      "title": "CMS ESRD Network Program 2026-2031",
+      "url": "https://www.cms.gov/medicare/quality/quality-improvement-programs/end-stage-renal-disease-esrd-network-programs",
+      "publication_or_update_date": "2026",
+      "source_type": "government directory",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Current 18-network contractor directory and home/transplant/quality roles.",
+      "limitation": "New contractors differ from older local directory pages; verify geography."
+    },
+    {
+      "id": "S10",
+      "title": "NLDAC eligibility",
+      "url": "https://www.livingdonorassistance.org/Get-Help/Who-can-Apply",
+      "publication_or_update_date": null,
+      "source_type": "program owner",
+      "accessed_pacific": "2026-09-08",
+      "claim": "September eligibility transition announced; current page says existing criteria remain until finalized.",
+      "limitation": "Do not present the announced future rules as already effective."
+    },
+    {
+      "id": "S11",
+      "title": "NLDAC reimbursement FAQ",
+      "url": "https://www.livingdonorassistance.org/Resources/FAQs",
+      "publication_or_update_date": null,
+      "source_type": "program owner",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Eligible donor travel, lost wages and dependent-care reimbursement; apply before costs.",
+      "limitation": "Funding maximums, prior approval and other payer rules apply."
+    },
+    {
+      "id": "S12",
+      "title": "NKR donor and Donor Shield FAQ",
+      "url": "https://www.kidneyregistry.com/for-donors/faq-for-donors/",
+      "publication_or_update_date": null,
+      "source_type": "program owner",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Paired exchange, vouchers and qualifying Donor Shield expense protections.",
+      "limitation": "Center participation and written program terms govern; no organ or timing guarantee."
+    },
+    {
+      "id": "S13",
+      "title": "HRSA Find an Organ Transplant Center",
+      "url": "https://opotxfind.hrsa.gov/",
+      "publication_or_update_date": null,
+      "source_type": "government directory",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Official center locator.",
+      "limitation": "Directory presence does not mean a program accepts a particular patient or insurer."
+    },
+    {
+      "id": "S14",
+      "title": "SRTR patient-friendly FAQ",
+      "url": "https://srtr.hrsa.gov/getting-started/faqs/",
+      "publication_or_update_date": null,
+      "source_type": "government-funded registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Program data support center comparisons but cannot identify one universally best center.",
+      "limitation": "Case mix, offer practices, travel, payer access and personal circumstances matter."
+    },
+    {
+      "id": "S15",
+      "title": "CMS Dialysis Facility Care Compare",
+      "url": "https://www.cms.gov/training-education/cms-open-door-forums/end-stage-renal-disease-esrd-dialysis-facility-care-compare",
+      "publication_or_update_date": "2026",
+      "source_type": "government quality resource",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Public facility information and quality comparisons.",
+      "limitation": "Historical aggregate performance is not a personal forecast."
+    },
+    {
+      "id": "S16",
+      "title": "NIDDK financial help for kidney failure",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/financial-help-treatment",
+      "publication_or_update_date": null,
+      "source_type": "government patient guidance",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Social workers, SHIP, Medicaid, Medicare Savings Programs and other support routes.",
+      "limitation": "Use current Medicare/state sources for changing amounts and eligibility."
+    },
+    {
+      "id": "S17",
+      "title": "AKF Kidney Action Week",
+      "url": "https://www.kidneyfund.org/kidney-action-week",
+      "publication_or_update_date": "2026-09-08 to 2026-09-10",
+      "source_type": "program owner",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Free virtual event: Sept 9 clinical trials/advancements; Sept 10 technology/emerging trends.",
+      "limitation": "Session times and registration logistics must be checked on event page; no registration submitted."
+    },
+    {
+      "id": "S18",
+      "title": "eGenesis Sept 3 clinical update",
+      "url": "https://egenesisbio.com/news-media/press-releases/egenesis-announces-clinical-update-in-ongoing-expanded-access-study-of-egen-2784-in-patients-with-kidney-failure",
+      "publication_or_update_date": "2026-09-03",
+      "source_type": "company announcement",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Five expanded-access recipients; company reports two subsequent human transplants; RESTORE expected Q1 2027.",
+      "limitation": "Small uncontrolled experience; planned start is not recruitment; kidney trial NCT ID not found."
+    },
+    {
+      "id": "S19",
+      "title": "UCSF Kidney Project patient FAQ",
+      "url": "https://pharm.ucsf.edu/kidney/device/faq",
+      "publication_or_update_date": null,
+      "source_type": "research institution",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Implantable bioartificial kidney and iHemo remain developmental; no clinical trials or waitlist.",
+      "limitation": "Timelines and performance are development goals, not demonstrated human outcomes."
+    },
+    {
+      "id": "S20",
+      "title": "CONVINCE randomized trial",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2304820",
+      "publication_or_update_date": "2023-06-16",
+      "source_type": "peer-reviewed randomized trial",
+      "accessed_pacific": "2026-09-08",
+      "claim": "High-dose HDF vs high-flux HD: deaths 17.3% vs 21.9%; HR 0.77, 95% CI 0.65-0.93, median 30 months.",
+      "limitation": "Selected European patients able to achieve high convection volumes; not every patient or machine."
+    },
+    {
+      "id": "S21",
+      "title": "Fresenius Q2 2026 report",
+      "url": "https://freseniusmedicalcare.com/en/media/newsroom/q2-2026/",
+      "publication_or_update_date": "2026-08",
+      "source_type": "company operating update",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Large-scale 5008X U.S. launch began early 2026 and replacement rollout is progressing.",
+      "limitation": "Availability at Andre's center not verified; corporate report not comparative efficacy evidence."
+    },
+    {
+      "id": "S22",
+      "title": "Fresenius 5008X updated clearance",
+      "url": "https://freseniusmedicalcare.com/en/media/newsroom/fresenius-medical-care-begins-broader-us-commercialization-of-5008x-caresystem-achieves-key-milestones-in-efforts-to-introduce-high-volume-hemodiafiltration-dialysis-therapy-to-individuals-with-kidney-disease-in-the-us/",
+      "publication_or_update_date": "2025-06-04",
+      "source_type": "manufacturer regulatory announcement",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Updated HDF-capable 5008X received 510(k) clearance.",
+      "limitation": "510(k) clearance does not prove superiority or universal access."
+    },
+    {
+      "id": "S23",
+      "title": "FDA Quanta home-use 510(k) record",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfTPLC/tplc.cfm?ID=2255&manufacturer=QUANTA+DIALYSIS+TECHNOLOGIES%2C+LTD.&min_report_year=2021&pmndecision=SUBSTANTIALLY+EQUIVALENT",
+      "publication_or_update_date": "2026-08-31",
+      "source_type": "regulator database",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Home-use category identifies SC+ K242269.",
+      "limitation": "Exact configuration, training, prescription and local provision still matter."
+    },
+    {
+      "id": "S24",
+      "title": "FDA Tablo updated 510(k) record",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K253412",
+      "publication_or_update_date": "2026-01-26",
+      "source_type": "regulator database",
+      "accessed_pacific": "2026-09-08",
+      "claim": "K253412 Tablo decision is substantially equivalent.",
+      "limitation": "Do not infer every configuration has every setting indication."
+    },
+    {
+      "id": "S25",
+      "title": "FDA Tablo correction notice",
+      "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/outset-medical-inc-recalls-certain-tablo-hemodialysis-systems-risk-patient-exposure-higher-allowable",
+      "publication_or_update_date": "2024",
+      "source_type": "regulator safety notice",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Certain affected devices needed tubing correction; notice distinguishes correction from product removal.",
+      "limitation": "Historic recall does not identify a current patient's serial number or correction status."
+    },
+    {
+      "id": "S26",
+      "title": "Kidney donor machine-perfusion randomized trial",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2118265",
+      "publication_or_update_date": "2023-02-01",
+      "source_type": "peer-reviewed randomized trial",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Delayed graft function 19% machine perfusion vs 30% donor hypothermia; one-year graft survival similar.",
+      "limitation": "These strategies and donor cohort cannot be generalized to all perfusion technologies."
+    },
+    {
+      "id": "S27",
+      "title": "Normothermic vs hypothermic kidney perfusion RCT",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41453736/",
+      "publication_or_update_date": "2025-12-24",
+      "source_type": "peer-reviewed randomized trial",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Recent direct comparison located for specialist review.",
+      "limitation": "Abstract extraction partly blocked in direct client; no efficacy conclusion used in this packet."
+    },
+    {
+      "id": "S28",
+      "title": "MDR-101 phase 3 tolerance trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39922283/",
+      "publication_or_update_date": "2025-02-06",
+      "source_type": "peer-reviewed randomized trial",
+      "accessed_pacific": "2026-09-08",
+      "claim": "15 of 20 treated recipients reached >2 years off immunosuppression in HLA-matched living-sibling study.",
+      "limitation": "Highly selected small population with conditioning; not permission to stop medicines."
+    },
+    {
+      "id": "S29",
+      "title": "EMA Idefirix",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/idefirix",
+      "publication_or_update_date": "product information updated 2025-07-02",
+      "source_type": "regulator product record",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Conditional EU authorization for selected highly sensitized positive-crossmatch deceased-donor recipients.",
+      "limitation": "EU authorization is not U.S. approval; standard post-transplant immunosuppression still required."
+    },
+    {
+      "id": "S30",
+      "title": "Hansa imlifidase FDA action-date announcement",
+      "url": "https://www.hansabiopharma.com/files/Main/1219/4317024/2026-03-04-bla-fda-pdufa-dec-imlifidase-pr-eng-final.pdf",
+      "publication_or_update_date": "2026-03-04",
+      "source_type": "company regulatory announcement",
+      "accessed_pacific": "2026-09-08",
+      "claim": "FDA action target reported as December 19, 2026.",
+      "limitation": "Target date is not approval and can change; a secondary story incorrectly said December 9."
+    },
+    {
+      "id": "S31",
+      "title": "Vafseo FDA label",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215192s003lbl.pdf",
+      "publication_or_update_date": "2026-03",
+      "source_type": "regulator label",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Anemia in adults receiving dialysis at least three months; important cardiovascular/thrombotic boxed warning.",
+      "limitation": "Not demonstrated to improve fatigue, quality of life or well-being; monitoring and interactions matter."
+    },
+    {
+      "id": "S32",
+      "title": "Xphozah FDA label",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/213931s005lbl.pdf",
+      "publication_or_update_date": "2025",
+      "source_type": "regulator label",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Adjunct phosphate reduction in adults with CKD on dialysis with inadequate binder response or binder intolerance.",
+      "limitation": "Diarrhea can be severe; no suggestion to change medicines or remove binders independently."
+    },
+    {
+      "id": "S33",
+      "title": "Korsuva current DailyMed label",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c7b81f2-0fd3-47cb-8b0f-185e07f19c87",
+      "publication_or_update_date": "2025-08-26",
+      "source_type": "official label repository",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Moderate-to-severe CKD-associated itching in adults on hemodialysis.",
+      "limitation": "Not recommended for PD in the label; dizziness, somnolence, mental changes and falls require discussion."
+    },
+    {
+      "id": "S34",
+      "title": "DefenCath FDA approval evidence",
+      "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-drug-under-special-pathway-patients-receiving-hemodialysis",
+      "publication_or_update_date": "2023",
+      "source_type": "regulator decision",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Catheter lock for adults receiving chronic HD through a central venous catheter to lower bloodstream infection incidence.",
+      "limitation": "Specific catheter population; not injected into the body or used as a flush; heparin-associated risks."
+    },
+    {
+      "id": "S35",
+      "title": "GSK Jesduvroq US product status",
+      "url": "https://www.gsk-ecs.com/gskstorefront/gskEcs/en_US/USD/RootCategory/Vaccines/JESDUVROQ-TABLET-8MG-1X30/p/60000000135474",
+      "publication_or_update_date": "discontinued 2024-12-19",
+      "source_type": "manufacturer product catalog",
+      "accessed_pacific": "2026-09-08",
+      "claim": "GSK says this product is discontinued and no longer sold.",
+      "limitation": "Historical FDA approval does not establish current availability; not a regulatory withdrawal determination."
+    },
+    {
+      "id": "S36",
+      "title": "KDIGO CKD guideline status",
+      "url": "https://kdigo.org/guidelines/ckd-evaluation-and-management/",
+      "publication_or_update_date": null,
+      "source_type": "guideline publisher",
+      "accessed_pacific": "2026-09-08",
+      "claim": "2024 CKD guideline remains current; focused treatment chapter update is underway.",
+      "limitation": "A draft or planned update is not final guidance."
+    },
+    {
+      "id": "S37",
+      "title": "KDIGO 2024 CKD guideline",
+      "url": "https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2024-CKD-Guideline.pdf",
+      "publication_or_update_date": "2024; official file retrieved 2026",
+      "source_type": "clinical guideline",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Foundational kidney-protection evidence applies to defined CKD populations; SGLT2 guidance draws a kidney-replacement-therapy boundary.",
+      "limitation": "Do not extrapolate delaying dialysis to reversing established dialysis dependence."
+    },
+    {
+      "id": "S38",
+      "title": "Vascularized kidney organoids",
+      "url": "https://www.nature.com/articles/s44385-025-00063-5",
+      "publication_or_update_date": "2026",
+      "source_type": "primary experimental paper",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Vascularization and filtration experiments advance engineered kidney tissue.",
+      "limitation": "Preclinical tissue function is not a complete transplantable organ or demonstrated dialysis independence in patients."
+    },
+    {
+      "id": "S39",
+      "title": "Organoids in porcine ex-vivo perfused kidneys",
+      "url": "https://www.nature.com/articles/s41551-025-01542-1",
+      "publication_or_update_date": "2025",
+      "source_type": "primary experimental paper",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Scalable organoid production tested in pig kidneys during ex-vivo perfusion and subsequent animal experiments.",
+      "limitation": "Preclinical; no clinical replacement-organ conclusion."
+    },
+    {
+      "id": "S40",
+      "title": "Microfluidic bioprinting of renal organoids",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40398439/",
+      "publication_or_update_date": "2025-05",
+      "source_type": "primary experimental paper",
+      "accessed_pacific": "2026-09-08",
+      "claim": "Bioprinting method produces renal organoid models that respond to nephrotoxic challenge.",
+      "limitation": "Drug-model function is not full human kidney function."
+    },
+    {
+      "id": "S41",
+      "title": "Wyss kidney engineering platform",
+      "url": "https://wyss.harvard.edu/technology/kidney-engineering-technology-for-new-tissue-replacement-therapies/",
+      "publication_or_update_date": null,
+      "source_type": "research institution",
+      "accessed_pacific": "2026-09-08",
+      "claim": "SWIFT and multimaterial bioprinting aim to build vascularized kidney tissue.",
+      "limitation": "Translation remains developmental; old waitlist figures on this page were not reused."
+    },
+    {
+      "id": "NCT06878560",
+      "title": "Study to Evaluate the Safety and Efficacy of the 10 GE Xenokidney in Patients With ESRD",
+      "url": "https://clinicaltrials.gov/study/NCT06878560",
+      "publication_or_update_date": "2026-03-27",
+      "source_type": "official public trial registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "RECRUITING; phase ['PHASE1', 'PHASE2']; has posted results: False",
+      "limitation": "Registry status can lag; site status and full criteria govern. Estimated enrollment is not recruited count."
+    },
+    {
+      "id": "NCT07508787",
+      "title": "A Study Comparing Siplizumab With Rabbit Anti-Thymocyte Globulin to Help the Body Accept a Kidney Transplant",
+      "url": "https://clinicaltrials.gov/study/NCT07508787",
+      "publication_or_update_date": "2026-09-02",
+      "source_type": "official public trial registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "RECRUITING; phase ['PHASE2']; has posted results: False",
+      "limitation": "Registry status can lag; site status and full criteria govern. Estimated enrollment is not recruited count."
+    },
+    {
+      "id": "NCT06972069",
+      "title": "Tolerance Through Mixed Chimerism (Sip-Tego)",
+      "url": "https://clinicaltrials.gov/study/NCT06972069",
+      "publication_or_update_date": "2026-07-22",
+      "source_type": "official public trial registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "RECRUITING; phase ['EARLY_PHASE1']; has posted results: False",
+      "limitation": "Registry status can lag; site status and full criteria govern. Estimated enrollment is not recruited count."
+    },
+    {
+      "id": "NCT04803058",
+      "title": "A Study of TCD601 in the Induction of Tolerance in Renal Transplantation (PERSPECTIVE)",
+      "url": "https://clinicaltrials.gov/study/NCT04803058",
+      "publication_or_update_date": "2026-07-13",
+      "source_type": "official public trial registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "TERMINATED; phase ['PHASE2']; has posted results: False",
+      "limitation": "Registry status can lag; site status and full criteria govern. Estimated enrollment is not recruited count."
+    },
+    {
+      "id": "NCT04803006",
+      "title": "A Study of TCD601 in the Induction of Tolerance in Renal Transplantation (PANORAMA)",
+      "url": "https://clinicaltrials.gov/study/NCT04803006",
+      "publication_or_update_date": "2026-02-06",
+      "source_type": "official public trial registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "TERMINATED; phase ['PHASE2']; has posted results: False",
+      "limitation": "Registry status can lag; site status and full criteria govern. Estimated enrollment is not recruited count."
+    },
+    {
+      "id": "NCT04935177",
+      "title": "Renal Function in Highly Sensitized Patients 1 Year After Desensitization With Imlifidase Prior to DD Kidney Tx",
+      "url": "https://clinicaltrials.gov/study/NCT04935177",
+      "publication_or_update_date": "2026-04-30",
+      "source_type": "official public trial registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "COMPLETED; phase ['PHASE3']; has posted results: False",
+      "limitation": "Registry status can lag; site status and full criteria govern. Estimated enrollment is not recruited count."
+    },
+    {
+      "id": "NCT03363945",
+      "title": "Cellular Immunotherapy in Recipients of HLA-matched, Living Donor Kidney Transplants",
+      "url": "https://clinicaltrials.gov/study/NCT03363945",
+      "publication_or_update_date": "2024-06-07",
+      "source_type": "official public trial registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "COMPLETED; phase ['PHASE3']; has posted results: False",
+      "limitation": "Registry status can lag; site status and full criteria govern. Estimated enrollment is not recruited count."
+    },
+    {
+      "id": "NCT05099770",
+      "title": "Proact: A Study of REACT in Subjects With Type 2 Diabetes Mellitus and Chronic Kidney Disease",
+      "url": "https://clinicaltrials.gov/study/NCT05099770",
+      "publication_or_update_date": "2026-08-11",
+      "source_type": "official public trial registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "ACTIVE_NOT_RECRUITING; phase ['PHASE3']; has posted results: False",
+      "limitation": "Registry status can lag; site status and full criteria govern. Estimated enrollment is not recruited count."
+    },
+    {
+      "id": "NCT06314503",
+      "title": "First-in-human Study to Examine Safety of a New Peritoneal Dialysis Device (WEAKID) in End-stage Kidney Disease Patients",
+      "url": "https://clinicaltrials.gov/study/NCT06314503",
+      "publication_or_update_date": "2025-07-18",
+      "source_type": "official public trial registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "RECRUITING; phase ['NA']; has posted results: False",
+      "limitation": "Registry status can lag; site status and full criteria govern. Estimated enrollment is not recruited count."
+    },
+    {
+      "id": "NCT06024135",
+      "title": "Safety and Efficacy Assessments of NeoKidney\u00ae in ESRD Patients Treated With Short Daily Hemodialysis",
+      "url": "https://clinicaltrials.gov/study/NCT06024135",
+      "publication_or_update_date": "2024-03-21",
+      "source_type": "official public trial registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "UNKNOWN; phase ['NA']; has posted results: False",
+      "limitation": "Registry status can lag; site status and full criteria govern. Estimated enrollment is not recruited count."
+    },
+    {
+      "id": "NCT05827588",
+      "title": "Late Feasibility Study to Evaluate Safety and Efficacy of AWAK PD Device in Subjects With ESKD.",
+      "url": "https://clinicaltrials.gov/study/NCT05827588",
+      "publication_or_update_date": "2024-07-31",
+      "source_type": "official public trial registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "COMPLETED; phase ['NA']; has posted results: False",
+      "limitation": "Registry status can lag; site status and full criteria govern. Estimated enrollment is not recruited count."
+    },
+    {
+      "id": "NCT02280005",
+      "title": "24 Hour Use of the Wearable Artificial Kidney",
+      "url": "https://clinicaltrials.gov/study/NCT02280005",
+      "publication_or_update_date": "2017-07-18",
+      "source_type": "official public trial registry",
+      "accessed_pacific": "2026-09-08",
+      "claim": "COMPLETED; phase ['NA']; has posted results: False",
+      "limitation": "Registry status can lag; site status and full criteria govern. Estimated enrollment is not recruited count."
+    }
+  ]
+}

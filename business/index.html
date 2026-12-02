@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RenalShield — Free Kidney-Aware Food Screener for CKD &amp; Dialysis</title>
+
+<!-- Discoverability + link previews. The guide pages (renal_guides.py `_shell`) already
+     carried these; the homepage did not, so every share of the front door rendered as a
+     bare URL with no title, blurb, or image — the worst possible first impression for a
+     health product, where trust is the whole conversion. Added 2026-07-30.
+     Wording stays inside the not-treatment line: describes what the tool does, claims
+     no clinical effect. -->
+<meta name="description" content="Free food screener for CKD and dialysis patients. Compare potassium, phosphorus, sodium, and ingredients, explore practical swaps, and track care-team targets. No login. Educational, not medical advice.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#087b83">
+<link rel="canonical" href="https://www.renalshield.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RenalShield">
+<meta property="og:url" content="https://www.renalshield.com/">
+<meta property="og:title" content="RenalShield — Free Kidney-Aware Food Screener">
+<meta property="og:description" content="Compare a food's potassium, phosphorus, sodium, and ingredients against care-team targets you choose to track. Free, no login. Built with and for dialysis patients.">
+<meta property="og:image" content="https://www.renalshield.com/static/explainer_poster.jpg">
+<meta property="og:image:alt" content="RenalShield — a free food screener for kidney patients.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RenalShield — Free Kidney-Aware Food Screener">
+<meta name="twitter:description" content="Compare a food's potassium, phosphorus, sodium, and ingredients against care-team targets you choose to track. Free, no login.">
+<meta name="twitter:image" content="https://www.renalshield.com/static/explainer_poster.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.renalshield.com/#website",
+      "url": "https://www.renalshield.com/",
+      "name": "RenalShield",
+      "description": "A free, patient-built educational tool for comparing food labels and tracking care-team targets with kidney health in mind.",
+      "publisher": {"@id": "https://www.renalshield.com/#organization"}
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.renalshield.com/#application",
+      "url": "https://www.renalshield.com/",
+      "name": "RenalShield",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript in a modern web browser",
+      "isAccessibleForFree": true,
+      "description": "An educational food-label screener and browser-local tracker for people living with CKD or dialysis and the people who cook beside them. It does not provide medical advice, diagnosis, or treatment.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {"@id": "https://www.renalshield.com/#organization"}
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.renalshield.com/#organization",
+      "name": "NorthStar Prime",
+      "url": "https://northstarprime.net/",
+      "brand": {
+        "@type": "Brand",
+        "name": "RenalShield"
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23087b83'/%3E%3Ctext x='32' y='42' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/renalshield.css">
+<meta name="google-site-verification" content="Ktr1fE9v04beIQAoXKRNr7C8GfuaTPDBgjk5VDWDp-o">
+</head>
+<body>
+<a class="skip-link" href="#screen-form">Skip to food screening</a>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">R</div><div><h1>RenalShield</h1><p class="sub">Read a label. Keep your notes. Bring questions to your care team.</p></div></div>
+    <div class="rs-u001">
+      <a class="status rs-u002" href="https://buy.stripe.com/14A3cv3OS4hDbfwf6D4gg00" target="_blank" rel="noopener" title="Keep RenalShield free for kidney patients — $5/mo"><span class="rs-u003"></span> Support us</a>
+      <div class="status"><span></span> Patient-built educational tool</div>
+    </div>
+  </header>
+
+  <section class="view on" id="v-screen">
+    <section class="everywhere" aria-labelledby="everywhere-title">
+      <p class="eyebrow">Free food-label screening · no account needed</p>
+      <h2 id="everywhere-title">Start with the label in your hand.</h2>
+      <p>Enter ingredients and any listed nutrition amounts, or choose a food from the library. RenalShield is an educational tool for people living with CKD or dialysis and those who cook with them.</p>
+      <div class="everywhere-actions"><a id="screen_food_link" href="#screen-form">Screen a food label</a><a class="secondary" href="#scan" data-nav-target="scan">Use a barcode</a></div>
+      <p class="hero-boundary">Educational, not medical advice. Your care team sets your personal targets.</p>
+    </section>
+    <p class="tag">Prefer a photo? <a href="/photo">Open Photo Companion</a>. New to the tools? <a href="/for-everyone">Find your starting point</a> or explore the <a href="/diabetes-kidney">diabetes + kidney toolkit</a>.</p>
+    <details class="rs-u004">
+      <summary class="rs-u005">&#9654; New here? Watch how RenalShield works (60 seconds)</summary>
+      <video controls preload="none" poster="/static/explainer_poster.jpg" class="rs-u006" src="/static/renalshield_explainer.mp4"></video>
+    </details>
+    <div class="layout">
+      <div>
+        <div class="card" id="screen-form" tabindex="-1">
+          <h2>Screen a food</h2>
+          <p class="muted">Copy what the package lists. Leave amounts blank when they are unknown; do not guess.</p>
+          <label for="s_preset">Preloaded food library <span class="h">optional</span></label>
+          <select id="s_preset"><option value="">Choose a common food or risk pattern…</option></select>
+          <label for="s_name">Food name <span class="h">(optional)</span></label>
+          <input id="s_name" placeholder="deli turkey, cola, frozen dinner">
+          <label for="s_ing">Ingredients <span class="h">paste from the package</span></label>
+          <textarea id="s_ing" placeholder="turkey, water, salt, sodium phosphate, dextrose"></textarea>
+          <p class="field-note" id="nutrition-note">Nutrition per serving · optional</p>
+          <div class="row"><div><label for="s_k">Potassium (mg)</label><input id="s_k" type="number" min="0" placeholder="K mg"></div><div><label for="s_p">Phosphorus (mg)</label><input id="s_p" type="number" min="0" placeholder="P mg"></div><div><label for="s_na">Sodium (mg)</label><input id="s_na" type="number" min="0" placeholder="Na mg"></div><div><label for="s_fl">Fluid (mL)</label><input id="s_fl" type="number" min="0" placeholder="Fluid ml"></div></div>
+          <button class="btn" id="s_go">Screen this food</button>
+        </div>
+        <div id="s_result" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <aside class="card">
+        <h2>Food library</h2>
+        <p class="muted" id="presets_status" role="status" aria-live="polite">Loading the optional food library…</p>
+        <button class="mini-btn" id="presets_retry" type="button" hidden>Try loading the library again</button>
+        <div class="filterbar">
+          <div><label for="s_filter">Search the food library</label><input id="s_filter" placeholder="Search foods, additives, drinks"></div>
+          <div><label for="s_category">Food category</label><select id="s_category"><option value="">All categories</option></select></div>
+        </div>
+        <div id="s_count" class="countline"></div>
+        <div id="s_quick" class="library"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-scan">
+    <h2>Scan a Barcode</h2>
+    <div class="layout">
+      <div class="card">
+        <video id="cam" class="cam" playsinline muted hidden></video>
+        <button class="btn" id="cam_btn">Use camera to scan</button>
+        <p class="muted">Or enter the barcode number</p>
+        <div class="row"><div class="rs-u007"><label for="bc">Barcode number</label><input id="bc" inputmode="numeric" placeholder="e.g. 5449000000996"></div><div><button class="btn sec rs-u008" id="bc_go">Look up</button></div></div>
+        <p class="muted rs-u009" id="scan_status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="scan_result"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-today">
+    <h2>Today <span class="day" id="t_day"></span></h2>
+    <p class="muted">Private by design: this log stays in this browser. RenalShield does not upload it to a shared server.</p>
+    <div class="layout">
+      <div>
+        <div class="card" id="t_meters"></div>
+        <div class="card">
+          <h2>Quick Add</h2>
+          <label for="t_preset">Use a preset</label>
+          <select id="t_preset"><option value="">Choose food/drink preset…</option></select>
+          <label for="t_name">Or enter a food/drink</label>
+          <input id="t_name" placeholder="e.g. banana, coffee, milk">
+          <div class="row rs-u010"><div><label for="t_k">Potassium (mg)</label><input id="t_k" type="number" min="0" placeholder="K mg"></div><div><label for="t_p">Phosphorus (mg)</label><input id="t_p" type="number" min="0" placeholder="P mg"></div><div><label for="t_na">Sodium (mg)</label><input id="t_na" type="number" min="0" placeholder="Na mg"></div><div><label for="t_fl">Fluid (mL)</label><input id="t_fl" type="number" min="0" placeholder="Fluid ml"></div></div>
+          <button class="btn" id="t_add">Add to today</button>
+          <p class="muted rs-u010">Common foods can auto-fill from the built-in table; presets fill immediately.</p>
+        </div>
+      </div>
+      <div class="card"><h2 class="rs-u011">Logged</h2><div id="t_items"></div><p class="mini today-status" id="today_status" role="status" aria-live="polite"></p></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-journal">
+    <h2>Journal <span class="day">non-diagnostic</span></h2>
+    <p class="muted">Private by design: check-ins and labs stay in this browser. Clear this site's browser data to remove them.</p>
+    <div class="layout">
+      <div>
+        <div class="card">
+          <h2>Daily Check-In</h2>
+          <div class="row"><div><label for="j_w">Weight (kg)</label><input id="j_w" type="number" min="0" placeholder="Weight kg"></div><div><label for="j_bps">Systolic blood pressure</label><input id="j_bps" type="number" min="0" placeholder="BP sys"></div><div><label for="j_bpd">Diastolic blood pressure</label><input id="j_bpd" type="number" min="0" placeholder="BP dia"></div></div>
+          <div class="row rs-u010">
+            <div><label for="j_energy">Energy</label><select id="j_energy"><option value="">Energy…</option><option value="1">1 low</option><option value="2">2</option><option value="3">3 ok</option><option value="4">4</option><option value="5">5 great</option></select></div>
+            <div><label for="j_swell">Swelling</label><select id="j_swell"><option value="">Swelling…</option><option value="0">None</option><option value="1">Mild</option><option value="2">Moderate</option><option value="3">Severe</option></select></div>
+          </div>
+          <label for="j_notes">Notes (optional)</label><input id="j_notes" placeholder="Notes (optional)" class="rs-u010">
+          <button class="btn" id="j_save">Save check-in</button>
+        </div>
+        <div class="card">
+          <h2>Labs</h2>
+          <div class="row"><div><label for="l_k">Potassium (mEq/L)</label><input id="l_k" type="number" min="0" step="0.1" placeholder="K mEq/L"></div><div><label for="l_p">Phosphorus (mg/dL)</label><input id="l_p" type="number" min="0" step="0.1" placeholder="Phos mg/dL"></div><div><label for="l_ca">Calcium (mg/dL)</label><input id="l_ca" type="number" min="0" step="0.1" placeholder="Ca mg/dL"></div></div>
+          <div class="row rs-u010"><div><label for="l_alb">Albumin</label><input id="l_alb" type="number" min="0" step="0.1" placeholder="Albumin"></div><div><label for="l_ktv">Kt/V</label><input id="l_ktv" type="number" min="0" step="0.01" placeholder="Kt/V"></div><div><label for="l_hgb">Hemoglobin</label><input id="l_hgb" type="number" min="0" step="0.1" placeholder="Hgb"></div></div>
+          <button class="btn sec" id="l_save">Save labs</button>
+        </div>
+      </div>
+      <div class="card"><h2 class="rs-u011">Recent</h2><div id="j_list"></div><p class="mini journal-status" id="journal_status" role="status" aria-live="polite"></p></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-more">
+    <div class="layout">
+      <div>
+        <h2>VIP / Family Access</h2>
+        <div class="card" id="vip_card">
+          <div id="vip_status"></div>
+          <p class="muted rs-u008" id="vip_hint">Have a family or trial code? Redeem it here. Code access is separate from optional support and Consumer Plus subscriptions.</p>
+          <div class="row rs-u012"><div class="rs-u007"><label for="vip_code">Family or trial code</label><input id="vip_code" placeholder="RS-VIP-XXXX-XXXX" autocomplete="off" class="rs-u013"></div><div><button class="btn sec rs-u008" id="vip_go">Redeem</button></div></div>
+          <p class="mini rs-u010" id="vip_msg"></p>
+        </div>
+        <h2>Your Care-Team Targets</h2>
+        <div class="card">
+          <p class="muted rs-u008">The examples below are educational only, not prescriptions. Personal targets vary with labs, treatment, urine output, medicines, and your care plan. Save values only when they came from your kidney or dialysis care team.</p>
+          <p class="mini rs-u010"><b>Educational examples — selecting one only fills the form. It does not make the values personal or save them.</b></p>
+          <div id="c_presets" class="quick-grid rs-u014"></div>
+          <div class="row"><div><label for="c_k">Potassium mg</label>
+          <input id="c_k" type="number"></div><div><label for="c_p">Phosphorus mg</label>
+          <input id="c_p" type="number"></div></div>
+          <div class="row rs-u015"><div><label for="c_na">Sodium mg</label>
+          <input id="c_na" type="number"></div><div><label for="c_fl">Fluid ml</label>
+          <input id="c_fl" type="number"></div></div>
+          <label class="mini rs-u022"><input id="c_clinic_confirm" type="checkbox" class="rs-u023"> I confirm these targets came from my kidney or dialysis care team.</label>
+          <label for="c_source_note">Optional source note</label>
+          <input id="c_source_note" maxlength="200" placeholder="Example: dialysis dietitian visit — do not enter names or account numbers">
+          <button class="btn" id="c_save">Save care-team targets</button>
+          <p class="mini private-data-status" id="c_limit_status" role="status" aria-live="polite"></p>
+        </div>
+        <h2>Your Private Browser Data</h2>
+        <div class="card" aria-describedby="private_data_note">
+          <p class="muted rs-u008" id="private_data_note">Food logs, limits, check-ins, and lab notes stay in this browser. Export a private backup before clearing this device. Before restoring, RenalShield shows the selected backup's date and record counts. Restoring a backup replaces the health data currently in this browser. Exported files can contain sensitive health information—store them carefully.</p>
+          <div class="privacy-actions">
+            <button class="btn sec" id="private_export" type="button">Export private data</button>
+            <button class="btn sec" id="private_import" type="button">Restore from backup</button>
+            <button class="btn danger" id="private_erase" type="button">Erase health data</button>
+            <input id="private_import_file" type="file" accept="application/json,.json" hidden>
+          </div>
+          <p class="mini private-data-status" id="private_data_status" role="status" aria-live="polite"></p>
+        </div>
+        <h2>Special Considerations</h2>
+        <div class="card rs-u016">
+          <h3 class="rs-u017">Diabetes + Kidney Toolkit</h3>
+          <p class="muted rs-u018">Kidney-specific low-glucose and sick-day cautions, clinician-ready questions, trusted guidance, and a private browser-local pattern log. No medication changes and no one-size-fits-all targets.</p>
+          <a class="btn sec" href="/diabetes-kidney">Open the diabetes + kidney toolkit</a>
+        </div>
+        <h2>Chairside Comfort Sanctuary</h2>
+        <div class="card rs-u016">
+          <h3 class="rs-u017">Chairside Transmission &amp; Cosmic Oasis</h3>
+          <p class="muted rs-u018">Built for long days in the chair. Listen to the 7-hour circadian session arc or rest your eyes with visual paced breathing. Comfort media; explicitly not medical treatment.</p>
+          <div class="source-grid">
+            <a class="source-link" href="/chairside"><b>Chairside Transmission</b><small>7-hour session arc, ambient music &amp; peer voice</small></a>
+            <a class="source-link" href="/meditation"><b>Cosmic Oasis</b><small>Visual paced breathing &amp; steady tones</small></a>
+          </div>
+        </div>
+        <h2>Patient Support &amp; Advocacy</h2>
+        <div class="card rs-u016">
+          <h3 class="rs-u017">Patient Help Directory, Clinic Questions &amp; Research Desk</h3>
+          <p class="muted rs-u018">Verified U.S. programs for premium aid (AKF HIPP), emergency travel grants, Medicare ESRD coordination, living donor protection, structured questions, and clinical trial realities.</p>
+          <div class="source-grid">
+            <a class="source-link" href="/resources"><b>Help Directory</b><small>Verified programs, grants &amp; peer support</small></a>
+            <a class="source-link" href="/questions"><b>Clinic Questions</b><small>Structured appointment &amp; transplant brief</small></a>
+            <a class="source-link" href="/research-desk"><b>Research Desk</b><small>Verified trials, xenotransplant &amp; HDF facts</small></a>
+          </div>
+        </div>
+        <h2>About and Support</h2>
+        <div class="card rs-u016">
+          <p class="muted rs-u008">Meet the patient-builder behind RenalShield, review the product boundary, or send a non-sensitive site question.</p>
+          <div class="source-grid">
+            <a class="source-link" href="/about"><b>Creator &amp; About</b><small>Purpose, scope, and review boundaries</small></a>
+            <a class="source-link" href="/contact"><b>Contact</b><small>Accessibility, corrections, and partnerships</small></a>
+          </div>
+        </div>
+        <div class="card rs-u016">
+          <h3 class="rs-u017">Credentialed reviewers wanted</h3>
+          <p class="muted rs-u018">RenalShield is recruiting renal dietitians, nephrology and dialysis clinicians, pharmacists, clinical-safety reviewers, and plain-language reviewers for bounded private assignments.</p>
+          <a class="btn sec" href="/clinical-review">See the volunteer review call</a>
+        </div>
+      </div>
+      <div>
+        <h2>XREF Cookbook</h2>
+        <div class="card rs-u016">
+          <h3 class="rs-u017">RenalShield Cookbook Index</h3>
+          <p class="muted rs-u018">RenalShield is the active screening and XREF app. NSP cookbook pages stay linked as source archives and public excerpts.</p>
+          <div id="cookbook_status" class="statline"></div>
+          <div id="cookbook_sources" class="source-grid"></div>
+        </div>
+        <div class="card rs-u016">
+          <h3 class="rs-u017">NSP Source Migration Queue</h3>
+          <p class="muted rs-u018">Import-first items should become structured recipes. Supporting lists feed shopping rules, reject lists, and XREF flags.</p>
+          <div id="migration_status" class="statline"></div>
+          <label for="m_filter">Filter source queue</label>
+          <input id="m_filter" placeholder="Try world, grocery, sauce, cereal">
+          <div id="migration_items" class="migration-list"></div>
+          <h3 class="rs-u019">Structured Candidates</h3>
+          <div id="candidate_status" class="statline"></div>
+          <div id="candidate_items" class="migration-list"></div>
+        </div>
+        <div class="card rs-u016">
+          <label for="r_food">Food or risk pattern</label>
+          <select id="r_food"><option value="">All food presets and swaps</option></select>
+          <label for="r_filter">Cookbook search</label>
+          <input id="r_filter" placeholder="Search recipes, swaps, ingredients">
+          <div id="r_count" class="countline rs-u020"></div>
+          <div id="cookbook_hint" class="mini rs-u021"></div>
+        </div>
+        <div id="recipes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-coach">
+    <h2>Renal Coach <span class="day">educational, not medical advice</span></h2>
+    <div class="layout">
+      <div>
+        <div class="card">
+          <h2>Ask about foods on your renal diet</h2>
+          <label for="co_q">Your question</label><textarea id="co_q" placeholder="e.g. Is a crunchy taco ok on dialysis? What could I swap for a bean burrito?"></textarea>
+          <label class="mini rs-u022"><input id="co_limits" type="checkbox" class="rs-u023" disabled> Send my browser-saved care-team targets with this question</label>
+          <div class="coach-controls">
+            <div class="seg" id="co_mode" role="group" aria-label="Answer style">
+              <button type="button" data-mode="simple" aria-pressed="false">Simple</button>
+              <button type="button" data-mode="standard" class="on" aria-pressed="true">Standard</button>
+              <button type="button" data-mode="dietitian" aria-pressed="false">Dietitian</button>
+            </div>
+            <label class="mini rs-u024">Language:
+              <select id="co_lang" class="co-lang" aria-label="Answer language"><option value="en">English</option></select></label>
+          </div>
+          <button class="btn" id="co_go">Ask the coach</button>
+          <p class="muted rs-u025"><b>Simple</b> = plain language · <b>Dietitian</b> = clinical detail. Pick any language. The coach is constrained to RenalShield's food table, clinical knowledge base, and cookbook; values it cannot ground must be treated as unknown and confirmed clinically. Personal details are scrubbed before your question is sent.</p>
+        </div>
+        <div class="card">
+          <h3>Try one</h3>
+          <div class="quick-grid rs-u026" id="co_examples"></div>
+        </div>
+      </div>
+      <div id="co_out"><div class="card empty">Ask a question and the coach's answer will appear here.</div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-shop">
+    <h2>Renal Resources <span class="day">books, guides &amp; tools</span></h2>
+    <p class="tag">Companion resources for life on dialysis and CKD — kidney-aware recipes, caregiver guides, and trackers. Digital delivery via Gumroad. Educational materials, not medical advice.</p>
+    <div id="shop_grid" class="quick-grid rs-u027"></div>
+  </section>
+
+  <section class="view" id="v-business" aria-labelledby="plans-title">
+    <h2 id="plans-title">Choose how you use RenalShield</h2>
+    <p class="tag">Start free. Support is optional. Professional use begins with a conversation.</p>
+    <div class="layout">
+      <div>
+        <article class="card">
+          <p class="eyebrow">Free personal use</p><h3 class="plan-title">Your everyday tools · $0</h3>
+          <p>Use food-label screening, barcode lookup, educational questions, guides, and your browser-local logs without an account.</p>
+          <p class="muted">Food logs and journal entries stay in this browser. Screening, barcode lookup, and the coach need an internet connection.</p>
+          <a class="btn rs-u029" href="#screen" data-nav-target="screen">Open the free screener</a>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Consumer Plus</p><h3 class="plan-title">A separate subscription</h3>
+          <p id="business_summary" role="status" aria-live="polite">Checking subscription availability…</p>
+          <p class="muted">Account history and other planned subscription features are separate from the free tools and optional support. Review availability before choosing a paid plan.</p>
+          <a class="btn sec rs-u029" href="/pricing">See subscription availability and pricing</a>
+          <button class="mini-btn" id="business_retry" type="button" hidden>Check availability again</button>
+        </article>
+        <article class="card">
+          <h3 class="plan-title">Professional and organization use</h3>
+          <p>Discuss education, clinic, research, or API licensing. Scope, privacy, and terms are agreed before access is offered.</p>
+          <p class="muted">Keep initial inquiries non-sensitive. Do not include patient information or medical records.</p>
+          <div id="business_plans"></div>
+          <div id="business_action_result" class="panel rs-u030" hidden></div>
+          <p><a href="/contact">Contact RenalShield</a></p>
+        </article>
+      </div>
+      <aside>
+        <article class="card rs-u028">
+          <p class="eyebrow">Optional support</p><h3 class="plan-title">Help keep RenalShield available</h3>
+          <p>A $5/month supporter subscription helps pay for hosting and development. It does not unlock Consumer Plus or medical features. Canceling never removes access to the free app.</p>
+          <a class="btn sec rs-u029" href="https://buy.stripe.com/14A3cv3OS4hDbfwf6D4gg00" target="_blank" rel="noopener">Become a supporter — $5/month</a>
+          <p class="disc">Payments are processed by Stripe.</p>
+        </article>
+        <div class="card">
+          <h3 class="plan-title">Clear boundaries</h3>
+          <p class="muted">Educational software, not medical advice, diagnosis, or treatment. Your own care team guides your care.</p>
+          <div class="source-grid"><a class="source-link" href="/privacy">Privacy</a><a class="source-link" href="/terms">Terms</a><a class="source-link" href="/refunds">Refunds and cancellation</a><a class="source-link" href="/professional-use">Professional use</a></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<footer class="rs-network-note">
+  <p>RenalShield is a patient-built educational project from <a href="https://northstarprime.net/renalshield/" rel="noopener">NorthStar Prime</a>.
+    Explore the separate <a href="https://northstarprime.net/ckd-kitchen/" rel="noopener">Digital MasterCook Book archive</a>. Nothing here replaces guidance from your nephrologist or renal dietitian.</p>
+  <div class="rs-network-links" aria-label="Explore RenalShield"><span>Explore RenalShield</span>
+    <a href="/pricing">Plans &amp; pricing</a> · <a href="/chairside">Chairside Transmission</a> · <a href="/meditation">Cosmic Oasis</a> · <a href="/harm-reduction">Harm-reduction cards</a>
+  </div>
+</footer>
+
+<nav aria-label="RenalShield tools">
+  <button data-v="screen" class="on"><span class="ic">⌕</span>Screen</button>
+  <button data-v="scan"><span class="ic">▣</span>Scan</button>
+  <button data-v="today"><span class="ic">▥</span>Today</button>
+  <button data-v="journal"><span class="ic">✎</span>Journal</button>
+  <button data-v="coach"><span class="ic">✦</span>Coach</button>
+  <a class="navlink" href="/guides" target="_blank" rel="noopener"><span class="ic">❖</span>Guides</a>
+  <button data-v="shop"><span class="ic">▤</span>Shop</button>
+  <button data-v="business"><span class="ic">$</span>Plans</button>
+  <button data-v="more"><span class="ic">⚙</span>More</button>
+</nav>
+
+<script src="/static/static-api.js" defer></script>
+<script src="/static/renal-limit-state.js" defer></script>
+<script src="/static/renalshield.js" defer></script>
+<!-- language switcher (flag menu, top-right). Machine-translates the page via the
+     central NorthStar translate endpoint; falls back to original text if offline. -->
+<script src="/static/lang_switcher.js"
+        data-endpoint="https://northstarprime.net/api/translate"
+        data-langs="es,fr,pt,de,zh,ja,ko,ar,hi,ru"></script>
+</body>
+</html>
