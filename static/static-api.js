@@ -240,7 +240,7 @@
   // Names the food table would misread, with a kidney warning that matters more than a swap.
   const SWAP_WARNINGS = [
     [/\bcoconut water\b/, "Coconut water is high in potassium. It is not a safe stand-in for water on a potassium limit."],
-    [/\b(salt substitute|lite salt|low[- ]sodium salt|potassium salt|no ?salt|nu-?salt)\b/,
+    [/\b(salt substitute|lite salt|low[- ]sodium salt|potassium salt|nu-?salt)\b|^\s*no ?salt\s*$/,
       "Many salt substitutes and 'lite' salts are potassium chloride, which can raise potassium to a dangerous level. Ask your care team before using one."],
     [/\b(star ?fruit|carambola)\b/, "Star fruit can be toxic for people with kidney disease. Avoid it."],
   ];
