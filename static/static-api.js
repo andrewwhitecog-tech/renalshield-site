@@ -209,6 +209,38 @@
     return "other";
   }
 
+  // Swap groups, written out food by food. Matching on words inside the name put jelly beans with vegetables ("bean"),
+  // lemon-lime soda with fruit ("lemon") and dark chocolate with drinks. A food in no group gets no swap.
+  const SWAP_GROUPS = {
+    fruit: ["banana", "orange", "apple", "avocado", "cantaloupe", "honeydew", "watermelon", "grapes", "strawberries", "blueberries",
+      "raspberries", "cranberries", "pineapple", "pear", "peach", "grapefruit", "mango", "kiwi", "cherries", "plum", "lemon",
+      "dried apricots", "raisins", "dates", "prunes"],
+    juice: ["orange juice", "apple juice", "cranberry juice", "grape juice", "tomato juice"],
+    vegetable: ["potato", "sweet potato", "spinach", "tomato", "carrot", "broccoli", "cauliflower", "cabbage", "cucumber", "lettuce",
+      "bell pepper", "green beans", "corn", "peas", "mushrooms", "onion", "celery", "asparagus", "brussels sprouts", "zucchini",
+      "eggplant", "kale", "beets", "butternut squash", "french fries", "pickle"],
+    beans: ["beans", "black beans", "kidney beans", "chickpeas", "lentils"],
+    protein: ["chicken breast", "egg", "ground beef", "steak", "pork chop", "salmon", "tuna", "shrimp", "cod", "turkey", "bacon",
+      "ham", "hot dog", "sausage", "deli turkey", "tofu", "carne asada"],
+    milk: ["milk", "almond milk", "soy milk"],
+    cheese: ["cheese", "cheddar cheese", "american cheese", "cottage cheese", "cream cheese"],
+    grain: ["white rice", "bread", "oatmeal", "pasta", "bran cereal", "cornflakes", "tortilla", "corn tortilla", "bagel", "crackers",
+      "brown rice", "quinoa"],
+    nuts: ["almonds", "cashews", "walnuts", "trail mix"],
+    "salty snack": ["potato chips", "pretzels", "popcorn"],
+    salsa: ["salsa", "home salsa"],
+    drink: ["water", "coffee", "espresso", "tea", "cola", "lemon-lime soda", "ginger ale", "lemonade", "sports drink", "energy drink",
+      "sugar-free energy drink", "red bull", "baja blast zero", "beer", "wine"],
+  };
+  // Never offered: lemon is a garnish here, not a fruit serving. Grapefruit interacts with medicines many kidney patients
+  // take (tacrolimus, ciclosporin, some statins and blood-pressure tablets).
+  const NEVER_OFFER = ["lemon", "grapefruit"];
+
+  function swapGroup(name) {
+    for (const [group, foods] of Object.entries(SWAP_GROUPS)) if (foods.includes(name)) return group;
+    return "";
+  }
+
   function suggestSwaps(bundle, name, limit = 3) {
     const f = matchWholeFood(bundle.whole_foods, name);
     if (!f) return { error: `'${name}' not in the food table.` };
@@ -226,11 +258,16 @@
       }
     }
     const cat = foodCategory(bundle.screener_rules.cats, f.matched || name);
+    const group = swapGroup(f.matched || name);
     const here = Number(f[worst] || 0);
     const cands = [];
     for (const [key, v] of Object.entries(bundle.whole_foods)) {
       if (key === f.matched) continue;
-      if (foodCategory(bundle.screener_rules.cats, key) !== cat) continue;
+      if (!group || swapGroup(key) !== group || NEVER_OFFER.includes(key)) continue;
+      // a drink is only ever swapped for water: sodas, alcohol and energy drinks are not a renal-friendly pick
+      if (group === "drink" && key !== "water") continue;
+      // never more fluid than the food it replaces
+      if (Number(v.fluid || 0) > Number(f.fluid || 0)) continue;
       // never offer a swap that is itself high in potassium, phosphorus or sodium
       if (Object.entries(th).some(([n, t]) => Number(v[n] || 0) >= t)) continue;
       if (Number(v[worst] || 0) < here * 0.75) {
@@ -240,7 +277,7 @@
     cands.sort((a, b) => (a[worst] || 0) - (b[worst] || 0));
     return {
       food: f.matched || name,
-      category: cat,
+      category: group || cat,
       risk,
       worst_nutrient: worst,
       worst_value_mg: here,
