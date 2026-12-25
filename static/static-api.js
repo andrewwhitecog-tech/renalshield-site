@@ -255,7 +255,7 @@
   // Names the food table would misread, with a kidney warning that matters more than a swap. Matched on plainName().
   const SWAP_WARNINGS = [
     [/\b(coconut|coco) water\b/, "Coconut water is high in potassium. It is not a safe stand-in for water on a potassium limit."],
-    [/\b(?<!\bno )salt substitute\b(?! free)|\b(lite|light|lo|low sodium|reduced sodium|half|potassium|nu) salt\b(?! (free|(and |n )?(pepper|vinegar)|peanut|nut|chip|cracker|popcorn|pretzel|seasoning))|\b(losalt|nusalt|nosalt)\b|^no salt$|\bpotassium chloride\b/,
+    [/\b(?<!\bno )salt substitute\b(?! free)|\b(lite|light|lo|low sodium|reduced sodium|half|potassium|nu) salt\b(?! (free|(and |n )?(pepper|vinegar)|peanut|nut|chip|cracker|popcorn|pretzel))|\b(losalt|nusalt|nosalt)\b|^no salt$|\bpotassium chloride\b/,
       "Many salt substitutes and 'lite' salts contain potassium chloride, which can raise potassium to a dangerous level. Ask your care team before using one."],
     [/\b(star ?fruit|carambola)\b/, "Star fruit can be toxic for people with kidney disease. Avoid it."],
   ];
@@ -278,28 +278,45 @@
     return DISH_WORDS.some((w) => typed.includes(w) && !known.includes(w) && !(w === "soda" && swapGroup(matched) === "drink"));
   }
 
-  // Emergencies come before any food answer. Same advice as our blood pressure guide: call 911.
-  const EMERGENCY = /\bchest (pain|pressure|tightness|hurt)|\bchest \w+ (hurt|tight)|\b(can t|cannot|cant|trouble|hard to|difficulty|struggling to|struggling) breath|\bshort(ness)? of breath|\b(passed out|passing out|faint(ed|ing)?|unconsciou\w*|stroke|heart attack)\b|\b(irregular|racing|skipping) heart|\bheart (is )?(racing|skipping|pounding)|\b(bleeding|bleed) (won t|wont|will not|not) stop|\bwon t stop bleeding/;
-  const MISSED = /\b(missed|skipped|miss|skip|missing|skipping)\b( \w+){0,3} (dialysi|treatment|session)/;
+  // Urgent words come first; a food answer still follows, so a wrong guess here never hides a food warning.
+  // Matched on plainName(): lower case, no punctuation, plural s dropped. Wording follows our blood pressure guide: call 911.
+  const CRISIS = /\bsuicid|\b(kill|harm|hurting|killing|harming) myself\b|\bend(ing)? (my (own )?life|it all)\b|\b(want|going) to hurt myself\b|\bdialysi and die\b|\b(don t|dont|do not|no longer) want to (live|be alive|wake up)\b|\b(want|wanna|going) (to )?die\b(?! (if|from|for|of|when|because|eating))|\bbetter off dead\b/;
+  const EMERGENCY = new RegExp([
+    "\\bchest (is |feel |really )*(pain|pressure|tight|hurt|heavy)", "\\b(pain|pressure|tightness|heaviness) in (my |the |his |her )?chest", "\\btight(ness)? (in )?(my )?chest",
+    "\\b(can|could|can not|cannot|cant|couldn|could not|barely|not|trouble|hard to|difficulty|struggling)( t)?( to)? breath(e|ing)?\\b", "\\bbreathing (is |feel )?(hard|difficult|heavy)", "\\b(short(ness)?|out) of breath\\b", "\\bbreathless",
+    "\\b(passed|passing|pass) out\\b", "\\bfaint(ed|ing)\\b", "\\bunconsciou", "\\bunresponsive", "\\bwon t wake\\b", "\\bseizure", "\\bslurred speech", "\\bface (is )?droop",
+    "\\b(having|had|have) a (heart attack|stroke)\\b", "\\b(my|his|her) heart (is |keep |feel )*(racing|skipping|pounding|flutter)", "\\b(irregular|skipped) heart ?beat", "\\bpalpitation",
+    "\\b(fistula|graft|catheter|access)( is| site| keep)* (bleed|gush)", "\\b(won t|will not|not|can t) stop (the )?bleeding", "\\bbleeding (won t|will not|doe?s?n? ?t?) stop",
+    "\\b(severe|sudden|extreme) (muscle )?weak", "\\boverdos", "\\btook too (many|much)\\b(?=.*(pill|med|tablet|insulin|dose|binder))",
+  ].join("|"));
+  // "after a heart attack" or "stroke risk" asks about diet, not about now
+  const NOT_NOW = /\b(prevent|risk|avoid|lower|reduce|after|history|recover\w*|cause|last year|year ago)\b/;
+  const MISSED = /\b(miss|missed|missing|skip|skipped|skipping)\b( (a|an|my|the|one|two|three|last|this|today|yesterday|hi|her|dialysi|hemo|pd|some|few)){0,4} (dialysi|treatment|session)\b|\b(didn t|did not|couldn t|can t) (go to|make it to|get to) (my )?(dialysi|treatment)/;
 
   function coachUrgent(plain) {
-    if (/\bsuicid|\b(kill|hurt|harm)(ing)? myself\b|\b(want|wanna|going) (to )?die\b/.test(plain)) {
+    if (CRISIS.test(plain)) {
       return {
-        answer: "Please reach out right now: in the US, call or text 988 (Suicide & Crisis Lifeline), any time. If you are in danger, call 911 or your local emergency number.\n\nYou can also tell your dialysis nurse or social worker. They want to help.",
+        lines: [
+          "Please reach out right now: in the US, call or text 988 (Suicide & Crisis Lifeline), any time. If you are in danger, call 911 or your local emergency number.",
+          "You can also tell your dialysis nurse or social worker. They want to help.",
+        ],
         safety_route: "emergency",
         urgency: "emergency",
       };
     }
-    if (EMERGENCY.test(plain)) {
+    if (EMERGENCY.test(plain) && !(NOT_NOW.test(plain) && /\b(heart attack|stroke|palpitation|seizure)\b/.test(plain))) {
       return {
-        answer: "This may be an emergency. Call 911 or your local emergency number now, and tell them you have kidney disease and whether you are on dialysis or have missed a treatment.\n\nIf you are at dialysis, tell your nurse right away. Do not drive yourself. RenalShield cannot judge symptoms.",
+        lines: [
+          "If this is happening now, it may be an emergency. Call 911 or your local emergency number, and tell them you have kidney disease and whether you are on dialysis or have missed a treatment.",
+          "If you are at dialysis, tell your nurse right away. Do not drive yourself. RenalShield cannot judge symptoms.",
+        ],
         safety_route: "emergency",
         urgency: "emergency",
       };
     }
     if (MISSED.test(plain)) {
       return {
-        answer: "Call your dialysis unit now about a missed treatment and follow what they tell you. Potassium and fluid can build up quickly.\n\nCall 911 or your local emergency number if you have chest pain, trouble breathing, severe weakness, fainting or an irregular heartbeat.",
+        lines: ["If you missed a treatment, or might, call your dialysis unit now and follow what they tell you. Potassium and fluid can build up quickly."],
         safety_route: "urgent_clinic",
         urgency: "urgent",
       };
@@ -543,15 +560,15 @@
       const q = String(bodyObj.question || "").trim();
       const plain = plainName(q);
       const urgent = coachUrgent(plain);
-      if (urgent) return jsonResp({ ...urgent, model: "static-food-table", grounded_foods: [], pii_stripped: [] });
       const found = matchWholeFood(bundle.whole_foods, q);
       // "potato soup" is not a potato: give no numbers for it, but still pass on the potato's warning
-      const dish = found && (OTHER_MILKS.test(plain) || new RegExp("\\b" + plainName(found.matched) + " (" + DISH_WORDS.join("|") + ")\\b").test(plain));
+      const dish = found && ((found.matched === "milk" && OTHER_MILKS.test(plain)) || new RegExp("\\b" + plainName(found.matched) + " (" + DISH_WORDS.join("|") + ")\\b").test(plain));
       const warned = SWAP_WARNINGS.some(([re]) => re.test(plain));
       const wf = found && !dish && !warned ? found : null;
       const sc = screenFood(bundle.screener_rules, q, q, wf ? wf.k : null, wf ? wf.p : null, wf ? wf.na : null);
       const grounded = wf ? [wf.matched] : [];
-      const lines = [];
+      const lines = urgent ? [...urgent.lines] : [];
+      const answersFood = !!(found || warned || sc.verdict !== "ok");
       if (wf) {
         lines.push(`Built-in reference for "${wf.matched}" (${wf.serving}): K ${wf.k} mg, P ${wf.p} mg, Na ${wf.na} mg, Fluid ${wf.fluid} mL.`);
       }
@@ -561,21 +578,26 @@
         const part = screenFood(bundle.screener_rules, found.matched, "", found.k, found.p, found.na);
         const risks = part.flags.filter((f) => f.kind === "nutrient").map((f) => (f.severity === "high" ? "high in " : "borderline for ") + f.label.split(" ")[0]);
         if (risks.length) {
-          const whose = OTHER_MILKS.test(plain) ? "Cow's milk" : `Plain ${found.matched}`;
+          const whose = found.matched === "milk" ? "Cow's milk" : `Plain ${found.matched}`;
           lines.push(`Be careful: ${whose} on its own is ${risks.join(" and ")} for a dialysis diet (${found.serving}: K ${found.k} mg, P ${found.p} mg, Na ${found.na} mg). What you asked about may be too.`);
         }
         if (GRAPEFRUIT.test(plain)) lines.push(GRAPEFRUIT_NOTE.trim());
       } else if (!wf && sc.verdict === "ok") {
-        lines.push(noNumbers);
+        if (!urgent) lines.push(noNumbers);
       } else {
         lines.push(sc.summary);
         const why = [...new Set(sc.flags.filter((f) => f.kind === "food" && f.detail).map((f) => f.detail))].filter((d) => !sc.summary.includes(d));
         if (!warned && why.length) lines.push(why.join(" "));
       }
+      if (urgent && !answersFood) {
+        return jsonResp({ answer: lines.join("\n\n"), safety_route: urgent.safety_route, urgency: urgent.urgency, marketing_allowed: false, model: "static-food-table", grounded_foods: [], pii_stripped: [] });
+      }
       if (sc.swaps.length) lines.push("Practical label check: " + sc.swaps.join(" "));
+      if (!urgent) lines.push("Chest pain, trouble breathing, fainting, severe weakness or an irregular heartbeat: call 911.");
       lines.push("Note: RenalShield is running in static educational mode, so interactive LLM coaching is offline here. Use the Screen tab or Guides for full ingredient & food-table checks, and confirm personal targets with your renal dietitian.");
       return jsonResp({
         answer: lines.join("\n\n"),
+        ...(urgent ? { safety_route: urgent.safety_route, urgency: urgent.urgency, marketing_allowed: false } : {}),
         model: "static-food-table",
         grounded_foods: grounded,
         pii_stripped: [],
