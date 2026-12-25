@@ -280,17 +280,18 @@
 
   // Urgent words come first; a food answer still follows, so a wrong guess here never hides a food warning.
   // Matched on plainName(): lower case, no punctuation, plural s dropped. Wording follows our blood pressure guide: call 911.
-  const CRISIS = /\bsuicid|\b(kill|harm|hurting|killing|harming) myself\b|\bend(ing)? (my (own )?life|it all)\b|\b(want|going) to hurt myself\b|\bdialysi and die\b|\b(don t|dont|do not|no longer) want to (live|be alive|wake up)\b|\b(want|wanna|going) (to )?die\b(?! (if|from|for|of|when|because|eating))|\bbetter off dead\b/;
+  const CRISIS = /\bsuicid|\b(kill|harm|hurting|killing|harming) myself\b|\bend(ing)? (my (own )?life|it all)\b|\b(want|going) to hurt myself\b|\bdialysi and die\b|\b(don t|dont|do not|no longer) want to (live|be alive|wake up)\b|\b(want to|wanna|wish i could|ready to) die\b(?! for (a|an|the|some|that|this|your|their)\b)|\bgoing to die\b(?! (if|from|for|of|when|because|eating))|\bbetter off dead\b/;
   const EMERGENCY = new RegExp([
-    "\\bchest (is |feel |really )*(pain|pressure|tight|hurt|heavy)", "\\b(pain|pressure|tightness|heaviness) in (my |the |his |her )?chest", "\\btight(ness)? (in )?(my )?chest",
+    "\\bchest (is |feel |really |very )*(pain|pressure|tight|hurt|heavy)", "\\bcan t catch (my|his|her) breath", "\\b(pain|pressure|tightness|heaviness) in (my |the |his |her )?chest", "\\btight(ness)? (in )?(my )?chest",
     "\\b(can|could|can not|cannot|cant|couldn|could not|barely|not|trouble|hard to|difficulty|struggling)( t)?( to)? breath(e|ing)?\\b", "\\bbreathing (is |feel )?(hard|difficult|heavy)", "\\b(short(ness)?|out) of breath\\b", "\\bbreathless",
     "\\b(passed|passing|pass) out\\b", "\\bfaint(ed|ing)\\b", "\\bunconsciou", "\\bunresponsive", "\\bwon t wake\\b", "\\bseizure", "\\bslurred speech", "\\bface (is )?droop",
-    "\\b(having|had|have) a (heart attack|stroke)\\b", "\\b(my|his|her) heart (is |keep |feel )*(racing|skipping|pounding|flutter)", "\\b(irregular|skipped) heart ?beat", "\\bpalpitation",
+    "\\b(my|his|her) heart (is |keep |feel )*(racing|skipping|pounding|flutter)", "\\b(irregular|skipped) heart ?beat", "\\bpalpitation",
     "\\b(fistula|graft|catheter|access)( is| site| keep)* (bleed|gush)", "\\b(won t|will not|not|can t) stop (the )?bleeding", "\\bbleeding (won t|will not|doe?s?n? ?t?) stop",
     "\\b(severe|sudden|extreme) (muscle )?weak", "\\boverdos", "\\btook too (many|much)\\b(?=.*(pill|med|tablet|insulin|dose|binder))",
   ].join("|"));
-  // "after a heart attack" or "stroke risk" asks about diet, not about now
-  const NOT_NOW = /\b(prevent|risk|avoid|lower|reduce|after|history|recover\w*|cause|last year|year ago)\b/;
+  const ATTACK = /\b(having|had|have) (a|another) (mild |mini |small )?(heart attack|stroke)\b/;
+  const LONG_AGO = /\b(last (week|month|year)|(week|month|year) ago|history of|in (19|20)\d\d)\b/;
+  const CALL_911 = "Chest pain, trouble breathing, fainting, a seizure, signs of a stroke, severe weakness or an irregular heartbeat: call 911.";
   const MISSED = /\b(miss|missed|missing|skip|skipped|skipping)\b( (a|an|my|the|one|two|three|last|this|today|yesterday|hi|her|dialysi|hemo|pd|some|few)){0,4} (dialysi|treatment|session)\b|\b(didn t|did not|couldn t|can t) (go to|make it to|get to) (my )?(dialysi|treatment)/;
 
   function coachUrgent(plain) {
@@ -304,7 +305,7 @@
         urgency: "emergency",
       };
     }
-    if (EMERGENCY.test(plain) && !(NOT_NOW.test(plain) && /\b(heart attack|stroke|palpitation|seizure)\b/.test(plain))) {
+    if (EMERGENCY.test(plain) || (ATTACK.test(plain) && !LONG_AGO.test(plain))) {
       return {
         lines: [
           "If this is happening now, it may be an emergency. Call 911 or your local emergency number, and tell them you have kidney disease and whether you are on dialysis or have missed a treatment.",
@@ -316,7 +317,7 @@
     }
     if (MISSED.test(plain)) {
       return {
-        lines: ["If you missed a treatment, or might, call your dialysis unit now and follow what they tell you. Potassium and fluid can build up quickly."],
+        lines: ["If you missed a treatment, or might, call your dialysis unit now and follow what they tell you. Potassium and fluid can build up quickly.", CALL_911],
         safety_route: "urgent_clinic",
         urgency: "urgent",
       };
@@ -593,7 +594,7 @@
         return jsonResp({ answer: lines.join("\n\n"), safety_route: urgent.safety_route, urgency: urgent.urgency, marketing_allowed: false, model: "static-food-table", grounded_foods: [], pii_stripped: [] });
       }
       if (sc.swaps.length) lines.push("Practical label check: " + sc.swaps.join(" "));
-      if (!urgent) lines.push("Chest pain, trouble breathing, fainting, severe weakness or an irregular heartbeat: call 911.");
+      if (!urgent) lines.push(CALL_911);
       lines.push("Note: RenalShield is running in static educational mode, so interactive LLM coaching is offline here. Use the Screen tab or Guides for full ingredient & food-table checks, and confirm personal targets with your renal dietitian.");
       return jsonResp({
         answer: lines.join("\n\n"),
