@@ -231,6 +231,8 @@
     for (const [key, v] of Object.entries(bundle.whole_foods)) {
       if (key === f.matched) continue;
       if (foodCategory(bundle.screener_rules.cats, key) !== cat) continue;
+      // never offer a swap that is itself high in potassium, phosphorus or sodium
+      if (Object.entries(th).some(([n, t]) => Number(v[n] || 0) >= t)) continue;
       if (Number(v[worst] || 0) < here * 0.75) {
         cands.push({ name: key, k: v.k, p: v.p, na: v.na, serving: v.serving });
       }
