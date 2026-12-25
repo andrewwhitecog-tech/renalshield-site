@@ -149,6 +149,18 @@
       }
     }
 
+    // Foods whose risk is not in the numbers: star fruit, coconut water, salt substitutes, grapefruit.
+    const plain = plainName(foodName);
+    const warning = SWAP_WARNINGS.find(([re]) => re.test(plain));
+    if (warning) {
+      flags.unshift({ kind: "food", severity: "high", label: "kidney warning", detail: warning[1] });
+      score += 45;
+    }
+    if (GRAPEFRUIT.test(plain)) {
+      flags.push({ kind: "food", severity: "caution", label: "medicine interaction", detail: GRAPEFRUIT_NOTE.trim() });
+      score += 15;
+    }
+
     score = Math.min(score, 100);
     const hasHigh = flags.some((f) => f.severity === "high");
     const verdict = hasHigh || score >= 45 ? "avoid" : (flags.length || score >= 15 ? "caution" : "ok");
@@ -167,6 +179,9 @@
       summary = (verdict === "avoid" ? "Best avoided" : "Use caution") +
         (bits.length ? ": " + bits.join("; ") : " — several borderline factors.");
     }
+
+    if (warning) summary = warning[1];
+    else if (GRAPEFRUIT.test(plain)) summary += " " + GRAPEFRUIT_NOTE.trim();
 
     const swaps = [];
     if (pAdd.length) swaps.push("Look for a version whose ingredients contain NO word ending in 'phosphate' or 'phosphoric'.");
@@ -422,6 +437,9 @@
     if (path === "/api/wholefood") {
       const q = urlObj.searchParams.get("name") || "";
       const wf = matchWholeFood(bundle.whole_foods, q);
+      const risky = SWAP_WARNINGS.find(([re]) => re.test(plainName(q)));
+      if (risky) return jsonResp({ error: risky[1] }, 404);
+      if (wf && misreadsDish(plainName(q), wf.matched)) return jsonResp({ error: "Not in the built-in food table. Enter nutrition manually or scan a barcode." }, 404);
       if (!wf) return jsonResp({ error: "Not in the built-in food table. Enter nutrition manually or scan a barcode." }, 404);
       const sc = screenFood(bundle.screener_rules, wf.name, "", wf.k, wf.p, wf.na);
       return jsonResp({ food: wf, screen: sc });
@@ -494,14 +512,22 @@
 
     if (path === "/api/coach") {
       const q = String(bodyObj.question || "").trim();
-      const wf = matchWholeFood(bundle.whole_foods, q);
+      const plain = plainName(q);
+      let wf = matchWholeFood(bundle.whole_foods, q);
+      // "tomato soup" or "coconut water" in a question must not be answered with the numbers for tomato or water
+      const dish = wf && new RegExp("\\b" + plainName(wf.matched) + " (" + DISH_WORDS.join("|") + ")\\b").test(plain);
+      if (wf && (dish || OTHER_MILKS.test(plain) || SWAP_WARNINGS.some(([re]) => re.test(plain)))) wf = null;
       const sc = screenFood(bundle.screener_rules, q, q, wf ? wf.k : null, wf ? wf.p : null, wf ? wf.na : null);
       const grounded = wf ? [wf.matched] : [];
       const lines = [];
       if (wf) {
         lines.push(`Built-in reference for "${wf.matched}" (${wf.serving}): K ${wf.k} mg, P ${wf.p} mg, Na ${wf.na} mg, Fluid ${wf.fluid} mL.`);
       }
-      lines.push(sc.summary);
+      if (!wf && sc.verdict === "ok") {
+        lines.push("I don't have numbers for that food, so I can't tell you whether it fits your diet. Check the label for potassium, phosphate additives and sodium, or ask your renal dietitian.");
+      } else {
+        lines.push(sc.summary);
+      }
       if (sc.swaps.length) lines.push("Practical label check: " + sc.swaps.join(" "));
       lines.push("Note: RenalShield is running in static educational mode, so interactive LLM coaching is offline here. Use the Screen tab or Guides for full ingredient & food-table checks, and confirm personal targets with your renal dietitian.");
       return jsonResp({
