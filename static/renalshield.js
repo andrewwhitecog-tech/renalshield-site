@@ -275,7 +275,7 @@ async function doSwaps(name){
     if(d.error){$('swap_out').innerHTML=`<div class="card">${escapeHTML(d.error)}</div>`;}
     else{let h=`<div class="card"><b>${escapeHTML(d.note)}</b>`;
       (d.swaps||[]).forEach(s=>{h+=`<div class="row rs-u034"><span>${escapeHTML(s.name)}</span><span class="mono">K ${s.k} · P ${s.p} · Na ${s.na}</span></div>`;});
-      if(!(d.swaps||[]).length)h+='<div class="rs-u035">No clearly-lower swap in this category.</div>';
+      if(!(d.swaps||[]).length&&!d.message_only)h+='<div class="rs-u035">No clearly-lower swap in this category.</div>';
       $('swap_out').innerHTML=h+'</div>';}
   }catch(e){$('swap_out').innerHTML='<div class="card">Swap lookup failed.</div>';}
   if(b){b.disabled=false;b.textContent='Find renal-friendly swaps';}

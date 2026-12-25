@@ -237,20 +237,35 @@
   // take (tacrolimus, ciclosporin, some statins and blood-pressure tablets).
   const NEVER_OFFER = ["lemon", "grapefruit"];
 
-  // Names the food table would misread, with a kidney warning that matters more than a swap.
+  // Names the food table would misread, with a kidney warning that matters more than a swap. Matched on plainName().
   const SWAP_WARNINGS = [
-    [/\bcoconut water\b/, "Coconut water is high in potassium. It is not a safe stand-in for water on a potassium limit."],
-    [/\b(salt substitute|lite salt|low[- ]sodium salt|potassium salt|nu-?salt)\b|^\s*no ?salt\s*$/,
-      "Many salt substitutes and 'lite' salts are potassium chloride, which can raise potassium to a dangerous level. Ask your care team before using one."],
+    [/\b(coconut|coco) water\b/, "Coconut water is high in potassium. It is not a safe stand-in for water on a potassium limit."],
+    [/\bsalt substitute\b(?! free)|\b(lite|light|lo|low sodium|reduced sodium|half|potassium|nu) salt\b|\b(losalt|nusalt|nosalt)\b|^no salt$|\bpotassium chloride\b/,
+      "Many salt substitutes and 'lite' salts contain potassium chloride, which can raise potassium to a dangerous level. Ask your care team before using one."],
     [/\b(star ?fruit|carambola)\b/, "Star fruit can be toxic for people with kidney disease. Avoid it."],
   ];
+  const GRAPEFRUIT = /\b(grapefruit|seville orange|pomelo)\b/;
+  const GRAPEFRUIT_NOTE = "Grapefruit, pomelo and Seville orange interact with some medicines, including transplant medicines: ask your pharmacist. ";
   // "tomato soup" is not a tomato and "oat milk" is not cow's milk: better no answer than the wrong food's numbers.
-  const DISH_WORDS = ["soup", "bread", "cake", "pie", "chips", "soda", "juice", "sauce", "chicken", "smoothie", "muffin", "milk", "wine"];
+  const DISH_WORDS = ["soup", "bread", "cake", "pie", "chip", "soda", "juice", "sauce", "chicken", "smoothie", "muffin", "milk", "wine"];
+  const OTHER_MILKS = /\b(oat|rice|chocolate|coconut|cashew|goat|hemp|pea|condensed|evaporated) milk\b|\broot beer\b/;
 
-  function misreadsDish(typed, matched) {
-    const words = String(typed || "").toLowerCase().split(/[^a-z]+/);
-    if (/\b(oat|rice|chocolate|coconut|cashew|condensed|evaporated) milk\b|\broot beer\b/.test(words.join(" "))) return true;
-    return DISH_WORDS.some((w) => words.includes(w) && !String(matched || "").split(/[^a-z]+/).includes(w));
+  // lower case, hyphens and extra spaces gone, simple plurals made singular
+  function plainName(name) {
+    return String(name || "").toLowerCase().split(/[^a-z]+/).filter(Boolean)
+      .map((w) => (w.length > 3 && !/(ss|us)$/.test(w) ? w.replace(/s$/, "") : w)).join(" ");
+  }
+
+  function misreadsDish(plain, matched) {
+    if (OTHER_MILKS.test(plain)) return true;
+    const typed = plain.split(" ");
+    const known = plainName(matched).split(" ");
+    return DISH_WORDS.some((w) => typed.includes(w) && !known.includes(w) && !(w === "soda" && swapGroup(matched) === "drink"));
+  }
+
+  // An answer without swaps. It goes out as a normal result: the page shows any error only as "Swap lookup failed."
+  function swapMessage(name, note) {
+    return { food: String(name || ""), category: "", risk: {}, swaps: [], message_only: true, note };
   }
 
   function swapGroup(name) {
@@ -259,11 +274,14 @@
   }
 
   function suggestSwaps(bundle, name, limit = 3) {
-    const typed = String(name || "").toLowerCase();
-    const warning = SWAP_WARNINGS.find(([re]) => re.test(typed));
-    if (warning) return { error: warning[1] };
+    const plain = plainName(name);
+    const grapefruit = GRAPEFRUIT.test(plain) ? GRAPEFRUIT_NOTE : "";
+    const warning = SWAP_WARNINGS.find(([re]) => re.test(plain));
+    if (warning) return swapMessage(name, warning[1]);
     const f = matchWholeFood(bundle.whole_foods, name);
-    if (!f || misreadsDish(typed, f.matched)) return { error: `'${name}' not in the food table.` };
+    if (!f || misreadsDish(plain, f.matched)) {
+      return swapMessage(name, grapefruit + `'${name}' is not in our food table yet, so there is no swap to suggest.`);
+    }
     const th = bundle.screener_rules.swap_thresholds || { k: 250, p: 150, na: 250 };
     const risk = {};
     let worst = "k";
@@ -306,7 +324,7 @@
       flag: risk[worst] === "high",
       swaps: cands.slice(0, limit),
       note:
-        (/grapefruit/.test(typed) ? "Grapefruit interacts with some medicines, including transplant medicines: ask your pharmacist. " : "") +
+        grapefruit +
         (f.matched === "milk" || f.matched === "soy milk" ? "On plant milks, skip any carton with 'phosphate' in the ingredients. " : "") +
         (risk[worst] === "high" ? "HIGH " + worst.toUpperCase() : "OK on " + worst.toUpperCase()) +
         " - " +
