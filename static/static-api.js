@@ -181,7 +181,7 @@
     }
 
     if (warning) summary = warning[1];
-    else if (GRAPEFRUIT.test(plain)) summary += " " + GRAPEFRUIT_NOTE.trim();
+    else if (GRAPEFRUIT.test(plain)) summary = (flags.length > 1 ? summary + " " : "Use caution. ") + GRAPEFRUIT_NOTE.trim();
 
     const swaps = [];
     if (pAdd.length) swaps.push("Look for a version whose ingredients contain NO word ending in 'phosphate' or 'phosphoric'.");
@@ -255,7 +255,7 @@
   // Names the food table would misread, with a kidney warning that matters more than a swap. Matched on plainName().
   const SWAP_WARNINGS = [
     [/\b(coconut|coco) water\b/, "Coconut water is high in potassium. It is not a safe stand-in for water on a potassium limit."],
-    [/\bsalt substitute\b(?! free)|\b(lite|light|lo|low sodium|reduced sodium|half|potassium|nu) salt\b|\b(losalt|nusalt|nosalt)\b|^no salt$|\bpotassium chloride\b/,
+    [/\b(?<!\bno )salt substitute\b(?! free)|\b(lite|light|lo|low sodium|reduced sodium|half|potassium|nu) salt\b(?! (free|(and |n )?(pepper|vinegar)|peanut|nut|chip|cracker|popcorn|pretzel|seasoning))|\b(losalt|nusalt|nosalt)\b|^no salt$|\bpotassium chloride\b/,
       "Many salt substitutes and 'lite' salts contain potassium chloride, which can raise potassium to a dangerous level. Ask your care team before using one."],
     [/\b(star ?fruit|carambola)\b/, "Star fruit can be toxic for people with kidney disease. Avoid it."],
   ];
@@ -276,6 +276,35 @@
     const typed = plain.split(" ");
     const known = plainName(matched).split(" ");
     return DISH_WORDS.some((w) => typed.includes(w) && !known.includes(w) && !(w === "soda" && swapGroup(matched) === "drink"));
+  }
+
+  // Emergencies come before any food answer. Same advice as our blood pressure guide: call 911.
+  const EMERGENCY = /\bchest (pain|pressure|tightness|hurt)|\bchest \w+ (hurt|tight)|\b(can t|cannot|cant|trouble|hard to|difficulty|struggling to|struggling) breath|\bshort(ness)? of breath|\b(passed out|passing out|faint(ed|ing)?|unconsciou\w*|stroke|heart attack)\b|\b(irregular|racing|skipping) heart|\bheart (is )?(racing|skipping|pounding)|\b(bleeding|bleed) (won t|wont|will not|not) stop|\bwon t stop bleeding/;
+  const MISSED = /\b(missed|skipped|miss|skip|missing|skipping)\b( \w+){0,3} (dialysi|treatment|session)/;
+
+  function coachUrgent(plain) {
+    if (/\bsuicid|\b(kill|hurt|harm)(ing)? myself\b|\b(want|wanna|going) (to )?die\b/.test(plain)) {
+      return {
+        answer: "Please reach out right now: in the US, call or text 988 (Suicide & Crisis Lifeline), any time. If you are in danger, call 911 or your local emergency number.\n\nYou can also tell your dialysis nurse or social worker. They want to help.",
+        safety_route: "emergency",
+        urgency: "emergency",
+      };
+    }
+    if (EMERGENCY.test(plain)) {
+      return {
+        answer: "This may be an emergency. Call 911 or your local emergency number now, and tell them you have kidney disease and whether you are on dialysis or have missed a treatment.\n\nIf you are at dialysis, tell your nurse right away. Do not drive yourself. RenalShield cannot judge symptoms.",
+        safety_route: "emergency",
+        urgency: "emergency",
+      };
+    }
+    if (MISSED.test(plain)) {
+      return {
+        answer: "Call your dialysis unit now about a missed treatment and follow what they tell you. Potassium and fluid can build up quickly.\n\nCall 911 or your local emergency number if you have chest pain, trouble breathing, severe weakness, fainting or an irregular heartbeat.",
+        safety_route: "urgent_clinic",
+        urgency: "urgent",
+      };
+    }
+    return null;
   }
 
   // An answer without swaps. It goes out as a normal result: the page shows any error only as "Swap lookup failed."
@@ -513,20 +542,35 @@
     if (path === "/api/coach") {
       const q = String(bodyObj.question || "").trim();
       const plain = plainName(q);
-      let wf = matchWholeFood(bundle.whole_foods, q);
-      // "tomato soup" or "coconut water" in a question must not be answered with the numbers for tomato or water
-      const dish = wf && new RegExp("\\b" + plainName(wf.matched) + " (" + DISH_WORDS.join("|") + ")\\b").test(plain);
-      if (wf && (dish || OTHER_MILKS.test(plain) || SWAP_WARNINGS.some(([re]) => re.test(plain)))) wf = null;
+      const urgent = coachUrgent(plain);
+      if (urgent) return jsonResp({ ...urgent, model: "static-food-table", grounded_foods: [], pii_stripped: [] });
+      const found = matchWholeFood(bundle.whole_foods, q);
+      // "potato soup" is not a potato: give no numbers for it, but still pass on the potato's warning
+      const dish = found && (OTHER_MILKS.test(plain) || new RegExp("\\b" + plainName(found.matched) + " (" + DISH_WORDS.join("|") + ")\\b").test(plain));
+      const warned = SWAP_WARNINGS.some(([re]) => re.test(plain));
+      const wf = found && !dish && !warned ? found : null;
       const sc = screenFood(bundle.screener_rules, q, q, wf ? wf.k : null, wf ? wf.p : null, wf ? wf.na : null);
       const grounded = wf ? [wf.matched] : [];
       const lines = [];
       if (wf) {
         lines.push(`Built-in reference for "${wf.matched}" (${wf.serving}): K ${wf.k} mg, P ${wf.p} mg, Na ${wf.na} mg, Fluid ${wf.fluid} mL.`);
       }
-      if (!wf && sc.verdict === "ok") {
-        lines.push("I don't have numbers for that food, so I can't tell you whether it fits your diet. Check the label for potassium, phosphate additives and sodium, or ask your renal dietitian.");
+      const noNumbers = "I don't have numbers for that food, so I can't tell you whether it fits your diet. Check the label for potassium, phosphate additives and sodium, or ask your renal dietitian.";
+      if (dish && !warned) {
+        lines.push(noNumbers);
+        const part = screenFood(bundle.screener_rules, found.matched, "", found.k, found.p, found.na);
+        const risks = part.flags.filter((f) => f.kind === "nutrient").map((f) => (f.severity === "high" ? "high in " : "borderline for ") + f.label.split(" ")[0]);
+        if (risks.length) {
+          const whose = OTHER_MILKS.test(plain) ? "Cow's milk" : `Plain ${found.matched}`;
+          lines.push(`Be careful: ${whose} on its own is ${risks.join(" and ")} for a dialysis diet (${found.serving}: K ${found.k} mg, P ${found.p} mg, Na ${found.na} mg). What you asked about may be too.`);
+        }
+        if (GRAPEFRUIT.test(plain)) lines.push(GRAPEFRUIT_NOTE.trim());
+      } else if (!wf && sc.verdict === "ok") {
+        lines.push(noNumbers);
       } else {
         lines.push(sc.summary);
+        const why = [...new Set(sc.flags.filter((f) => f.kind === "food" && f.detail).map((f) => f.detail))].filter((d) => !sc.summary.includes(d));
+        if (!warned && why.length) lines.push(why.join(" "));
       }
       if (sc.swaps.length) lines.push("Practical label check: " + sc.swaps.join(" "));
       lines.push("Note: RenalShield is running in static educational mode, so interactive LLM coaching is offline here. Use the Screen tab or Guides for full ingredient & food-table checks, and confirm personal targets with your renal dietitian.");
