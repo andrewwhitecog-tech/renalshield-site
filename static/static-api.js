@@ -285,11 +285,11 @@
     "\\bchest (is |feel |really |very )*(pain|pressure|tight|hurt|heavy)", "\\bcan t catch (my|his|her) breath", "\\b(pain|pressure|tightness|heaviness) in (my |the |his |her )?chest", "\\btight(ness)? (in )?(my )?chest",
     "\\b(can|could|can not|cannot|cant|couldn|could not|barely|not|trouble|hard to|difficulty|struggling)( t)?( to)? breath(e|ing)?\\b", "\\bbreathing (is |feel )?(hard|difficult|heavy)", "\\b(short(ness)?|out) of breath\\b", "\\bbreathless",
     "\\b(passed|passing|pass) out\\b", "\\bfaint(ed|ing)\\b", "\\bunconsciou", "\\bunresponsive", "\\bwon t wake\\b", "\\bseizure", "\\bslurred speech", "\\bface (is )?droop",
-    "\\b(my|his|her) heart (is |keep |feel )*(racing|skipping|pounding|flutter)", "\\b(irregular|skipped) heart ?beat", "\\bpalpitation",
+    "\\bhaving (a|another) (mild |mini |small )?(heart attack|stroke)\\b", "\\b(my|his|her) heart (is |keep |feel )*(racing|skipping|pounding|flutter)", "\\b(irregular|skipped) heart ?beat", "\\bpalpitation",
     "\\b(fistula|graft|catheter|access)( is| site| keep)* (bleed|gush)", "\\b(won t|will not|not|can t) stop (the )?bleeding", "\\bbleeding (won t|will not|doe?s?n? ?t?) stop",
     "\\b(severe|sudden|extreme) (muscle )?weak", "\\boverdos", "\\btook too (many|much)\\b(?=.*(pill|med|tablet|insulin|dose|binder))",
   ].join("|"));
-  const ATTACK = /\b(having|had|have) (a|another) (mild |mini |small )?(heart attack|stroke)\b/;
+  const ATTACK = /\b(had|have) (a|another) (mild |mini |small )?(heart attack|stroke)\b/;
   const LONG_AGO = /\b(last (week|month|year)|(week|month|year) ago|history of|in (19|20)\d\d)\b/;
   const CALL_911 = "Chest pain, trouble breathing, fainting, a seizure, signs of a stroke, severe weakness or an irregular heartbeat: call 911.";
   const MISSED = /\b(miss|missed|missing|skip|skipped|skipping)\b( (a|an|my|the|one|two|three|last|this|today|yesterday|hi|her|dialysi|hemo|pd|some|few)){0,4} (dialysi|treatment|session)\b|\b(didn t|did not|couldn t|can t) (go to|make it to|get to) (my )?(dialysi|treatment)/;
