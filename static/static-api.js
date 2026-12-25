@@ -224,8 +224,9 @@
       "ham", "hot dog", "sausage", "deli turkey", "tofu", "carne asada"],
     milk: ["milk", "almond milk", "soy milk"],
     cheese: ["cheese", "cheddar cheese", "american cheese", "cottage cheese", "cream cheese"],
-    grain: ["white rice", "bread", "oatmeal", "pasta", "bran cereal", "cornflakes", "tortilla", "corn tortilla", "bagel", "crackers",
-      "brown rice", "quinoa"],
+    "rice and pasta": ["white rice", "brown rice", "quinoa", "pasta"],
+    bread: ["bread", "tortilla", "corn tortilla", "bagel", "crackers"],
+    cereal: ["oatmeal", "bran cereal", "cornflakes"],
     nuts: ["almonds", "cashews", "walnuts", "trail mix"],
     "salty snack": ["potato chips", "pretzels", "popcorn"],
     salsa: ["salsa", "home salsa"],
@@ -236,14 +237,33 @@
   // take (tacrolimus, ciclosporin, some statins and blood-pressure tablets).
   const NEVER_OFFER = ["lemon", "grapefruit"];
 
+  // Names the food table would misread, with a kidney warning that matters more than a swap.
+  const SWAP_WARNINGS = [
+    [/\bcoconut water\b/, "Coconut water is high in potassium. It is not a safe stand-in for water on a potassium limit."],
+    [/\b(salt substitute|lite salt|low[- ]sodium salt|potassium salt|no ?salt|nu-?salt)\b/,
+      "Many salt substitutes and 'lite' salts are potassium chloride, which can raise potassium to a dangerous level. Ask your care team before using one."],
+    [/\b(star ?fruit|carambola)\b/, "Star fruit can be toxic for people with kidney disease. Avoid it."],
+  ];
+  // "tomato soup" is not a tomato and "oat milk" is not cow's milk: better no answer than the wrong food's numbers.
+  const DISH_WORDS = ["soup", "bread", "cake", "pie", "chips", "soda", "juice", "sauce", "chicken", "smoothie", "muffin", "milk", "wine"];
+
+  function misreadsDish(typed, matched) {
+    const words = String(typed || "").toLowerCase().split(/[^a-z]+/);
+    if (/\b(oat|rice|chocolate|coconut|cashew|condensed|evaporated) milk\b|\broot beer\b/.test(words.join(" "))) return true;
+    return DISH_WORDS.some((w) => words.includes(w) && !String(matched || "").split(/[^a-z]+/).includes(w));
+  }
+
   function swapGroup(name) {
     for (const [group, foods] of Object.entries(SWAP_GROUPS)) if (foods.includes(name)) return group;
     return "";
   }
 
   function suggestSwaps(bundle, name, limit = 3) {
+    const typed = String(name || "").toLowerCase();
+    const warning = SWAP_WARNINGS.find(([re]) => re.test(typed));
+    if (warning) return { error: warning[1] };
     const f = matchWholeFood(bundle.whole_foods, name);
-    if (!f) return { error: `'${name}' not in the food table.` };
+    if (!f || misreadsDish(typed, f.matched)) return { error: `'${name}' not in the food table.` };
     const th = bundle.screener_rules.swap_thresholds || { k: 250, p: 150, na: 250 };
     const risk = {};
     let worst = "k";
@@ -266,6 +286,8 @@
       if (!group || swapGroup(key) !== group || NEVER_OFFER.includes(key)) continue;
       // a drink is only ever swapped for water: sodas, alcohol and energy drinks are not a renal-friendly pick
       if (group === "drink" && key !== "water") continue;
+      // never a swap that adds more than 100 mg of sodium
+      if (Number(v.na || 0) > Number(f.na || 0) + 100) continue;
       // never more fluid than the food it replaces
       if (Number(v.fluid || 0) > Number(f.fluid || 0)) continue;
       // never offer a swap that is itself high in potassium, phosphorus or sodium
@@ -284,6 +306,8 @@
       flag: risk[worst] === "high",
       swaps: cands.slice(0, limit),
       note:
+        (/grapefruit/.test(typed) ? "Grapefruit interacts with some medicines, including transplant medicines: ask your pharmacist. " : "") +
+        (f.matched === "milk" || f.matched === "soy milk" ? "On plant milks, skip any carton with 'phosphate' in the ingredients. " : "") +
         (risk[worst] === "high" ? "HIGH " + worst.toUpperCase() : "OK on " + worst.toUpperCase()) +
         " - " +
         (cands.length ? `try these lower-${worst.toUpperCase()} picks:` : "no clearly-lower swap in this category."),
