@@ -436,3 +436,7 @@ input, textarea, select {
 
 .back, .top nav a, .lite-control { background: var(--rs-linen) !important; border-color: var(--rs-line-strong) !important; color: var(--rs-pine) !important; padding: 6px 12px; border-radius: 999px; }
 .back:hover, .top nav a:hover, .lite-control:hover { background: #eadbc0 !important; color: var(--rs-pine-dark) !important; }
+
+/* Ensure centered meditation wrap & clean for-everyone hero box */
+.wrap { margin-left: auto !important; margin-right: auto !important; }
+section.hero { padding: clamp(24px, 3.5vw, 40px) !important; margin-bottom: 24px; }
