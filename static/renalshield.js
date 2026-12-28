@@ -625,28 +625,28 @@ function renderImportCandidates(data){
   </div>`).join(''):`<div class="empty">${escapeHTML(data.error||'No structured candidates match that filter.')}</div>`;
 }
 
-// ---- Renal Resources shop (Gumroad-fulfilled companion products) ----
+// ---- Free Renal Resources (aligned with open free-first education catalog) ----
 const SHOP_PRODUCTS=[
-  {name:"RENALWISE Complete Kidney Health Bundle",price:"$29.99",tag:"Everything below in one pack — best value",url:"https://andrewcog.gumroad.com/l/onhaae",img:"/static/shop/bundle.png",best:true},
-  {name:"ESRD Survival Kit",price:"$19.99",tag:"Comprehensive digital ebook for end-stage renal disease patients",url:"https://andrewcog.gumroad.com/l/esrd-survival",img:"/static/shop/esrd.png"},
-  {name:"CKD Kitchen Cookbook",price:"$16.99",tag:"Renal-friendly recipes that actually taste good",url:"https://andrewcog.gumroad.com/l/eglypk",img:"/static/shop/cookbook.png"},
-  {name:"Dialysis Partner's Guide",price:"$14.99",tag:"Essential guide for partners and family of dialysis patients",url:"https://andrewcog.gumroad.com/l/wpizzh",img:"/static/shop/partner.png"},
-  {name:"Newly Diagnosed CKD Guide",price:"$12.99",tag:"Your first 90 days: what to know, what to ask, what to eat",url:"https://andrewcog.gumroad.com/l/tjmmi",img:"/static/shop/newly.png"},
-  {name:"RENALWISE Printable Bundle",price:"$12.99",tag:"Diet cards, trackers & fridge charts, ready to print",url:"https://andrewcog.gumroad.com/l/hfpzxt",img:"/static/shop/printable.png"}
+  {name:"The Whole Plate Builder",price:"Free",tag:"Combine foods & sides in quarter-serving steps to see total K, P, Na & fluid live",url:"/plate/",img:"/static/shop/bundle.png",best:true},
+  {name:"RENALWISE Printable Bundle",price:"Free",tag:"Diet cards, trackers & fridge charts, ready to print via Gumroad",url:"https://andrewcog.gumroad.com/l/hfpzxt",img:"/static/shop/printable.png"},
+  {name:"CKD Kitchen 200+ Recipe Archive",price:"Free",tag:"Renal-friendly recipes & flavor craft with low-sodium seasoning guides",url:"https://northstarprime.net/ckd-kitchen/",img:"/static/shop/cookbook.png"},
+  {name:"Kidney & Dialysis Guides",price:"Free",tag:"Plain-language guides covering groceries, blood pressure, trials & assistance",url:"/guides",img:"/static/shop/newly.png"},
+  {name:"Diabetes + Kidney Toolkit",price:"Free",tag:"Low-glucose & sick-day cautions, clinic questions, and browser-local pattern log",url:"/diabetes-kidney",img:"/static/shop/esrd.png"},
+  {name:"Chairside Comfort Sanctuary",price:"Free",tag:"7-hour circadian audio session arc & paced breathing built for dialysis days",url:"/chairside",img:"/static/shop/partner.png"}
 ];
 function renderShop(){
   $('shop_grid').innerHTML=SHOP_PRODUCTS.map(p=>`
     <div class="preset-card shop-card ${p.best?'best-value':''}">
       <div class="rs-u039">
         <img src="${p.img}" alt="${escapeHTML(p.name)}" loading="lazy" class="rs-u040" data-hide-on-error>
-        ${p.best?'<span class="pill good rs-u041">Best value</span>':''}
+        ${p.best?'<span class="pill good rs-u041">New tool</span>':''}
       </div>
       <div class="rs-u042">
         <b class="rs-u043">${escapeHTML(p.name)}</b>
         <small class="rs-u044">${escapeHTML(p.tag)}</small>
         <div class="row rs-u045">
           <span class="rs-u046">${p.price}</span>
-          <a class="btn sec rs-u047" href="${p.url}" target="_blank" rel="noopener">Get it →</a>
+          <a class="btn sec rs-u047" href="${p.url}"${p.url.startsWith('http')?' target="_blank" rel="noopener"':''}>Open →</a>
         </div>
       </div>
     </div>`).join('');
@@ -827,7 +827,8 @@ async function submitBusinessInquiry(planId){
   };
   try{
     const r=await API('/api/license-inquiry/'+encodeURIComponent(planId),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    box.innerHTML=`<b>Inquiry stored for manual review</b><p class="muted">${escapeHTML(r.message)}</p><div class="statline"><span class="pill good">accepted</span><span class="pill">id ${fmt(r.inquiry?.id)}</span><span class="pill">${escapeHTML(r.inquiry?.plan_name||planId)}</span></div>`;
+    const mailBlock=r.mailto?`<div class="row rs-u010"><a class="btn rs-u029" href="${escapeHTML(r.mailto)}">Open Email Draft →</a></div><pre class="panel mini" style="white-space:pre-wrap;margin-top:8px">${escapeHTML(r.summary||'')}</pre>`:'';
+    box.innerHTML=`<b>${r.static_handoff?'Non-PHI inquiry brief ready':'Inquiry stored for manual review'}</b><p class="muted">${escapeHTML(r.message)}</p><div class="statline"><span class="pill good">ready</span><span class="pill">id ${fmt(r.inquiry?.id)}</span><span class="pill">${escapeHTML(r.inquiry?.plan_name||planId)}</span></div>${mailBlock}`;
   }catch(e){
     let status=$('inquiry_status');
     if(!status){box.insertAdjacentHTML('afterbegin','<div class="panel rs-u060" id="inquiry_status" role="status"></div>');status=$('inquiry_status');}
@@ -862,6 +863,10 @@ function boot(){
 
 $('screen_food_link').addEventListener('click',()=>setTimeout(()=>$('s_name').focus(),0));
 document.addEventListener('click',event=>{
+  const bizBtn=event.target.closest('[data-business-action]');
+  if(bizBtn){event.preventDefault();businessAction(bizBtn.dataset.businessAction,bizBtn.dataset.planId);return;}
+  const bizSubmit=event.target.closest('[data-business-submit]');
+  if(bizSubmit){event.preventDefault();submitBusinessInquiry(bizSubmit.dataset.planId);return;}
   const link=event.target.closest('[data-nav-target]');
   if(!link)return;
   const button=document.querySelector(`nav button[data-v="${link.dataset.navTarget}"]`);

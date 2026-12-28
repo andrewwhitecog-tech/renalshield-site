@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Whole Plate Builder — RenalShield</title>
+<meta name="description" content="Build a full kidney-aware plate from USDA whole foods and recipes. Adjust portions and see combined potassium, phosphorus, sodium, and fluid against your care-team targets. Free, private, browser-local.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#087b83">
+<link rel="canonical" href="https://www.renalshield.com/plate/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/static/plate.css">
+</head>
+<body>
+<a class="skip-link" href="#plate-main">Skip to plate builder</a>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand-link" href="/">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span><strong>RenalShield</strong><small>The Whole Plate Builder</small></span>
+    </a>
+    <nav class="top-nav" aria-label="RenalShield sections">
+      <a href="/">Screener</a>
+      <a href="/#today">Today Log</a>
+      <a href="/#coach">Coach</a>
+      <a href="/guides">Guides</a>
+      <a href="/business">For Clinics &amp; Meal Teams</a>
+    </nav>
+  </div>
+</header>
+
+<main id="plate-main" class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Free · Private in your browser · Educational only</p>
+    <h1>Build the whole plate.</h1>
+    <p class="lead">Often it is not a single ingredient — it is everything on the plate together. Pick foods from RenalShield's USDA reference table, adjust portions in quarter-serving steps, and see potassium, phosphorus, sodium, and fluid add up live.</p>
+  </div>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="add-heading">
+      <div class="panel-head">
+        <h2 id="add-heading">1. Add foods to your plate</h2>
+        <button type="button" class="text-btn" id="clear_plate" hidden>Clear plate</button>
+      </div>
+
+      <label for="quick_meal">Start with a quick example plate <span class="hint">(optional)</span></label>
+      <select id="quick_meal">
+        <option value="">Choose a starter plate…</option>
+        <option value="chicken_rice">Chicken breast + white rice + green beans</option>
+        <option value="salmon_plate">Salmon + mashed/boiled potato + strawberries</option>
+        <option value="taco_compare">Ground beef + corn tortilla + salsa + avocado</option>
+        <option value="breakfast_egg">Eggs + white bread toast + apple + coffee</option>
+      </select>
+
+      <div class="search-row">
+        <div>
+          <label for="food_search">Search 150+ foods &amp; drinks</label>
+          <input id="food_search" type="search" placeholder="e.g. chicken, tomato, rice, potato, berries, bread" autocomplete="off">
+        </div>
+        <div>
+          <label for="food_cat">Filter</label>
+          <select id="food_cat">
+            <option value="">All foods</option>
+            <option value="protein">Proteins</option>
+            <option value="vegetable">Vegetables</option>
+            <option value="fruit">Fruits</option>
+            <option value="grain">Rice, bread &amp; grains</option>
+            <option value="dairy">Dairy &amp; cheese</option>
+            <option value="beverage">Drinks</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="food_results" class="food-results" role="list" aria-label="Matching foods"></div>
+
+      <div class="on-plate-wrap">
+        <div class="panel-head">
+          <h2>2. Adjust portions on the plate</h2>
+          <span class="count-pill" id="item_count">0 items</span>
+        </div>
+        <div id="plate_items" class="plate-items"></div>
+      </div>
+    </section>
+
+    <section class="panel sticky-panel" aria-live="polite" aria-labelledby="totals-heading">
+      <h2 id="totals-heading">Whole-plate totals</h2>
+      <svg viewBox="0 0 340 240" role="img" aria-label="Visual plate showing your selected foods and portions" id="plate_svg" class="plate-svg"></svg>
+
+      <div id="plate_warnings" class="warnings" hidden></div>
+      <div id="plate_totals" class="totals"></div>
+      <p id="plate_insight" class="insight"></p>
+
+      <div class="plate-actions">
+        <button type="button" class="btn-primary" id="log_plate_btn" disabled>Add whole plate to Today's log</button>
+        <a class="btn-secondary" href="/#today">Open Today's log</a>
+      </div>
+      <p id="log_status" class="status-msg" role="status" aria-live="polite"></p>
+
+      <details class="limits-box" id="limits_details">
+        <summary>Compare against per-meal limits</summary>
+        <p class="note" id="clinic_target_note">Enter per-meal numbers your care team gave you. Values stay on this page unless saved in RenalShield's Care-Team Targets.</p>
+        <div class="own-grid" id="own_limits"></div>
+      </details>
+    </section>
+  </div>
+
+  <details class="sources-box">
+    <summary>Where these numbers come from &amp; clinical boundary</summary>
+    <p class="note">Reference values come from RenalShield's built-in whole-food dataset grounded in USDA FoodData Central (SR Legacy). Real recipes, cooking methods (such as double-boiling potatoes), and packaged phosphate additives change actual nutrient absorption. This page is educational software, not medical advice — always follow the personal potassium, phosphorus, sodium, and fluid limits set by your nephrologist or renal dietitian.</p>
+    <div id="plate_sources_table" class="table-wrap"></div>
+  </details>
+</main>
+
+<footer class="site-footer">
+  <p><strong>RenalShield</strong> — Educational kidney-health tools. Nothing here replaces your care team.</p>
+  <p><a href="/">Screener</a> · <a href="/guides">Guides</a> · <a href="/business">For Clinics &amp; Meal Companies</a> · <a href="/medical-disclaimer">Medical Disclaimer</a> · <a href="/privacy">Privacy</a></p>
+</footer>
+
+<script src="/static/static-api.js" defer></script>
+<script src="/static/renal-limit-state.js" defer></script>
+<script src="/static/plate.js" defer></script>
+</body>
+</html>

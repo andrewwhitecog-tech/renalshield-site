@@ -609,13 +609,47 @@
       return jsonResp({ ok: false, message: "Paid subscriptions remain off until clinical and release reviews are completed." }, 403);
     }
     if (path.startsWith("/api/license-inquiry/")) {
-      const planId = path.split("/").pop();
+      const planId = decodeURIComponent(path.split("/").pop() || "partner");
+      const matched = ((bundle.business && bundle.business.plans) || []).find((p) => p.id === planId);
+      const planName = matched ? matched.name : planId.replace(/_/g, " ");
+      const method = String((init && init.method) || "GET").toUpperCase();
+      if (method === "POST") {
+        if (!bodyObj.attest_no_phi) {
+          return jsonResp({ error: "Please confirm that your inquiry does not include protected health information (PHI)." }, 400);
+        }
+        if (!String(bodyObj.contact_email || "").includes("@")) {
+          return jsonResp({ error: "Please enter a valid work email address." }, 400);
+        }
+        const subject = `RenalShield ${planName} Inquiry — ${bodyObj.organization || bodyObj.contact_name || "Partner"}`;
+        const summaryLines = [
+          `Plan: ${planName}`,
+          `Name: ${bodyObj.contact_name || "(not provided)"}`,
+          `Email: ${bodyObj.contact_email || ""}`,
+          `Organization: ${bodyObj.organization || "(not provided)"}`,
+          `Role: ${bodyObj.role || "(not provided)"}`,
+          `Intended use: ${bodyObj.intended_use || "(not provided)"}`,
+          bodyObj.seats ? `Approx. seats: ${bodyObj.seats}` : null,
+          bodyObj.timeline ? `Timeline: ${bodyObj.timeline}` : null,
+          `Security/privacy review needed: ${bodyObj.security_review_needed ? "Yes" : "No"}`,
+          `Non-PHI attested: Yes`,
+          bodyObj.notes ? `\nNotes:\n${bodyObj.notes}` : null,
+        ].filter(Boolean).join("\n");
+        const mailto = `mailto:contact@northstarprime.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summaryLines)}`;
+        return jsonResp({
+          ok: true,
+          static_handoff: true,
+          mailto,
+          summary: summaryLines,
+          inquiry: { id: Date.now() % 100000, plan_id: planId, plan_name: planName },
+          message: "Your non-PHI inquiry brief is ready below. Click Open Email Draft (or copy the brief to contact@northstarprime.net) to send it directly — nothing is uploaded to a third-party server.",
+        });
+      }
       return jsonResp({
+        mode: "renalshield-license-inquiry-v1",
         allowed: true,
         plan_id: planId,
-        plan_name: planId,
-        next_step: "Email contact@northstarprime.net with your organization and intended educational use (no patient health information).",
-        message: "Static site mode: send non-sensitive licensing inquiries directly to contact@northstarprime.net.",
+        plan_name: planName,
+        next_step: "Complete the non-PHI brief below or email contact@northstarprime.net directly.",
       });
     }
     if (path === "/api/vip/redeem") {
