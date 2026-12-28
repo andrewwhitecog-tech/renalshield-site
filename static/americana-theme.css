@@ -1,0 +1,438 @@
+/* RenalShield Americana Homestyle Heritage Theme (Owner Direction Lock 2026-12-28)
+   Warm sunlit farmhouse linen, heirloom cream cardstock, espresso walnut ink,
+   heritage homestead pine, terracotta & honey-amber accents, editorial serif headings.
+   House 5A firewall: zero VORATH, zero sterile cold hospital greys, zero neon navy. */
+:root {
+  color-scheme: light;
+  --rs-cream: #f9f3e6;
+  --rs-linen: #f2e8d5;
+  --rs-card: #fffdf8;
+  --rs-ink: #2c1e15;
+  --rs-soft: #634d3c;
+  --rs-muted: #7a6352;
+  --rs-line: #dfd1b8;
+  --rs-line-strong: #c8b493;
+  --rs-pine: #1f5c48;
+  --rs-pine-dark: #164636;
+  --rs-terra: #b4532a;
+  --rs-honey: #b37820;
+  --rs-ok: #266d42;
+  --rs-ok-bg: #e8f3ea;
+  --rs-warn: #a46312;
+  --rs-warn-bg: #fbf0d9;
+  --rs-avoid: #a93226;
+  --rs-avoid-bg: #fbe7e4;
+  --rs-serif: Georgia, "Palatino Linotype", "Book Antiqua", Cambria, serif;
+  --rs-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --rs-shadow: 0 2px 6px rgba(64, 42, 22, 0.05), 0 14px 32px -22px rgba(64, 42, 22, 0.28);
+
+  /* Unify all legacy page tokens to warm Americana Homestyle */
+  --bg: var(--rs-cream);
+  --ground: var(--rs-cream);
+  --paper: var(--rs-cream);
+  --night: #3a271c;
+  --navy: #4a3324;
+  --deep: #2f2017;
+  --panel: var(--rs-linen);
+  --panel2: #ece0c9;
+  --panel-elevated: var(--rs-card);
+  --surface: var(--rs-card);
+  --surface-2: var(--rs-linen);
+  --card: var(--rs-card);
+  --ink: var(--rs-ink);
+  --dim: var(--rs-soft);
+  --soft: var(--rs-soft);
+  --ink-soft: var(--rs-soft);
+  --muted: var(--rs-muted);
+  --line: var(--rs-line);
+  --edge: var(--rs-line);
+  --edge-highlight: var(--rs-line-strong);
+  --teal: var(--rs-pine);
+  --teal-d: var(--rs-pine-dark);
+  --accent: var(--rs-pine);
+  --accent-soft: rgba(31, 92, 72, 0.10);
+  --mint: var(--rs-pine);
+  --cyan: var(--rs-pine);
+  --blue: #2d5a63;
+  --gold: var(--rs-honey);
+  --ok: var(--rs-ok);
+  --safe: var(--rs-ok);
+  --ok-bg: var(--rs-ok-bg);
+  --caution: var(--rs-warn);
+  --warn: var(--rs-warn);
+  --caution-bg: var(--rs-warn-bg);
+  --avoid: var(--rs-avoid);
+  --stop: var(--rs-avoid);
+  --avoid-bg: var(--rs-avoid-bg);
+  --stop-bg: var(--rs-avoid-bg);
+  --shadow: var(--rs-shadow);
+  --sans: var(--rs-sans);
+}
+
+html {
+  height: auto !important;
+  min-height: 100%;
+  background: #f7efe0 !important;
+}
+body {
+  height: auto !important;
+  min-height: 100%;
+  background-color: #f7efe0 !important;
+  background-image:
+    radial-gradient(ellipse 90% 420px at 18% 0%, rgba(255, 253, 245, 0.92), transparent 70%),
+    radial-gradient(ellipse 80% 380px at 88% 0%, rgba(226, 198, 152, 0.22), transparent 68%) !important;
+  background-repeat: no-repeat !important;
+  color: var(--rs-ink) !important;
+  font-family: var(--rs-sans) !important;
+}
+
+h1, h2, h3, .plan-title, .brand h1, .gcard h3, .list h2, .sec h2 {
+  font-family: var(--rs-serif) !important;
+  color: var(--rs-ink);
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: var(--rs-pine);
+}
+a:hover {
+  color: var(--rs-pine-dark);
+}
+
+/* Warm heirloom cardstock surfaces across all sub-pages */
+.card, .panel, .gcard, .list, .sec, .price-card, .supporter-card, .boundary, .gate-note,
+.section, .box, .tile, .topic, .item-card, .q-card, .trial-card, .resource-card, .stage-card {
+  background-color: var(--rs-card);
+  border-color: var(--rs-line);
+  color: var(--rs-ink);
+  box-shadow: var(--rs-shadow);
+}
+
+/* Warm painted Americana hero art frame */
+.americana-hero-art {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 0 0 22px;
+  border: 1px solid var(--rs-line-strong);
+  box-shadow: 0 18px 42px -24px rgba(58, 36, 18, 0.42);
+  background: #3a271c;
+}
+.americana-hero-art img {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 28vw, 310px);
+  object-fit: cover;
+  object-position: center;
+}
+.americana-hero-caption {
+  background: linear-gradient(90deg, rgba(44, 30, 21, 0.92), rgba(56, 38, 25, 0.78));
+  color: #fcf7ec;
+  padding: 10px 16px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+.americana-hero-caption strong {
+  font-family: var(--rs-serif);
+  font-weight: 700;
+  color: #f8e4b5;
+}
+
+/* Homepage split sunlit Americana hero */
+.everywhere {
+  background: var(--rs-card) !important;
+  color: var(--rs-ink) !important;
+  border: 1px solid var(--rs-line-strong) !important;
+  border-radius: 18px !important;
+  padding: 0 !important;
+  box-shadow: 0 20px 48px -28px rgba(58, 36, 18, 0.35) !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: stretch;
+}
+.everywhere::after {
+  display: none !important;
+}
+.everywhere-copy {
+  padding: clamp(20px, 3.2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.everywhere-media {
+  position: relative;
+  min-height: 250px;
+  overflow: hidden;
+  background: #473222;
+}
+.everywhere-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.everywhere .eyebrow {
+  color: var(--rs-terra) !important;
+  letter-spacing: 0.14em !important;
+}
+.everywhere h2 {
+  color: var(--rs-ink) !important;
+  font: 700 clamp(1.75rem, 3.3vw, 2.55rem)/1.08 var(--rs-serif) !important;
+  margin: 0 !important;
+}
+.everywhere p {
+  color: var(--rs-soft) !important;
+  font-size: 15px !important;
+}
+.everywhere .hero-boundary {
+  font-size: 12.5px !important;
+  color: var(--rs-muted) !important;
+  margin-top: 12px !important;
+}
+.everywhere-actions a {
+  background: var(--rs-pine) !important;
+  color: #fffdf8 !important;
+  border: 1px solid var(--rs-pine) !important;
+  box-shadow: 0 4px 12px rgba(31, 92, 72, 0.2);
+}
+.everywhere-actions a:hover {
+  background: var(--rs-pine-dark) !important;
+}
+.everywhere-actions a.secondary {
+  background: var(--rs-linen) !important;
+  color: var(--rs-ink) !important;
+  border-color: var(--rs-line-strong) !important;
+  box-shadow: none;
+}
+.everywhere-actions a.secondary:hover {
+  background: #eadbc0 !important;
+}
+
+/* Header & Brand warmth */
+.logo, .brand-mark {
+  background: linear-gradient(150deg, var(--rs-pine), #2e6b54) !important;
+  border: 2px solid #d7b271;
+  font-family: var(--rs-serif) !important;
+}
+.status {
+  background: var(--rs-card) !important;
+  border-color: var(--rs-line-strong) !important;
+  color: var(--rs-pine) !important;
+}
+
+/* Bottom mobile/desktop nav bar in warm linen & walnut */
+body > nav[aria-label="RenalShield tools"] {
+  background: rgba(255, 253, 248, 0.96) !important;
+  border-top: 1px solid var(--rs-line-strong) !important;
+  box-shadow: 0 -6px 24px rgba(58, 36, 18, 0.08);
+}
+body > nav[aria-label="RenalShield tools"] button,
+body > nav[aria-label="RenalShield tools"] a.navlink {
+  color: var(--rs-soft) !important;
+}
+body > nav[aria-label="RenalShield tools"] button.on {
+  color: var(--rs-pine) !important;
+  background: var(--rs-linen) !important;
+  border-radius: 10px;
+}
+
+/* Warm input & button polish */
+input, textarea, select {
+  background: #fffdf9;
+  border-color: var(--rs-line-strong);
+  color: var(--rs-ink);
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--rs-pine);
+  outline: 2px solid rgba(31, 92, 72, 0.22);
+}
+.btn, .cta, .price-button {
+  background: var(--rs-pine);
+  color: #fffdf8;
+  border-color: var(--rs-pine);
+}
+.btn:hover, .cta:hover, .price-button:hover {
+  background: var(--rs-pine-dark);
+  color: #fffdf8;
+}
+.btn.sec, .price-button.secondary {
+  background: var(--rs-card);
+  color: var(--rs-pine);
+  border: 1px solid var(--rs-pine);
+}
+.btn.sec:hover, .price-button.secondary:hover {
+  background: var(--rs-linen);
+}
+
+/* Warm dark-page rescue for former neon-navy pages (for-everyone, diabetes-kidney, resources, questions, research, chairside, meditation, claims, clinical-review, harm-reduction) */
+body::before, body:before {
+  display: none !important;
+}
+header.hero, section.hero, .hero, .hero-banner, .hero-card, .top-hero, .boundary, .stage, .release-banner {
+  background: linear-gradient(135deg, #fffdf8 0%, #f4ead6 100%) !important;
+  color: var(--rs-ink) !important;
+  border: 1px solid var(--rs-line-strong) !important;
+  border-radius: 18px;
+}
+section.hero {
+  padding: clamp(22px, 3.2vw, 38px) !important;
+}
+.card, .panel, .gcard, .list, .sec, .price-card, .supporter-card, .gate-note, .registry article,
+.log-shell, .visit-card, .appointment-brief, .sources, .log-form, .record, .source-grid a, .back-link,
+.section, .box, .tile, .topic, .item-card, .q-card, .trial-card, .resource-card, .stage-card, .signal {
+  background: var(--rs-card) !important;
+  border-color: var(--rs-line) !important;
+  color: var(--rs-ink) !important;
+  box-shadow: var(--rs-shadow);
+}
+.log-form, .record, .source-grid a, .back-link {
+  background: var(--rs-linen) !important;
+  border-color: var(--rs-line-strong) !important;
+  box-shadow: none;
+}
+.source-grid a:hover, .back-link:hover {
+  background: #eadbc0 !important;
+  border-color: var(--rs-pine) !important;
+}
+.hero::after, .hero:after, .card::after, .card:after {
+  display: none !important;
+}
+.principle h2, .card h3, .card h2, .registry b, .note strong, .boundary strong, .hero h1, .hero h2,
+label, .source-grid span {
+  color: var(--rs-ink) !important;
+}
+.boundary strong {
+  color: var(--rs-terra) !important;
+}
+header.hero p, section.hero p, .hero p, .hero-banner p, .hero-card p, .top-hero p, .panel p:not(.num),
+.visit-card ul, .visit-card li, .muted, .dim, .soft, .sub, .tag, .lead, .lede, .note, .disc, .principle p, .card p, .boundary p {
+  color: var(--rs-soft) !important;
+}
+input, textarea, select {
+  background: #fffdf9 !important;
+  border-color: var(--rs-line-strong) !important;
+  color: var(--rs-ink) !important;
+}
+.site-head .brand span:first-child, .mark, .brand span.mark {
+  background: linear-gradient(150deg, var(--rs-pine), #2e6b54) !important;
+  border: 2px solid #d7b271 !important;
+  color: #faf5ea !important;
+  font-family: var(--rs-serif) !important;
+  box-shadow: 0 6px 18px rgba(58, 36, 18, 0.16) !important;
+}
+.button, .small-button, .actions a, .controls button:not(.ghost) {
+  background: var(--rs-pine) !important;
+  color: #fffdf8 !important;
+  border: 1px solid var(--rs-pine) !important;
+}
+.button:hover, .small-button:hover, .actions a:hover, .controls button:not(.ghost):hover {
+  background: var(--rs-pine-dark) !important;
+  color: #fffdf8 !important;
+}
+.button.alt, .button.secondary, .small-button.secondary, .controls button.ghost, button.ghost {
+  background: var(--rs-card) !important;
+  color: var(--rs-ink) !important;
+  border: 1px solid var(--rs-line-strong) !important;
+}
+.button.alt:hover, .button.secondary:hover, .controls button.ghost:hover, button.ghost:hover {
+  background: var(--rs-linen) !important;
+}
+.urgent {
+  background: var(--rs-avoid-bg) !important;
+  border-color: #ddb0a9 !important;
+  color: #7a1f18 !important;
+}
+.urgent h2, .urgent strong, .urgent b {
+  color: #7a1f18 !important;
+}
+.urgent p, .urgent li {
+  color: #5c221b !important;
+}
+/* Meditation / Sunlit Porch hero caption stays warm & readable over painting */
+.hero-cap {
+  background: linear-gradient(180deg, rgba(44, 30, 21, 0.84) 0%, rgba(44, 30, 21, 0.42) 65%, rgba(44, 30, 21, 0) 100%) !important;
+  color: #fcf7ec !important;
+}
+.hero-cap h1 {
+  color: #fcf7ec !important;
+}
+.hero-cap .kicker {
+  color: #f4d694 !important;
+}
+.cue, .now {
+  color: var(--rs-terra) !important;
+  font-family: var(--rs-serif) !important;
+}
+.phase-btn[aria-current="true"] {
+  background: var(--rs-linen) !important;
+  border-color: var(--rs-pine) !important;
+  color: var(--rs-ink) !important;
+}
+.care-kit-overlay {
+  background: linear-gradient(to top, rgba(44, 30, 21, 0.92) 20%, rgba(44, 30, 21, 0.58) 70%, transparent) !important;
+}
+.care-kit-overlay h2 {
+  color: #fcf7ec !important;
+}
+.care-kit-overlay p {
+  color: #efe3cf !important;
+}
+.care-kit-chip {
+  color: #f4d694 !important;
+}
+.pill, .badge, .tag-chip {
+  background: var(--rs-linen);
+  border-color: var(--rs-line-strong);
+  color: var(--rs-ink);
+}
+.pill.good {
+  background: var(--rs-ok-bg);
+  color: var(--rs-ok);
+  border-color: rgba(38, 109, 66, 0.35);
+}
+.pill.warn {
+  background: var(--rs-warn-bg);
+  color: var(--rs-warn);
+  border-color: rgba(164, 99, 18, 0.35);
+}
+
+/* Override any dark-mode media query that tries to revert to sterile hospital black */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--rs-cream);
+    --ground: var(--rs-cream);
+    --panel: var(--rs-linen);
+    --surface: var(--rs-card);
+    --surface-2: var(--rs-linen);
+    --card: var(--rs-card);
+    --ink: var(--rs-ink);
+    --dim: var(--rs-soft);
+    --ink-soft: var(--rs-soft);
+    --muted: var(--rs-muted);
+    --line: var(--rs-line);
+    --teal: var(--rs-pine);
+    --accent: var(--rs-pine);
+    --ok-bg: var(--rs-ok-bg);
+    --caution-bg: var(--rs-warn-bg);
+    --avoid-bg: var(--rs-avoid-bg);
+  }
+}
+
+@media (max-width: 780px) {
+  .everywhere {
+    grid-template-columns: 1fr;
+  }
+  .everywhere-media {
+    order: -1;
+    min-height: 200px;
+    max-height: 240px;
+  }
+}
+
+.back, .top nav a, .lite-control { background: var(--rs-linen) !important; border-color: var(--rs-line-strong) !important; color: var(--rs-pine) !important; padding: 6px 12px; border-radius: 999px; }
+.back:hover, .top nav a:hover, .lite-control:hover { background: #eadbc0 !important; color: var(--rs-pine-dark) !important; }

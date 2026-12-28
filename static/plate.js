@@ -2,7 +2,7 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
-  const PALETTE = ["#087b83", "#d5442f", "#5d9440", "#c9921e", "#7d4ea8", "#c22a5b", "#3c6e9c", "#a86a32"];
+  const PALETTE = ["#1f5c48", "#b4532a", "#5d8742", "#c88a2e", "#6d5285", "#b23a55", "#3d6578", "#8f5b34"];
   const FRACTIONS = {
     0: "0", 0.25: "¼", 0.5: "½", 0.75: "¾", 1: "1",
     1.25: "1¼", 1.5: "1½", 1.75: "1¾", 2: "2",
@@ -111,9 +111,9 @@
       [48, 54, 24], [44, 128, 24], [52, 198, 24]
     ];
     let svg = `
-      <ellipse cx="170" cy="130" rx="94" ry="96" fill="#cfdcda"/>
-      <circle cx="170" cy="120" r="94" fill="#fff" stroke="#c3d2d0" stroke-width="2"/>
-      <circle cx="170" cy="120" r="68" fill="#f6faf9" stroke="#dbe6e4"/>
+      <ellipse cx="170" cy="130" rx="94" ry="96" fill="#dfd2bc"/>
+      <circle cx="170" cy="120" r="94" fill="#fffdf8" stroke="#c8b493" stroke-width="2.5"/>
+      <circle cx="170" cy="120" r="68" fill="#f7f0e2" stroke="#dfd1b8"/>
     `;
     plate.forEach((item, idx) => {
       const [cx, cy, baseR] = slots[idx % slots.length];

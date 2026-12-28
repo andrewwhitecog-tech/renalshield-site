@@ -13,7 +13,7 @@
      no clinical effect. -->
 <meta name="description" content="Free food screener for CKD and dialysis patients. Compare potassium, phosphorus, sodium, and ingredients, explore practical swaps, and track care-team targets. No login. Educational, not medical advice.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#087b83">
+<meta name="theme-color" content="#1f5c48">
 <link rel="canonical" href="https://www.renalshield.com/">
 
 <meta property="og:type" content="website">
@@ -70,8 +70,10 @@
   ]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23087b83'/%3E%3Ctext x='32' y='42' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f5c48'/%3E%3Ctext x='32' y='42' font-size='34' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='700'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/renalshield.css">
+<meta name="google-site-verification" content="Ktr1fE9v04beIQAoXKRNr7C8GfuaTPDBgjk5VDWDp-o">
+<link rel="stylesheet" href="/static/americana-theme.css">
 </head>
 <body>
 <a class="skip-link" href="#screen-form">Skip to food screening</a>
@@ -86,11 +88,16 @@
 
   <section class="view on" id="v-screen">
     <section class="everywhere" aria-labelledby="everywhere-title">
-      <p class="eyebrow">Free food-label screening · no account needed</p>
-      <h2 id="everywhere-title">Start with the label in your hand.</h2>
-      <p>Enter ingredients and any listed nutrition amounts, or choose a food from the library. RenalShield is an educational tool for people living with CKD or dialysis and those who cook with them.</p>
-      <div class="everywhere-actions"><a id="screen_food_link" href="#screen-form">Screen a food label</a><a class="secondary" href="#scan" data-nav-target="scan">Use a barcode</a></div>
-      <p class="hero-boundary">Educational, not medical advice. Your care team sets your personal targets.</p>
+      <div class="everywhere-copy">
+        <p class="eyebrow">Free food-label screening · no account needed</p>
+        <h2 id="everywhere-title">Start with the label in your hand.</h2>
+        <p>Enter ingredients and any listed nutrition amounts, or choose a food from the library. RenalShield is a warm, plain-language kitchen companion built with and for people living with CKD or dialysis.</p>
+        <div class="everywhere-actions"><a id="screen_food_link" href="#screen-form">Screen a food label</a><a class="secondary" href="/plate/">Build a whole plate</a><a class="secondary" href="#scan" data-nav-target="scan">Use a barcode</a></div>
+        <p class="hero-boundary">Educational, not medical advice. Your care team sets your personal targets.</p>
+      </div>
+      <div class="everywhere-media">
+        <img src="/static/art/hero_americana_kitchen.jpg" alt="Hand-painted sunlit American farmhouse kitchen table with herb-roasted chicken, green beans, white rice, berries, tomato wedges, and a warm dinner roll on stoneware">
+      </div>
     </section>
     <p class="tag">Prefer a photo? <a href="/photo">Open Photo Companion</a>. New to the tools? <a href="/for-everyone">Find your starting point</a> or explore the <a href="/diabetes-kidney">diabetes + kidney toolkit</a>.</p>
     <details class="rs-u004">
@@ -235,11 +242,11 @@
         </div>
         <h2>Chairside Comfort Sanctuary</h2>
         <div class="card rs-u016">
-          <h3 class="rs-u017">Chairside Transmission &amp; Cosmic Oasis</h3>
+          <h3 class="rs-u017">Chairside Transmission &amp; Sunlit Porch Sanctuary</h3>
           <p class="muted rs-u018">Built for long days in the chair. Listen to the 7-hour circadian session arc or rest your eyes with visual paced breathing. Comfort media; explicitly not medical treatment.</p>
           <div class="source-grid">
             <a class="source-link" href="/chairside"><b>Chairside Transmission</b><small>7-hour session arc, ambient music &amp; peer voice</small></a>
-            <a class="source-link" href="/meditation"><b>Cosmic Oasis</b><small>Visual paced breathing &amp; steady tones</small></a>
+            <a class="source-link" href="/meditation"><b>Sunlit Porch Sanctuary</b><small>Visual paced breathing &amp; steady tones</small></a>
           </div>
         </div>
         <h2>Patient Support &amp; Advocacy</h2>
@@ -328,8 +335,8 @@
   </section>
 
   <section class="view" id="v-shop">
-    <h2>Renal Resources <span class="day">books, guides &amp; tools</span></h2>
-    <p class="tag">Companion resources for life on dialysis and CKD — kidney-aware recipes, caregiver guides, and trackers. Digital delivery via Gumroad. Educational materials, not medical advice.</p>
+    <h2>Renal Resources <span class="day">free tools, printables &amp; guides</span></h2>
+    <p class="tag">Free companion tools and printable references for life on dialysis and CKD — whole-plate portion builder, kidney-aware recipes, guides, and trackers. Educational materials, not medical advice.</p>
     <div id="shop_grid" class="quick-grid rs-u027"></div>
   </section>
 
@@ -350,6 +357,12 @@
           <p class="muted">Account history and other planned subscription features are separate from the free tools and optional support. Review availability before choosing a paid plan.</p>
           <a class="btn sec rs-u029" href="/pricing">See subscription availability and pricing</a>
           <button class="mini-btn" id="business_retry" type="button" hidden>Check availability again</button>
+        </article>
+        <article class="card">
+          <p class="eyebrow">For renal meal companies &amp; dietitians</p><h3 class="plan-title">Custom Whole-Plate Menu Calculators</h3>
+          <p>Let customers pick one of your renal meals, add everyday sides, adjust portions, and see combined potassium, phosphorus, and sodium using the nutrition figures you already publish — reviewed by your registered dietitian before launch.</p>
+          <p class="muted">Fixed-price custom builds with zero patient-data collection and full brand alignment. Start with a free single-meal sample.</p>
+          <div class="source-grid"><a class="source-link" href="/plate/"><b>Try the Whole Plate Builder</b><small>Live interactive demo on USDA reference data</small></a><a class="source-link" href="/commercial-license"><b>Commercial license terms</b><small>Manual-contract scope &amp; clinical governance</small></a></div>
         </article>
         <article class="card">
           <h3 class="plan-title">Professional and organization use</h3>
@@ -381,7 +394,7 @@
   <p>RenalShield is a patient-built educational project from <a href="https://northstarprime.net/renalshield/" rel="noopener">NorthStar Prime</a>.
     Explore the separate <a href="https://northstarprime.net/ckd-kitchen/" rel="noopener">Digital MasterCook Book archive</a>. Nothing here replaces guidance from your nephrologist or renal dietitian.</p>
   <div class="rs-network-links" aria-label="Explore RenalShield"><span>Explore RenalShield</span>
-    <a href="/pricing">Plans &amp; pricing</a> · <a href="/chairside">Chairside Transmission</a> · <a href="/meditation">Cosmic Oasis</a> · <a href="/harm-reduction">Harm-reduction cards</a>
+    <a href="/plate/">Whole Plate Builder</a> · <a href="/pricing">Plans &amp; pricing</a> · <a href="/chairside">Chairside Transmission</a> · <a href="/meditation">Sunlit Porch Sanctuary</a> · <a href="/harm-reduction">Harm-reduction cards</a>
   </div>
 </footer>
 
@@ -397,6 +410,7 @@
   <button data-v="more"><span class="ic">⚙</span>More</button>
 </nav>
 
+<script src="/static/static-api.js" defer></script>
 <script src="/static/renal-limit-state.js" defer></script>
 <script src="/static/renalshield.js" defer></script>
 <!-- language switcher (flag menu, top-right). Machine-translates the page via the

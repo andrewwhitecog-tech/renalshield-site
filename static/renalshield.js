@@ -627,12 +627,12 @@ function renderImportCandidates(data){
 
 // ---- Free Renal Resources (aligned with open free-first education catalog) ----
 const SHOP_PRODUCTS=[
-  {name:"The Whole Plate Builder",price:"Free",tag:"Combine foods & sides in quarter-serving steps to see total K, P, Na & fluid live",url:"/plate/",img:"/static/shop/bundle.png",best:true},
-  {name:"RENALWISE Printable Bundle",price:"Free",tag:"Diet cards, trackers & fridge charts, ready to print via Gumroad",url:"https://andrewcog.gumroad.com/l/hfpzxt",img:"/static/shop/printable.png"},
-  {name:"CKD Kitchen 200+ Recipe Archive",price:"Free",tag:"Renal-friendly recipes & flavor craft with low-sodium seasoning guides",url:"https://northstarprime.net/ckd-kitchen/",img:"/static/shop/cookbook.png"},
-  {name:"Kidney & Dialysis Guides",price:"Free",tag:"Plain-language guides covering groceries, blood pressure, trials & assistance",url:"/guides",img:"/static/shop/newly.png"},
-  {name:"Diabetes + Kidney Toolkit",price:"Free",tag:"Low-glucose & sick-day cautions, clinic questions, and browser-local pattern log",url:"/diabetes-kidney",img:"/static/shop/esrd.png"},
-  {name:"Chairside Comfort Sanctuary",price:"Free",tag:"7-hour circadian audio session arc & paced breathing built for dialysis days",url:"/chairside",img:"/static/shop/partner.png"}
+  {name:"The Whole Plate Builder",price:"Free",tag:"Combine foods & sides in quarter-serving steps to see total K, P, Na & fluid live",url:"/plate/",img:"/static/shop/bundle.jpg",best:true},
+  {name:"RENALWISE Printable Bundle",price:"Free",tag:"Diet cards, trackers & fridge charts, ready to print via Gumroad",url:"https://andrewcog.gumroad.com/l/hfpzxt",img:"/static/shop/printable.jpg"},
+  {name:"CKD Kitchen 200+ Recipe Archive",price:"Free",tag:"Renal-friendly recipes & flavor craft with low-sodium seasoning guides",url:"https://northstarprime.net/ckd-kitchen/",img:"/static/shop/cookbook.jpg"},
+  {name:"Kidney & Dialysis Guides",price:"Free",tag:"Plain-language guides covering groceries, blood pressure, trials & assistance",url:"/guides",img:"/static/shop/newly.jpg"},
+  {name:"Diabetes + Kidney Toolkit",price:"Free",tag:"Low-glucose & sick-day cautions, clinic questions, and browser-local pattern log",url:"/diabetes-kidney",img:"/static/shop/esrd.jpg"},
+  {name:"Chairside Comfort Sanctuary",price:"Free",tag:"7-hour circadian audio session arc & paced breathing built for dialysis days",url:"/chairside",img:"/static/shop/partner.jpg"}
 ];
 function renderShop(){
   $('shop_grid').innerHTML=SHOP_PRODUCTS.map(p=>`

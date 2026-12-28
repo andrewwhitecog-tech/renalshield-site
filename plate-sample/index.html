@@ -6,42 +6,47 @@
 <meta name="robots" content="noindex,nofollow">
 <title>The Whole Plate — RenalShield Partner Sample</title>
 <style>
-:root{--teal:#087b83;--bg:#eef4f3;--card:#fff;--ink:#10242b;--soft:#51646b;--line:#d5e2e0;--meal:#087b83;--ok:#16834f;--danger:#b93a2f}
+:root{color-scheme:light;--teal:#1f5c48;--terra:#b4532a;--bg:#f9f3e6;--card:#fffdf8;--ink:#2c1e15;--soft:#634d3c;--line:#dfd1b8;--line-strong:#c8b493;--meal:#1f5c48;--ok:#266d42;--danger:#a93226;--serif:Georgia,"Palatino Linotype","Book Antiqua",Cambria,serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse 90% 50% at 15% 0%,#fffdf7,transparent 65%),linear-gradient(180deg,#faf5ea 0%,#f4ead6 100%);color:var(--ink);font:17px/1.55 "Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 main{max-width:1060px;margin:0 auto;padding:28px 20px 48px}
-.eyebrow{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
-h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
-h2{font-size:20px;margin:0}
-.lead{max-width:46em;margin:0 0 22px;color:var(--soft)}
+.hero-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);background:var(--card);border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;margin-bottom:22px;box-shadow:0 18px 42px -26px rgba(58,36,18,.32)}
+.hero-copy{padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;justify-content:center}
+.hero-media{min-height:210px;background:#4a3324}
+.hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+.eyebrow{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)}
+h1{font-family:var(--serif);font-size:clamp(30px,4.5vw,42px);line-height:1.1;margin:0 0 10px;letter-spacing:-.015em}
+h2{font-family:var(--serif);font-size:20px;margin:0}
+.lead{max-width:46em;margin:0;color:var(--soft)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 2px 6px rgba(64,42,22,.05),0 14px 32px -22px rgba(64,42,22,.28)}
 .sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 8px}
-.reset-btn{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font:inherit;font-size:14px;font-weight:600;color:var(--teal);cursor:pointer}
-.reset-btn:hover{border-color:var(--teal);background:#f4faf9}
+.reset-btn{background:none;border:1px solid var(--line-strong);border-radius:8px;padding:6px 11px;font:inherit;font-size:14px;font-weight:600;color:var(--terra);cursor:pointer}
+.reset-btn:hover{border-color:var(--terra);background:#f5ebd8}
 label{font-weight:600}
-select,input{font:inherit;color:inherit;background:#fff;border:1px solid #9fb5b3;border-radius:9px;padding:11px;min-height:46px}
+select,input{font:inherit;color:inherit;background:#fffdf9;border:1px solid var(--line-strong);border-radius:10px;padding:11px;min-height:46px}
 select{width:100%;margin-top:6px}
-:focus-visible{outline:3px solid #f0a51f;outline-offset:2px}
-.meal-full{font-weight:650;font-size:16px;margin:10px 0 2px;line-height:1.35}
+:focus-visible{outline:3px solid #d4942a;outline-offset:2px}
+.meal-full{font-family:var(--serif);font-weight:700;font-size:17px;margin:10px 0 2px;line-height:1.35}
 .note{color:var(--soft);font-size:15px;margin:6px 0 0}
-.note.over{color:var(--danger);font-weight:600}
-.note.under{color:var(--ok);font-weight:600}
+.note.over{color:var(--danger);font-weight:650}
+.note.under{color:var(--ok);font-weight:650}
 .side{display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .dot{width:18px;height:18px;border-radius:50%}
 .side strong{display:block;line-height:1.25}
 .side small{color:var(--soft);font-size:15px}
 .step{display:flex;align-items:center;gap:4px}
-.step button{width:46px;height:46px;border-radius:50%;border:1px solid var(--teal);background:#fff;color:var(--teal);font-size:24px;line-height:1;cursor:pointer}
+.step button{width:46px;height:46px;border-radius:50%;border:1px solid var(--teal);background:var(--card);color:var(--teal);font-size:24px;line-height:1;cursor:pointer}
+.step button:hover{background:#f2e8d5}
 .step button:disabled{opacity:.3;cursor:default}
 .step output{width:3.4em;text-align:center;font-weight:600}
 .row{margin:0 0 20px}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.top b{font-size:28px;font-variant-numeric:tabular-nums}
+.top b{font-family:var(--serif);font-size:28px;font-variant-numeric:tabular-nums}
 .top span{font-weight:600}
 .bar-wrap{position:relative;margin-top:4px}
-.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;background:#e4eceb}
-.bar i{display:block;transition:width .25s;border-right:2px solid #fff}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;background:#e8decb}
+.bar i{display:block;transition:width .25s;border-right:2px solid #fffdf8}
 .tick{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px;pointer-events:none}
 .say{border-top:1px solid var(--line);padding-top:16px;margin:0;font-size:18px}
 .own{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
@@ -50,20 +55,27 @@ select{width:100%;margin-top:6px}
 svg{display:block;width:100%;max-width:340px;margin:0 auto 8px}
 svg g{transition:transform .25s;transform-box:fill-box;transform-origin:center}
 details{margin-top:20px}
-summary{cursor:pointer;font-weight:600;padding:8px 0}
+summary{cursor:pointer;font-weight:650;padding:8px 0}
 td,th{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line);font-size:15px}
 .tw{overflow-x:auto}
 a{color:var(--teal)}
 .foot-nav{margin-top:18px;font-size:15px;color:var(--soft)}
-@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:20px 14px 36px}section{padding:18px}}
+@media(max-width:800px){.hero-split,.grid{grid-template-columns:1fr}.hero-media{order:-1;max-height:220px}main{padding:20px 14px 36px}section{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <p class="eyebrow">RenalShield · Unlisted Partner Sample</p>
-  <h1>The whole plate</h1>
-  <p class="lead">Pick a meal, then add something on the side. Change the portion and see what the whole plate adds up to. Nothing here is off limits; the amount is what changes.</p>
+  <div class="hero-split">
+    <div class="hero-copy">
+      <p class="eyebrow">RenalShield · Unlisted Partner Sample</p>
+      <h1>The whole plate</h1>
+      <p class="lead">Pick a meal, then add something on the side. Change the portion and see what the whole plate adds up to. Nothing here is off limits; the amount is what changes.</p>
+    </div>
+    <div class="hero-media">
+      <img src="/static/art/partner_farmhouse_table.jpg" alt="Hand-painted warm sunlit American farmhouse dinner table with herb-baked fish, green beans, warm rolls, and stoneware plates">
+    </div>
+  </div>
 
   <div class="grid">
     <section>
@@ -148,9 +160,9 @@ $("src").innerHTML = "<tr><th>Food</th><th>Amount</th><th>Potassium</th><th>Phos
 
 const at = [[284, 48], [298, 124], [280, 198], [56, 48], [42, 124], [60, 198]];
 $("plate").innerHTML = `
-  <ellipse cx="170" cy="136" rx="98" ry="100" fill="#cfdcda"/>
-  <circle cx="170" cy="126" r="98" fill="#fff" stroke="#c4d3d1"/>
-  <circle cx="170" cy="126" r="72" fill="#f5f8f7" stroke="#dbe6e4"/>
+  <ellipse cx="170" cy="136" rx="98" ry="100" fill="#dfd2bc"/>
+  <circle cx="170" cy="126" r="98" fill="#fffdf8" stroke="#c8b493" stroke-width="2"/>
+  <circle cx="170" cy="126" r="72" fill="#f7f0e2" stroke="#dfd1b8"/>
   <path d="M117 118c2-34 34-48 60-42 22 5 30 24 22 40-10 19-80 32-82 2z" fill="#8a5432"/>
   <path d="M127 104c12-18 38-22 58-14" fill="none" stroke="#b97a50" stroke-width="7" stroke-linecap="round"/>
   <path d="M181 128c22-14 46-6 46 14 0 22-24 36-44 34-20-3-22-36-2-48z" fill="#4f8a43"/>
