@@ -1,7 +1,7 @@
 /* RenalShield Americana Homestyle Heritage Theme (Owner Direction Lock 2026-12-28)
    Warm sunlit farmhouse linen, heirloom cream cardstock, espresso walnut ink,
    heritage homestead pine, terracotta & honey-amber accents, editorial serif headings.
-   House 5A firewall: zero VORATH, zero sterile cold hospital greys, zero neon navy. */
+   Independent clinical-education styling: warm heirloom palette, zero sterile greys. */
 :root {
   color-scheme: light;
   --rs-cream: #f9f3e6;
@@ -440,3 +440,30 @@ input, textarea, select {
 /* Ensure centered meditation wrap & clean for-everyone hero box */
 .wrap { margin-left: auto !important; margin-right: auto !important; }
 section.hero { padding: clamp(24px, 3.5vw, 40px) !important; margin-bottom: 24px; }
+
+/* PR10 Americana Hero Inline & Form Polish */
+.americana-hero-art.americana-hero-inline {
+  margin: 0 !important;
+  height: auto !important;
+  align-self: center;
+  display: block;
+}
+.americana-hero-art.americana-hero-inline img {
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+section.hero {
+  align-items: center;
+}
+.log-form {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+}
+@media (max-width: 820px) {
+  .americana-hero-art.americana-hero-inline img {
+    min-height: 190px;
+    max-height: 240px;
+  }
+}
