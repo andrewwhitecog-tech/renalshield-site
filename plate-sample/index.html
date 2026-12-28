@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>The Whole Plate: a RenalShield sample</title><style>
+@font-face{font-family:Fraunces;src:url(fraunces-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--teal:#087b83;--deep:#063f45;--night:#042a2f;--bg:#f6f4ef;--card:#fff;--ink:#10242b;--soft:#51646b;--line:#dcd9cf;--meal:#087b83;--gold:#e8b04a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;margin:0}
+.hero{position:relative;color:#fff;background:var(--night);overflow:hidden;min-height:min(620px,78vh);display:flex;flex-direction:column}
+.hero>img{position:absolute;right:-6%;top:50%;height:128%;aspect-ratio:1;object-fit:cover;transform:translateY(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#042a2f 34%,rgba(4,42,47,.82) 52%,rgba(4,42,47,.05) 78%)}
+.hero:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-64px;height:110px;background:var(--bg);border-radius:50%;z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;width:100%}.hero .wrap{position:relative;z-index:3}
+.brand{display:flex;align-items:center;gap:12px;font-family:Fraunces,Georgia,serif;font-size:23px;padding-top:26px}
+.pitch{margin:auto;padding-top:40px;padding-bottom:96px}.pitch h1{font-size:clamp(44px,7vw,84px);max-width:8.5em}.pitch p{font-size:20px;max-width:27em;margin:18px 0 28px;color:#e2eeec}
+.go{display:inline-block;background:var(--gold);color:#2a1c02;font-weight:650;text-decoration:none;padding:15px 28px;border-radius:999px}
+.go:hover{background:#f2c26a}main{padding-top:30px;padding-bottom:56px}
+h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 18px}
+#meals{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:44px}
+.card{cursor:pointer;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(6,63,69,.10);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;position:relative}
+.card:hover{transform:translateY(-4px)}.card input{position:absolute;opacity:0}.card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
+.card span{padding:12px 14px 16px;font-size:15px;line-height:1.3;font-weight:600}
+.card:has(:checked){box-shadow:0 0 0 4px var(--teal),0 14px 30px rgba(6,63,69,.2)}.card:has(:focus-visible){outline:3px solid #a85c00;outline-offset:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:32px;align-items:start}
+.stage{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(6,63,69,.14)}
+#plate{position:relative;aspect-ratio:1200/1380;background:var(--deep);overflow:hidden}#big{width:100%;height:100%;object-fit:cover;display:block}
+#mini{display:none}.bowls{position:absolute;left:2%;right:2%;bottom:1.5%;display:flex;justify-content:center}.bowl{width:16.6%;height:auto;transition:width .3s,transform .3s cubic-bezier(.2,.9,.3,1.2);filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.totals{padding:24px 28px 28px}.totals h3{font-size:24px;margin-bottom:18px}
+.side{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.side img{width:64px;height:64px}.side strong{display:block;font-size:18px;line-height:1.25}.side small{color:var(--soft);font-size:15px}
+.step{display:flex;align-items:center;gap:4px}.step button{width:46px;height:46px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:24px;line-height:1;cursor:pointer}.step button:hover{background:var(--teal)}
+.step button:disabled{background:#e4e2da;color:#8b9290;cursor:default}.step output{width:4.3em;text-align:center;font-weight:600}
+.note{color:var(--soft);font-size:15px;margin:8px 0 0}.lead{color:var(--soft);margin:-8px 0 16px}
+.row{margin:0 0 18px}.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.top b{font:600 30px/1 Fraunces,Georgia,serif}.top span{font-weight:600}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#ebe8df;margin-top:7px}.bar i{display:block;transition:width .25s;border-right:2px solid #fff}
+.say{border-top:1px solid var(--line);padding-top:16px;margin:0;font-size:18px}
+.own{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.own label{font-size:15px;font-weight:600;flex:1 1 110px}.own input{font:inherit;width:100%;margin-top:4px;border:1px solid #9fb5b3;border-radius:10px;padding:11px;min-height:46px}
+:focus-visible{outline:3px solid #a85c00;outline-offset:3px}details{margin-top:18px}summary{cursor:pointer;font-weight:600;padding:10px 0}
+td,th{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);font-size:15px}.tw{overflow-x:auto}a{color:var(--teal)}.go{color:#2a1c02}.foot{margin-top:40px;max-width:52em}
+@media(max-width:1000px){#meals{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.wrap{padding:0 18px}.brand{padding-top:20px}.hero{min-height:600px}.hero>img{right:-30%;top:0;height:62%;transform:none}.hero:before{background:linear-gradient(180deg,rgba(4,42,47,.35),rgba(4,42,47,.1) 26%,#042a2f 60%)}
+.pitch{margin-top:auto;margin-bottom:0;padding-top:250px;padding-bottom:84px}.pitch p{font-size:18px}.grid{grid-template-columns:1fr}
+#meals{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px 32px;padding:6px 18px 18px}.card{flex:0 0 62%;scroll-snap-align:center}.grid .stage{order:-1}.totals{padding:20px}.side{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}.side img{width:52px;height:52px}.step{gap:0}.step output{width:3.7em;font-size:16px}#mini{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;gap:8px;margin:0 -18px;padding:10px 18px 12px;background:var(--deep);color:#fff;font-size:14px;line-height:1.2}#mini b{display:block;font:600 21px/1.1 Fraunces,Georgia,serif}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}</style></head><body>
+<header class="hero"><img src="img/hero.jpg" alt=""><div class="wrap brand"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#087b83"/><text x="32" y="43" font-size="34" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">R</text></svg>RenalShield</div>
+<div class="wrap pitch"><h1>Dinner, with room for a little extra.</h1><p>Pick a meal, add a side, and see what the whole plate adds up to before you take a bite.</p><a class="go" href="#pick">Build a plate</a></div></header>
+<main class="wrap"><h2 id="pick">Pick your meal</h2><div id="meals" role="radiogroup" aria-labelledby="pick"></div>
+<div class="grid"><section class="stage" aria-live="polite"><div id="plate" role="img" aria-label="Your plate. Side dishes grow and shrink with the portion."></div>
+<div class="totals"><h3 id="mealname"></h3><div id="totals"></div><p class="say" id="say"></p>
+<details><summary>Compare with my own limits for a meal</summary><p class="note">Use numbers your own care team gave you. They stay on this page and are not saved.</p><div class="own" id="own"></div></details></div></section>
+<section><h2>Add something on the side</h2><p class="lead">Often a smaller amount makes the difference.</p><div id="sides"></div><div id="mini" aria-hidden="true"></div><p class="note" id="mealnote"></p></section></div>
+<div class="foot"><details><summary>Where these numbers come from</summary><div class="tw"><table id="src"></table></div>
+<p class="note">Meal numbers were copied from each meal's page on MagicKitchen.com on December 28, 2026. Side dish numbers are from USDA FoodData Central (SR Legacy), cooked without salt where cooked. Real foods vary.</p></details>
+<p class="note">A sample by RenalShield to show an idea. It has not been reviewed by a dietitian, and MagicKitchen.com has not approved it. The food pictures are serving ideas made with AI, not photos of the actual meals. This is educational and not medical advice; limits differ from person to person, so follow your own care team.</p></div>
+</main><script>
+const U="https://www.magickitchen.com/",F="https://fdc.nal.usda.gov/food-details/";
+const N=[["k","Potassium"],["p","Phosphorus"],["na","Sodium"]];
+const meals=[
+["BBQ Pork Rib Pattie, Cubed Sweet Potatoes, Turnips with Roots",620,200,210,"bbq-pork-rib-pattie-cubed-sweet-potatoes-turnips-with-roots-individual-meal-95030"],
+["Beef Meatballs with Creamy Brown Gravy, Noodles & Spinach",482,225,650,"beef-meatballs-with-creamy-brown-gravy-noodles-and-spinach-individual-meal-902305"],
+["Beef Patty over Cheesy Chipotle Rice, Corn & Broccoli",660,255,310,"beef-patty-over-cheesy-chipotle-rice-corn-and-broccoli-individual-meal-98082"],
+["Breaded Chicken Stuffed with Broccoli & Cheese, Mashed Potatoes & Spinach",652,285,470,"breaded-chicken-stuffed-with-broccoli-and-cheese-with-gravy-mashed-potatoes-and-spinach-individual-meal-902672"],
+["Breaded Fish, Lima Beans, Corn and Red Peppers",699,331,197,"breaded-fish-lima-beans-corn-and-red-peppers-individual-meal-95045"],
+["Chicken & Rice, Mushroom Sauce, Broccoli and Carrots",650,255,680,"chicken-and-rice-mushroom-sauce-mozzarella-cheese-broccoli-and-carrots-individual-meal-95066"]
+].map(m=>({name:m[0],k:m[1],p:m[2],na:m[3],url:U+m[4]+".html"}));
+// name, serving words, grams, then mg per 100 g: K, P, Na; USDA id; colour; start amount
+const sides=[
+["Tomato","1 medium",123,237,24,5,170457,"#d5442f",.5,"tomato"],
+["Boiled potato, no skin","1/2 cup",78,328,40,5,170440,"#d9b45a",0,"potato"],
+["Green beans","1/2 cup",62.5,146,29,1,169141,"#5d9440",0,"green beans"],
+["White rice","1/2 cup",79,35,43,1,168878,"#b3a68e",0,"rice"],
+["Strawberries","1/2 cup, halved",76,153,24,1,167762,"#c22a5b",0,"strawberries"],
+["Dinner roll","1 roll",28,139,122,467,172793,"#a86a32",0,"dinner roll"]
+].map(s=>({name:s[0],unit:s[1],g:s[2],k:s[3]*s[2]/100,p:s[4]*s[2]/100,na:s[5]*s[2]/100,url:F+s[6]+"/nutrients",c:s[7],q:s[8],low:s[9],cup:s[1].includes('cup'),step:s[1].includes('cup')?.5:.25}));
+const $=i=>document.getElementById(i),fr={0:"none",.25:"¼",.5:"½",.75:"¾",1:"1",1.25:"1¼",1.5:"1½",1.75:"1¾",2:"2"},own={};
+const esc=t=>t.replace(/&/g,"&amp;");let cur=0;
+$("meals").innerHTML=meals.map((m,i)=>`<label class="card"><input type="radio" name="meal" value="${i}"${i?"":" checked"}><img src="img/meal${i+1}.jpg" alt="" width="640" height="640"><span>${esc(m.name)}</span></label>`).join("");
+$("sides").innerHTML=sides.map((s,i)=>`<div class="side"><img src="img/side${i+1}.webp" alt="" width="64" height="64"><div><strong>${s.name}</strong><small>${s.unit} is ${Math.round(s.k)} mg potassium</small></div><div class="step"><button data-i="${i}" data-d="${-s.step}" aria-label="Less ${s.low}">−</button><output id="q${i}"></output><button data-i="${i}" data-d="${s.step}" aria-label="More ${s.low}">+</button></div></div>`).join("");
+$("own").innerHTML=N.map(([k,n])=>`<label>${n}, mg<input type="number" min="1" inputmode="numeric" data-o="${k}"></label>`).join("");
+$("src").innerHTML="<tr><th>Food<th>Amount<th>Potassium<th>Phosphorus<th>Sodium</tr>"+meals.map(m=>[m,"1 meal"]).concat(sides.map(s=>[s,`${s.unit} (${s.g} g)`])).map(([f,a])=>`<tr><td><a href="${f.url}" target="_blank" rel="noopener">${f.name.replace(/&/g,"&amp;")}</a><td>${a}`+N.map(([k])=>`<td>${Math.round(f[k])}`).join("")+"</tr>").join("");
+$("plate").innerHTML=`<img id="big" src="img/stage1.jpg" alt=""><div class="bowls">`+sides.map((s,i)=>`<img class="bowl" id="s${i}" src="img/side${i+1}.webp" alt="">`).join("")+"</div>";
+function draw(){const m=meals[cur],on=sides.filter(s=>s.q);
+$("mealname").textContent=m.name;$("mealnote").textContent=`On its own: ${m.k} mg potassium, ${m.p} mg phosphorus, ${m.na} mg sodium.`;
+sides.forEach((s,i)=>{$("q"+i).textContent=!s.q?"none":s.cup?fr[s.q/2]+" cup":fr[s.q];$("s"+i).style.transform=`scale(${s.q?.62+.38*Math.sqrt(s.q/2):0})`;$("s"+i).style.width=s.q?"16.6%":0;
+document.querySelectorAll(`[data-i="${i}"]`).forEach(b=>b.disabled=+b.dataset.d<0?s.q<=0:s.q>=2)});
+$("totals").innerHTML=N.map(([k,n])=>{const parts=[[m[k],"var(--meal)"],...on.map(s=>[s[k]*s.q,s.c])],t=parts.reduce((a,x)=>a+x[0],0),lim=own[k],scale=Math.max(k=="p"?700:1400,t,lim||0);
+return`<div class="row"><div class="top"><span>${n}</span><b>${Math.round(t)} mg</b></div><div class="bar">${parts.map(x=>`<i style="width:${x[0]/scale*100}%;background:${x[1]}"></i>`).join("")}</div>${lim?`<p class="note">${t<=lim?`${Math.round(lim-t)} mg under`:`${Math.round(t-lim)} mg over`} the ${lim} mg you entered.</p>`:""}</div>`}).join("");$("mini").innerHTML=[...document.querySelectorAll("#totals .top")].map(t=>`<span>${t.querySelector("span").textContent}<b>${t.querySelector("b").textContent}</b></span>`).join("");
+const b=on.slice().sort((a,c)=>c.k*c.q-a.k*a.q)[0];
+$("say").textContent=!b?`The meal by itself. Add a side to see what changes.`:b.q>b.step?`The ${b.low} adds ${Math.round(b.k*b.q)} mg of potassium. Half as much would add ${Math.round(b.k*b.q/2)}.`:`A small portion of ${b.low} adds ${Math.round(b.k*b.q)} mg of potassium; the meal brings ${m.k}.`}
+$("meals").onchange=e=>{cur=+e.target.value;$("big").src=`img/stage${cur+1}.jpg`;draw()};$("sides").onclick=e=>{const b=e.target.closest("button");if(!b)return;const s=sides[b.dataset.i];s.q=Math.min(2,Math.max(0,s.q+ +b.dataset.d));draw()};
+$("own").oninput=e=>{const v=+e.target.value;own[e.target.dataset.o]=v>0?v:0;draw()};draw();
+</script></body></html>
