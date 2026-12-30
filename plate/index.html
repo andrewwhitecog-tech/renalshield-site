@@ -35,7 +35,7 @@
     <div class="hero-copy">
       <p class="eyebrow">Free · Private in your browser · Educational only</p>
       <h1>Build the whole plate.</h1>
-      <p class="lead">Often it is not a single ingredient — it is everything on the plate together. Tap a ready-made everyday meal or pick from RenalShield's 156 USDA reference foods, adjust portions in quarter-serving steps, and see potassium, phosphorus, sodium, fluid, and full macros add up live.</p>
+      <p class="lead">Often it is not a single ingredient — it is everything on the plate together. Tap a ready-made everyday meal, restaurant combo, or dialysis-day snack pack — or pick from RenalShield's 190 reference foods — adjust portions in quarter-serving steps, and see potassium, phosphorus, sodium, fluid, and full macros add up live.</p>
     </div>
     <div class="hero-media">
       <img src="/static/art/hero_americana_kitchen.jpg" alt="Hand-painted sunlit American farmhouse kitchen table with herb-roasted chicken, green beans, white rice, berries, tomato wedges, and a warm dinner roll on stoneware plates">
@@ -58,8 +58,11 @@
             <button type="button" role="tab" data-meal-tab="dinner" aria-selected="false">Dinner</button>
             <button type="button" role="tab" data-meal-tab="snacks" aria-selected="false">Snacks</button>
             <button type="button" role="tab" data-meal-tab="drinks" aria-selected="false">Drinks</button>
+            <button type="button" role="tab" data-meal-tab="dining_out" aria-selected="false">Dining Out</button>
+            <button type="button" role="tab" data-meal-tab="dialysis_snacks" aria-selected="false">Dialysis-Day Snacks</button>
           </div>
         </div>
+        <p id="plate_meal_tab_note" class="menu-tab-note" hidden></p>
         <div id="plate_menu_tiles" class="menu-tiles" role="tabpanel"></div>
       </div>
 
@@ -77,8 +80,8 @@
 
       <div class="search-row">
         <div>
-          <label for="food_search">Search 150+ foods &amp; drinks</label>
-          <input id="food_search" type="search" placeholder="e.g. chicken, tomato, rice, potato, berries, bread" autocomplete="off">
+          <label for="food_search">Search 190 foods &amp; drinks</label>
+          <input id="food_search" type="search" placeholder="e.g. chicken, cheeseburger, pretzels, applesauce, rice, berries" autocomplete="off">
         </div>
         <div>
           <label for="food_cat">Filter</label>

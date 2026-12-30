@@ -163,20 +163,23 @@
         </div>
         <div class="card">
           <h2>Quick Add</h2>
-          <p class="muted rs-u008">Tap an everyday meal to log it in one click, or search 156 USDA foods with auto-filling potassium, phosphorus, sodium, fluid, and macros.</p>
+          <p class="muted rs-u008">Tap an everyday meal, restaurant combo, or dialysis-day snack to log it in one click, or search 190 reference foods with auto-filling potassium, phosphorus, sodium, fluid, and macros.</p>
           <div class="today-menu-tabs" id="t_meal_tabs" role="tablist" aria-label="Everyday meal menus">
             <button type="button" role="tab" data-t-meal="breakfast" aria-selected="true" class="on">Breakfast</button>
             <button type="button" role="tab" data-t-meal="lunch" aria-selected="false">Lunch</button>
             <button type="button" role="tab" data-t-meal="dinner" aria-selected="false">Dinner</button>
             <button type="button" role="tab" data-t-meal="snacks" aria-selected="false">Snacks</button>
             <button type="button" role="tab" data-t-meal="drinks" aria-selected="false">Drinks</button>
+            <button type="button" role="tab" data-t-meal="dining_out" aria-selected="false">Dining Out</button>
+            <button type="button" role="tab" data-t-meal="dialysis_snacks" aria-selected="false">Dialysis-Day Snacks</button>
           </div>
+          <p id="t_meal_tab_note" class="today-tab-note" hidden></p>
           <div id="t_menu_tiles" class="today-menu-tiles" role="tabpanel"></div>
           <div id="t_menu_undo" class="today-undo-bar" role="status" aria-live="polite" hidden></div>
 
           <div class="today-picker-wrap">
-            <label for="t_food_search">Search 156 USDA foods &amp; drinks</label>
-            <input id="t_food_search" type="search" placeholder="Type chicken, egg, rice, apple, coffee, salmon…" autocomplete="off">
+            <label for="t_food_search">Search 190 foods &amp; drinks</label>
+            <input id="t_food_search" type="search" placeholder="Type chicken, cheeseburger, pretzels, applesauce, rice, coffee…" autocomplete="off">
             <div id="t_food_results" class="today-food-results" hidden></div>
             <div id="t_food_picker_confirm" class="picker-confirm" hidden></div>
           </div>

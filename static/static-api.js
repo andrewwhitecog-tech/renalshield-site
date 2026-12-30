@@ -212,7 +212,7 @@
       return { ...wholeFoods[key], name, matched: key };
     }
     const container = keys.find((k) => phraseIn(k, n));
-    if (container) return { ...wholeFoods[container], name, matched: container };
+    if (container) return { ...wholeFoods[container], name, matched: container, fromContainer: true };
     return null;
   }
 
@@ -229,21 +229,22 @@
   const SWAP_GROUPS = {
     fruit: ["banana", "orange", "apple", "avocado", "cantaloupe", "honeydew", "watermelon", "grapes", "strawberries", "blueberries",
       "raspberries", "cranberries", "pineapple", "pear", "peach", "grapefruit", "mango", "kiwi", "cherries", "plum", "lemon",
-      "dried apricots", "raisins", "dates", "prunes"],
+      "dried apricots", "raisins", "dates", "prunes", "applesauce", "mandarin orange"],
     juice: ["orange juice", "apple juice", "cranberry juice", "grape juice", "tomato juice"],
     vegetable: ["potato", "sweet potato", "spinach", "tomato", "carrot", "broccoli", "cauliflower", "cabbage", "cucumber", "lettuce",
       "bell pepper", "green beans", "corn", "peas", "mushrooms", "onion", "celery", "asparagus", "brussels sprouts", "zucchini",
-      "eggplant", "kale", "beets", "butternut squash", "french fries", "pickle"],
+      "eggplant", "kale", "beets", "butternut squash", "french fries", "hash brown", "onion rings", "caesar salad", "pickle"],
     beans: ["beans", "black beans", "kidney beans", "chickpeas", "lentils"],
-    protein: ["chicken breast", "egg", "ground beef", "steak", "pork chop", "salmon", "tuna", "shrimp", "cod", "turkey", "bacon",
-      "ham", "hot dog", "sausage", "deli turkey", "tofu", "carne asada"],
+    protein: ["chicken breast", "egg", "egg whites", "ground beef", "steak", "pork chop", "salmon", "tuna", "shrimp", "cod", "turkey", "bacon",
+      "ham", "hot dog", "sausage", "deli turkey", "tofu", "carne asada", "egg salad", "chicken salad"],
     milk: ["milk", "almond milk", "soy milk"],
     cheese: ["cheese", "cheddar cheese", "american cheese", "cottage cheese", "cream cheese"],
-    "rice and pasta": ["white rice", "brown rice", "quinoa", "pasta"],
-    bread: ["bread", "tortilla", "corn tortilla", "bagel", "crackers"],
+    "frozen dessert": ["ice cream", "sherbet"],
+    "rice and pasta": ["white rice", "brown rice", "quinoa", "pasta", "fried rice", "mac and cheese"],
+    bread: ["bread", "tortilla", "corn tortilla", "bagel", "english muffin", "white dinner roll", "biscuit", "crackers"],
     cereal: ["oatmeal", "bran cereal", "cornflakes"],
     nuts: ["almonds", "cashews", "walnuts", "trail mix"],
-    "salty snack": ["potato chips", "pretzels", "popcorn"],
+    "salty snack": ["potato chips", "pretzels", "unsalted pretzels", "rice cakes", "popcorn"],
     salsa: ["salsa", "home salsa"],
     drink: ["water", "coffee", "espresso", "tea", "cola", "lemon-lime soda", "ginger ale", "lemonade", "sports drink", "energy drink",
       "sugar-free energy drink", "red bull", "baja blast zero", "beer", "wine"],
@@ -262,7 +263,8 @@
   const GRAPEFRUIT = /\b(grapefruit|seville orange|pomelo)\b/;
   const GRAPEFRUIT_NOTE = "Grapefruit, pomelo and Seville orange interact with some medicines, including transplant medicines: ask your pharmacist. ";
   // "tomato soup" is not a tomato and "oat milk" is not cow's milk: better no answer than the wrong food's numbers.
-  const DISH_WORDS = ["soup", "bread", "cake", "pie", "chip", "soda", "juice", "sauce", "chicken", "smoothie", "muffin", "milk", "wine"];
+  const DISH_WORDS = ["soup", "bread", "cake", "pie", "chip", "soda", "juice", "sauce", "chicken", "smoothie", "muffin", "milk", "wine", "sandwich", "sub", "salad", "bun", "patty", "bowl", "pizza"];
+  const GENERIC_DISH_NOUNS = new Set(["soup", "sandwich", "cake", "muffin", "roll", "salad", "bowl", "sub", "bar", "pizza"]);
   const OTHER_MILKS = /\b(oat|rice|chocolate|coconut|cashew|goat|hemp|pea|condensed|evaporated) milk\b|\broot beer\b/;
 
   // lower case, hyphens and extra spaces gone, simple plurals made singular
@@ -271,9 +273,10 @@
       .map((w) => (w.length > 3 && !/(ss|us)$/.test(w) ? w.replace(/s$/, "") : w)).join(" ");
   }
 
-  function misreadsDish(plain, matched) {
+  function misreadsDish(plain, matched, fromContainer = false) {
     if (OTHER_MILKS.test(plain)) return true;
     const typed = plain.split(" ");
+    if (fromContainer && typed.length === 1 && GENERIC_DISH_NOUNS.has(typed[0])) return true;
     const known = plainName(matched).split(" ");
     return DISH_WORDS.some((w) => typed.includes(w) && !known.includes(w) && !(w === "soda" && swapGroup(matched) === "drink"));
   }
@@ -341,7 +344,7 @@
     const warning = SWAP_WARNINGS.find(([re]) => re.test(plain));
     if (warning) return swapMessage(name, warning[1]);
     const f = matchWholeFood(bundle.whole_foods, name);
-    if (!f || misreadsDish(plain, f.matched)) {
+    if (!f || misreadsDish(plain, f.matched, Boolean(f.fromContainer))) {
       return swapMessage(name, grapefruit + `'${name}' is not in our food table yet, so there is no swap to suggest.`);
     }
     const th = bundle.screener_rules.swap_thresholds || { k: 250, p: 150, na: 250 };
@@ -498,7 +501,7 @@
       const wf = matchWholeFood(bundle.whole_foods, q);
       const risky = SWAP_WARNINGS.find(([re]) => re.test(plainName(q)));
       if (risky) return jsonResp({ error: risky[1] }, 404);
-      if (wf && misreadsDish(plainName(q), wf.matched)) return jsonResp({ error: "Not in the built-in food table. Enter nutrition manually or scan a barcode." }, 404);
+      if (wf && misreadsDish(plainName(q), wf.matched, Boolean(wf.fromContainer))) return jsonResp({ error: "Not in the built-in food table. Enter nutrition manually or scan a barcode." }, 404);
       if (!wf) return jsonResp({ error: "Not in the built-in food table. Enter nutrition manually or scan a barcode." }, 404);
       const sc = screenFood(bundle.screener_rules, wf.name, "", wf.k, wf.p, wf.na);
       return jsonResp({ food: wf, screen: sc });
