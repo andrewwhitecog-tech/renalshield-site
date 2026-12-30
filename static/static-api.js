@@ -373,7 +373,17 @@
       // never offer a swap that is itself high in potassium, phosphorus or sodium
       if (Object.entries(th).some(([n, t]) => Number(v[n] || 0) >= t)) continue;
       if (Number(v[worst] || 0) < here * 0.75) {
-        cands.push({ name: key, k: v.k, p: v.p, na: v.na, serving: v.serving });
+        cands.push({
+          name: key,
+          k: v.k,
+          p: v.p,
+          na: v.na,
+          fluid: v.fluid || 0,
+          serving: v.serving,
+          kcal: v.kcal ?? null,
+          protein_g: v.protein_g ?? null,
+          p_source: v.p_source || null,
+        });
       }
     }
     cands.sort((a, b) => (a[worst] || 0) - (b[worst] || 0));
@@ -461,6 +471,8 @@
     }
 
     if (path === "/api/presets") return jsonResp(bundle.presets);
+    if (path === "/api/wholefoods") return jsonResp(bundle.whole_foods || {});
+    if (path === "/api/everyday-menus") return jsonResp(bundle.everyday_menus || []);
     if (path === "/api/recipes") return jsonResp(bundle.recipes);
     if (path === "/api/business") return jsonResp(bundle.business);
     if (path === "/api/launch-gates") return jsonResp(bundle.launch_gates);
@@ -670,5 +682,11 @@
       // fall through to native fetch
     }
     return origFetch(input, init);
+  };
+
+  window.RenalStaticApi = {
+    loadBundle,
+    suggestSwaps,
+    matchWholeFood,
   };
 })();

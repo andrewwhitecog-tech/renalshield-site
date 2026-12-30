@@ -154,16 +154,44 @@
     <p class="muted">Private by design: this log stays in this browser. RenalShield does not upload it to a shared server.</p>
     <div class="layout">
       <div>
-        <div class="card" id="t_meters"></div>
+        <div class="card">
+          <div id="t_meters"></div>
+          <details class="today-macros-details" id="t_macros_details">
+            <summary>Macros &amp; Dietitian Detail</summary>
+            <div id="t_macros_detail"></div>
+          </details>
+        </div>
         <div class="card">
           <h2>Quick Add</h2>
-          <label for="t_preset">Use a preset</label>
-          <select id="t_preset"><option value="">Choose food/drink preset…</option></select>
-          <label for="t_name">Or enter a food/drink</label>
-          <input id="t_name" placeholder="e.g. banana, coffee, milk">
-          <div class="row rs-u010"><div><label for="t_k">Potassium (mg)</label><input id="t_k" type="number" min="0" placeholder="K mg"></div><div><label for="t_p">Phosphorus (mg)</label><input id="t_p" type="number" min="0" placeholder="P mg"></div><div><label for="t_na">Sodium (mg)</label><input id="t_na" type="number" min="0" placeholder="Na mg"></div><div><label for="t_fl">Fluid (mL)</label><input id="t_fl" type="number" min="0" placeholder="Fluid ml"></div></div>
-          <button class="btn" id="t_add">Add to today</button>
-          <p class="muted rs-u010">Common foods can auto-fill from the built-in table; presets fill immediately.</p>
+          <p class="muted rs-u008">Tap an everyday meal to log it in one click, or search 156 USDA foods with auto-filling potassium, phosphorus, sodium, fluid, and macros.</p>
+          <div class="today-menu-tabs" id="t_meal_tabs" role="tablist" aria-label="Everyday meal menus">
+            <button type="button" role="tab" data-t-meal="breakfast" aria-selected="true" class="on">Breakfast</button>
+            <button type="button" role="tab" data-t-meal="lunch" aria-selected="false">Lunch</button>
+            <button type="button" role="tab" data-t-meal="dinner" aria-selected="false">Dinner</button>
+            <button type="button" role="tab" data-t-meal="snacks" aria-selected="false">Snacks</button>
+            <button type="button" role="tab" data-t-meal="drinks" aria-selected="false">Drinks</button>
+          </div>
+          <div id="t_menu_tiles" class="today-menu-tiles" role="tabpanel"></div>
+          <div id="t_menu_undo" class="today-undo-bar" role="status" aria-live="polite" hidden></div>
+
+          <div class="today-picker-wrap">
+            <label for="t_food_search">Search 156 USDA foods &amp; drinks</label>
+            <input id="t_food_search" type="search" placeholder="Type chicken, egg, rice, apple, coffee, salmon…" autocomplete="off">
+            <div id="t_food_results" class="today-food-results" hidden></div>
+            <div id="t_food_picker_confirm" class="picker-confirm" hidden></div>
+          </div>
+
+          <details open class="today-manual-box">
+            <summary>Or enter custom / package label amounts</summary>
+            <label for="t_preset">Use a warning preset</label>
+            <select id="t_preset"><option value="">Choose food/drink preset…</option></select>
+            <label for="t_name">Or enter a food/drink</label>
+            <input id="t_name" placeholder="e.g. banana, coffee, milk">
+            <div class="row rs-u010"><div><label for="t_k">Potassium (mg)</label><input id="t_k" type="number" min="0" placeholder="K mg"></div><div><label for="t_p">Phosphorus (mg)</label><input id="t_p" type="number" min="0" placeholder="P mg"></div><div><label for="t_na">Sodium (mg)</label><input id="t_na" type="number" min="0" placeholder="Na mg"></div><div><label for="t_fl">Fluid (mL)</label><input id="t_fl" type="number" min="0" placeholder="Fluid ml"></div></div>
+            <button class="btn" id="t_add">Add to today</button>
+            <p class="muted rs-u010">Common foods can auto-fill from the built-in table; presets fill immediately.</p>
+          </details>
+          <p class="plate-link-row">Building a multi-item meal? <a href="/plate/">Open the Whole Plate Builder →</a></p>
         </div>
       </div>
       <div class="card"><h2 class="rs-u011">Logged</h2><div id="t_items"></div><p class="mini today-status" id="today_status" role="status" aria-live="polite"></p></div>
