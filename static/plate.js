@@ -34,6 +34,10 @@
     minimal: "Minimal phosphorus"
   };
   const NUTRIENT_NAMES = { k: "potassium", p: "phosphorus", na: "sodium" };
+  const TAB_NOTES = {
+    dining_out: "Common restaurant meals, shown as typical values for learning. Real portions and recipes vary. This is not a recommendation.",
+    dialysis_snacks: "Packable snack ideas to compare. Ask your unit whether food is allowed during treatment. Keep cold items cold."
+  };
 
   let bundle = null;
   let foodList = [];
@@ -168,6 +172,16 @@
     return t;
   }
 
+  function clearSwapUndo() {
+    lastSwapUndo = null;
+    clearTimeout(swapUndoTimer);
+    const bar = $("swap_undo_bar");
+    if (bar) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+    }
+  }
+
   function renderMenuTiles() {
     const wrap = $("plate_menu_tiles");
     if (!wrap) return;
@@ -177,6 +191,12 @@
       btn.classList.toggle("on", on);
       btn.setAttribute("aria-selected", on ? "true" : "false");
     });
+    const noteEl = $("plate_meal_tab_note");
+    if (noteEl) {
+      const noteText = TAB_NOTES[activeMealTab] || "";
+      noteEl.hidden = !noteText;
+      noteEl.textContent = noteText;
+    }
     const list = everydayMenus.filter((m) => m.meal === activeMealTab);
     if (!list.length) {
       wrap.innerHTML = '<p class="note">No ready-made meals in this tab yet.</p>';
@@ -185,9 +205,10 @@
     wrap.innerHTML = list.map((m) => {
       const t = computeMenuTotals(m);
       const isSelected = m.id === activeMenuId;
+      const highNaFlag = t.na >= 1000 ? '<span class="high-na-flag">High Na</span>' : "";
       return `
         <button type="button" class="menu-tile${isSelected ? " active" : ""}" data-menu-id="${escapeHTML(m.id)}">
-          <strong>${escapeHTML(m.name)}</strong>
+          <span class="menu-tile-head"><strong>${escapeHTML(m.name)}</strong>${highNaFlag}</span>
           <small class="menu-sub">${escapeHTML(m.subtitle)}</small>
           <span class="menu-nums">K ${Math.round(t.k)} · P ${Math.round(t.p)} · Na ${Math.round(t.na)} · ${Math.round(t.kcal)}&nbsp;kcal · ${fmt1(t.protein_g)}g&nbsp;pro</span>
         </button>`;
@@ -704,7 +725,9 @@
     item.q = Math.round((item.q + delta) * 4) / 4;
     if (item.q <= 0) {
       plate.splice(idx, 1);
+      clearSwapUndo();
       if (openSwapIdx === idx) openSwapIdx = -1;
+      else if (openSwapIdx > idx) openSwapIdx -= 1;
     } else if (item.q > maxQ) {
       item.q = maxQ;
     }
@@ -718,6 +741,7 @@
   $("clear_plate").addEventListener("click", () => {
     plate = [];
     openSwapIdx = -1;
+    clearSwapUndo();
     activeMenuId = "";
     activeMealContext = "plate";
     if ($("quick_meal")) $("quick_meal").value = "";

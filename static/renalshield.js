@@ -45,9 +45,13 @@ const PRIVATE_BACKUP_MAX_BYTES=2*1024*1024;
 const PRIVATE_BACKUP_FORMAT='renalshield-private-health';
 const FOOD_NUTRIENT_FORMAT='explicit-null-v1';
 const FOOD_MACRO_FORMAT='macros-v1';
-const VALID_MEALS=['breakfast','lunch','dinner','snacks','drinks','plate'];
+const VALID_MEALS=['breakfast','lunch','dinner','snacks','drinks','dining_out','dialysis_snacks','plate'];
 const VALID_P_SOURCES=['plant','animal','dairy','mixed','processed','minimal'];
-const MEAL_LABELS={breakfast:'Breakfast',lunch:'Lunch',dinner:'Dinner',snacks:'Snacks',drinks:'Drinks',plate:'Whole Plate',other:'Logged'};
+const MEAL_LABELS={breakfast:'Breakfast',lunch:'Lunch',dinner:'Dinner',snacks:'Snacks',drinks:'Drinks',dining_out:'Dining Out',dialysis_snacks:'Dialysis-Day Snacks',plate:'Whole Plate',other:'Logged'};
+const TODAY_TAB_NOTES={
+  dining_out:'Common restaurant meals, shown as typical values for learning. Real portions and recipes vary. This is not a recommendation.',
+  dialysis_snacks:'Packable snack ideas to compare. Ask your unit whether food is allowed during treatment. Keep cold items cold.'
+};
 const FRAC_LABELS={0.25:'¼',0.5:'½',0.75:'¾',1:'1',1.25:'1¼',1.5:'1½',2:'2'};
 let WHOLE_FOODS={};
 let WHOLE_FOOD_LIST=[];
@@ -445,7 +449,7 @@ async function loadToday(){
   }else{
     const hasMealGroups=d.items.some(it=>it.meal&&VALID_MEALS.includes(it.meal));
     if(hasMealGroups){
-      const order=['breakfast','lunch','dinner','snacks','drinks','plate','other'];
+      const order=['breakfast','lunch','dinner','snacks','drinks','dining_out','dialysis_snacks','plate','other'];
       const groups={};
       for(const it of d.items){
         const g=it.meal&&VALID_MEALS.includes(it.meal)?it.meal:'other';
@@ -476,12 +480,19 @@ function renderTodayMenuTiles(){
     btn.classList.toggle('on',on);
     btn.setAttribute('aria-selected',on?'true':'false');
   });
+  const noteEl=$('t_meal_tab_note');
+  if(noteEl){
+    const txt=TODAY_TAB_NOTES[todayMealTab]||'';
+    noteEl.hidden=!txt;
+    noteEl.textContent=txt;
+  }
   const list=EVERYDAY_MENUS.filter(m=>m.meal===todayMealTab);
   if(!list.length){wrap.innerHTML='<div class="empty">Loading everyday meals…</div>';return;}
   wrap.innerHTML=list.map(m=>{
     const t=computeTodayMenuTotals(m,1);
+    const highNaFlag=t.na>=1000?'<span class="high-na-flag">High Na</span>':'';
     return `<button type="button" class="today-menu-tile" data-today-menu="${escapeHTML(m.id)}">
-      <b>${escapeHTML(m.name)}</b>
+      <span class="today-menu-tile-head"><b>${escapeHTML(m.name)}</b>${highNaFlag}</span>
       <small>K ${fmt(t.k)} · P ${fmt(t.p)} · Na ${fmt(t.na)} · ${fmt(t.kcal)} kcal</small>
     </button>`;
   }).join('');
@@ -553,7 +564,7 @@ function renderTodayFoodResults(){
   if(!q){wrap.hidden=true;wrap.innerHTML='';return;}
   const matches=WHOLE_FOOD_LIST.filter(f=>f.key.includes(q)||(f.note||'').toLowerCase().includes(q)).slice(0,12);
   wrap.hidden=false;
-  if(!matches.length){wrap.innerHTML='<div class="today-food-opt empty-opt">No matching food in the 156-item table. Use custom entry below.</div>';return;}
+  if(!matches.length){wrap.innerHTML='<div class="today-food-opt empty-opt">No matching food in the 190-item table. Use custom entry below.</div>';return;}
   wrap.innerHTML=matches.map(f=>`<button type="button" class="today-food-opt" data-pick-food="${escapeHTML(f.key)}">
     <span><strong>${escapeHTML(f.key)}</strong><small>${escapeHTML(f.serving)} · K ${fmt(f.k)} · P ${fmt(f.p)} · Na ${fmt(f.na)}${f.kcal!==null?` · ${fmt(f.kcal)} kcal`:''}</small></span>
     <span class="pick-tag">Choose</span>
