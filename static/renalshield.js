@@ -175,7 +175,7 @@ function activateView(view,{updateHistory=false,focus=false}={}){
   if(view==='journal')loadJournal();
   if(view==='business')loadBusiness();
   if(view==='shop')renderShop();
-  if(view==='more'){loadSettings();loadRecipes();loadMigrationQueue();}
+  if(view==='more'){loadSettings();loadRecipes();if($('migration_items'))loadMigrationQueue();}
   if(focus){const heading=$('v-'+view).querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus();}}
   return true;
 }
@@ -248,7 +248,7 @@ $('s_filter').oninput=renderFoodLibrary;
 $('s_category').onchange=renderFoodLibrary;
 $('r_filter').oninput=loadRecipes;
 $('r_food').onchange=loadRecipes;
-$('m_filter').oninput=loadMigrationQueue;
+if($('m_filter'))$('m_filter').oninput=loadMigrationQueue;
 
 function fillScreenPreset(id,runNow){
   const f=byId(PRESETS.foods,id); if(!f)return;
@@ -910,8 +910,9 @@ function renderCookbookPanel(data){
   $('cookbook_sources').innerHTML=sources.map(s=>`<a class="source-link" href="${escapeHTML(s.href)}" target="_blank" rel="noopener"><b>${escapeHTML(s.name)}</b><small>${escapeHTML(s.kind)} · ${escapeHTML(s.note)}</small></a>`).join('');
 }
 async function loadMigrationQueue(){
+  if(!$('migration_status')||!$('migration_items'))return;
   const params=new URLSearchParams();
-  const q=($('m_filter').value||'').trim();
+  const q=(($('m_filter')&&$('m_filter').value)||'').trim();
   if(q)params.set('q',q);
   params.set('limit','10');
   const candidateParams=new URLSearchParams();
@@ -923,6 +924,7 @@ async function loadMigrationQueue(){
   renderImportCandidates(IMPORTS);
 }
 function renderMigrationQueue(data){
+  if(!$('migration_status')||!$('migration_items'))return;
   const summary=data.summary||{};
   $('migration_status').innerHTML=[
     `<span class="pill good">${fmt(summary.import_first)} import-first</span>`,
@@ -944,6 +946,7 @@ function renderMigrationQueue(data){
   </div>`).join(''):`<div class="empty">${escapeHTML(data.error||'No source files match that filter.')}</div>`;
 }
 function renderImportCandidates(data){
+  if(!$('candidate_status')||!$('candidate_items'))return;
   const summary=data.summary||{};
   $('candidate_status').innerHTML=[
     `<span class="pill good">${fmt(summary.candidate_count)} candidates</span>`,
