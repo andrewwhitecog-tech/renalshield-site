@@ -35,7 +35,7 @@
     <div class="hero-copy">
       <p class="eyebrow">Free · Private in your browser · Educational only</p>
       <h1>Build the whole plate.</h1>
-      <p class="lead">Often it is not a single ingredient — it is everything on the plate together. Pick foods from RenalShield's USDA reference table, adjust portions in quarter-serving steps, and see potassium, phosphorus, sodium, and fluid add up live.</p>
+      <p class="lead">Often it is not a single ingredient — it is everything on the plate together. Tap a ready-made everyday meal or pick from RenalShield's 156 USDA reference foods, adjust portions in quarter-serving steps, and see potassium, phosphorus, sodium, fluid, and full macros add up live.</p>
     </div>
     <div class="hero-media">
       <img src="/static/art/hero_americana_kitchen.jpg" alt="Hand-painted sunlit American farmhouse kitchen table with herb-roasted chicken, green beans, white rice, berries, tomato wedges, and a warm dinner roll on stoneware plates">
@@ -49,14 +49,31 @@
         <button type="button" class="text-btn" id="clear_plate" hidden>Clear plate</button>
       </div>
 
-      <label for="quick_meal">Start with a quick example plate <span class="hint">(optional)</span></label>
-      <select id="quick_meal">
-        <option value="">Choose a starter plate…</option>
-        <option value="chicken_rice">Chicken breast + white rice + green beans</option>
-        <option value="salmon_plate">Salmon + mashed/boiled potato + strawberries</option>
-        <option value="taco_compare">Ground beef + corn tortilla + salsa + avocado</option>
-        <option value="breakfast_egg">Eggs + white bread toast + apple + coffee</option>
-      </select>
+      <div class="menu-shelf" aria-label="One-tap everyday meals">
+        <div class="menu-shelf-head">
+          <span class="menu-shelf-label">Tap an everyday meal to fill the plate</span>
+          <div class="meal-tabs" id="plate_meal_tabs" role="tablist" aria-label="Meal category">
+            <button type="button" role="tab" data-meal-tab="breakfast" aria-selected="false">Breakfast</button>
+            <button type="button" role="tab" data-meal-tab="lunch" aria-selected="true" class="on">Lunch</button>
+            <button type="button" role="tab" data-meal-tab="dinner" aria-selected="false">Dinner</button>
+            <button type="button" role="tab" data-meal-tab="snacks" aria-selected="false">Snacks</button>
+            <button type="button" role="tab" data-meal-tab="drinks" aria-selected="false">Drinks</button>
+          </div>
+        </div>
+        <div id="plate_menu_tiles" class="menu-tiles" role="tabpanel"></div>
+      </div>
+
+      <details class="quick-select-wrap">
+        <summary>Or pick from the classic starter dropdown</summary>
+        <label for="quick_meal">Starter plate</label>
+        <select id="quick_meal">
+          <option value="">Choose a starter plate…</option>
+          <option value="chicken_rice">Chicken breast + white rice + green beans</option>
+          <option value="salmon_plate">Salmon + mashed/boiled potato + strawberries</option>
+          <option value="taco_compare">Ground beef + corn tortilla + salsa + avocado</option>
+          <option value="breakfast_egg">Eggs + white bread toast + apple + coffee</option>
+        </select>
+      </details>
 
       <div class="search-row">
         <div>
@@ -81,9 +98,10 @@
 
       <div class="on-plate-wrap">
         <div class="panel-head">
-          <h2>2. Adjust portions on the plate</h2>
+          <h2>2. Adjust portions or swap items</h2>
           <span class="count-pill" id="item_count">0 items</span>
         </div>
+        <div id="swap_undo_bar" class="undo-bar" role="status" aria-live="polite" hidden></div>
         <div id="plate_items" class="plate-items"></div>
       </div>
     </section>
@@ -94,6 +112,14 @@
 
       <div id="plate_warnings" class="warnings" hidden></div>
       <div id="plate_totals" class="totals"></div>
+
+      <div id="plate_macro_strip" class="macro-strip" aria-label="Plate macronutrients"></div>
+
+      <details class="detail-box" id="plate_detail_box">
+        <summary>Macros &amp; Dietitian Detail</summary>
+        <div id="plate_dietitian_detail" class="dietitian-detail"></div>
+      </details>
+
       <p id="plate_insight" class="insight"></p>
 
       <div class="plate-actions">

@@ -44,6 +44,22 @@ const LIMIT_STATE=window.RenalLimitState;
 const PRIVATE_BACKUP_MAX_BYTES=2*1024*1024;
 const PRIVATE_BACKUP_FORMAT='renalshield-private-health';
 const FOOD_NUTRIENT_FORMAT='explicit-null-v1';
+const FOOD_MACRO_FORMAT='macros-v1';
+const VALID_MEALS=['breakfast','lunch','dinner','snacks','drinks','plate'];
+const VALID_P_SOURCES=['plant','animal','dairy','mixed','processed','minimal'];
+const MEAL_LABELS={breakfast:'Breakfast',lunch:'Lunch',dinner:'Dinner',snacks:'Snacks',drinks:'Drinks',plate:'Whole Plate',other:'Logged'};
+const FRAC_LABELS={0.25:'¼',0.5:'½',0.75:'¾',1:'1',1.25:'1¼',1.5:'1½',2:'2'};
+let WHOLE_FOODS={};
+let WHOLE_FOOD_LIST=[];
+let EVERYDAY_MENUS=[];
+let todayMealTab='breakfast';
+let pendingMacros=null;
+let pendingMeta=null;
+let selectedTodayFood=null;
+let selectedTodayQty=1;
+let lastTodayMenuUndo=null;
+let todayUndoTimer=null;
+function fmt1(v){const n=Number(v||0);return n>=10||Math.abs(n-Math.round(n))<0.05?String(Math.round(n)):n.toFixed(1);}
 function foodFluid(item){return num(Object.prototype.hasOwnProperty.call(item,'fluid_ml')?item.fluid_ml:item.fluid);}
 function nutrientText(value){const amount=num(value);return amount===null?'Unknown':fmt(amount);}
 function invalidNutrientFields(ids){return ids.some(id=>{const input=$(id);return input.validity?.badInput||String(input.value).trim()!==''&&num(input.value)===null;});}
@@ -76,9 +92,32 @@ function healthEntryDay(entry){
 function nextHealthId(state){const id=Math.max(1,Number(state.next_id)||1);state.next_id=id+1;return id;}
 function addLocalFood(item){
   const state=healthState();
-  state.food_log.unshift({id:nextHealthId(state),day:localDay(),ts:new Date().toISOString(),name:String(item.name||'Food').slice(0,200),verdict:String(item.verdict||'logged').slice(0,40),score:Number(item.score||0),k:num(item.k),p:num(item.p),na:num(item.na),fluid_ml:foodFluid(item),servings:Number(item.servings||1),nutrient_format:FOOD_NUTRIENT_FORMAT});
+  const id=nextHealthId(state);
+  const meal=VALID_MEALS.includes(item.meal)?item.meal:null;
+  const pSource=VALID_P_SOURCES.includes(item.p_source)?item.p_source:null;
+  const hasMacros=item.macro_format===FOOD_MACRO_FORMAT;
+  const record={
+    id,day:localDay(),ts:new Date().toISOString(),
+    name:String(item.name||'Food').slice(0,200),
+    verdict:String(item.verdict||'logged').slice(0,40),
+    score:Number(item.score||0),
+    k:num(item.k),p:num(item.p),na:num(item.na),fluid_ml:foodFluid(item),
+    servings:Number(item.servings||1),
+    nutrient_format:FOOD_NUTRIENT_FORMAT,
+    ...(meal?{meal}:{}),
+    ...(pSource?{p_source:pSource}:{}),
+    ...(hasMacros?{
+      macro_format:FOOD_MACRO_FORMAT,
+      kcal:num(item.kcal),
+      protein_g:num(item.protein_g),
+      carbs_g:num(item.carbs_g),
+      fat_g:num(item.fat_g),
+      fiber_g:num(item.fiber_g)
+    }:{})
+  };
+  state.food_log.unshift(record);
   state.food_log=state.food_log.slice(0,500);
-  return saveHealthState(state);
+  return saveHealthState(state)?id:false;
 }
 function localToday(){
   const state=healthState(),day=localDay(),items=state.food_log.filter(x=>x.day===day);
@@ -92,8 +131,29 @@ function localToday(){
     }
     completeness[key]={missing,legacy,known,partial:missing>0||legacy>0};
   }
+  const macros={kcal:0,protein:0,carbs:0,fat:0,fiber:0},macroCompleteness={};
+  for(const [key,field] of [['kcal','kcal'],['protein','protein_g'],['carbs','carbs_g'],['fat','fat_g'],['fiber','fiber_g']]){
+    let missing=0,legacy=0,known=0;
+    for(const item of items){
+      const isV1=item.macro_format===FOOD_MACRO_FORMAT;
+      const value=isV1?num(item[field]):null;
+      if(value===null)missing+=1;else {macros[key]+=value;known+=1;}
+      if(!isV1)legacy+=1;
+    }
+    macroCompleteness[key]={missing,legacy,known,partial:missing>0||legacy>0};
+  }
+  let ratioP=0,ratioPro=0,ratioKnown=0,minimalCount=0;
+  for(const item of items){
+    const pv=num(item.p);
+    const prov=item.macro_format===FOOD_MACRO_FORMAT?num(item.protein_g):null;
+    if(pv!==null&&prov!==null){
+      ratioP+=pv;ratioPro+=prov;ratioKnown+=1;
+      if(item.p_source==='minimal')minimalCount+=1;
+    }
+  }
+  const pToProtein={pSum:ratioP,proSum:ratioPro,knownEntries:ratioKnown,totalEntries:items.length,allMinimal:ratioKnown>0&&minimalCount===ratioKnown};
   const limits=LIMIT_STATE.hasClinicPlan(state)?{k:state.limits.k_limit,p:state.limits.p_limit,na:state.limits.na_limit,fluid:state.limits.fluid_limit_ml}:null;
-  return {day,items,totals,limits,completeness};
+  return {day,items,totals,limits,completeness,macros,macroCompleteness,pToProtein};
 }
 
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
@@ -322,12 +382,257 @@ function meter(label,val,lim,unit,completeness={}){
   const cls=val>=lim?'over':(val>=lim*.8?'warn':'');
   return `<div class="meter"><div class="top"><span>${label}</span><b>${fmt(val)} / ${lim} ${unit}</b></div><progress class="budget-progress ${cls}" max="100" value="${pct}" aria-label="${label} usage"></progress></div>`;
 }
+function macroMeterRow(label,val,unit,comp){
+  const formatted=unit==='kcal'?`${fmt(val)} kcal`:`${fmt1(val)} ${unit}`;
+  if(comp.partial){
+    const summary=comp.known===0?'Unknown · no recorded amount':`Known subtotal (partial): ${formatted}`;
+    return `<div class="macro-detail-row"><span>${label}</span><b>${summary}</b></div>`;
+  }
+  return `<div class="macro-detail-row"><span>${label}</span><b>${formatted}</b></div>`;
+}
+function renderTodayMacrosDetail(d){
+  const box=$('t_macros_detail');
+  if(!box)return;
+  if(!d.items.length){
+    box.innerHTML='<p class="muted">Log a meal or food to see today’s calories, protein, carbs, fat, fiber, and phosphorus-to-protein ratio.</p>';
+    return;
+  }
+  const rows=
+    macroMeterRow('Calories',d.macros.kcal,'kcal',d.macroCompleteness.kcal)+
+    macroMeterRow('Protein',d.macros.protein,'g',d.macroCompleteness.protein)+
+    macroMeterRow('Carbs',d.macros.carbs,'g',d.macroCompleteness.carbs)+
+    macroMeterRow('Fat',d.macros.fat,'g',d.macroCompleteness.fat)+
+    macroMeterRow('Fiber',d.macros.fiber,'g',d.macroCompleteness.fiber);
+  const partialCount=Math.max(d.macroCompleteness.kcal.missing,d.macroCompleteness.protein.missing);
+  const partialNote=partialCount>0
+    ?`<p class="mini rs-u010">Incomplete macro total · ${partialCount} of ${d.items.length} ${d.items.length===1?'entry':'entries'} ${partialCount===1?'lacks':'lack'} recorded macros (custom or older log entries are treated as Unknown, not zero).</p>`
+    :'';
+  let ratioBlock='';
+  const r=d.pToProtein;
+  if(r.knownEntries>0&&!r.allMinimal&&r.proSum>=1){
+    const ratio=(r.pSum/r.proSum).toFixed(1);
+    const scope=r.knownEntries<r.totalEntries?` (from ${r.knownEntries} of ${r.totalEntries} entries)`:'';
+    const lowNote=r.proSum<5?' Low-protein total so far, so this ratio is less meaningful.':'';
+    ratioBlock=`<div class="today-ratio-box">
+      <div class="today-detail-kicker">Phosphorus-to-Protein Ratio${escapeHTML(scope)}</div>
+      <p class="today-ratio-line"><strong>About ${ratio} mg of phosphorus per gram of protein</strong>.${escapeHTML(lowNote)}</p>
+      <p class="mini">This is a way to compare foods, not a target. Your care team decides what is right for you.</p>
+    </div>`;
+  }else if(d.items.length){
+    ratioBlock=`<div class="today-ratio-box">
+      <div class="today-detail-kicker">Phosphorus-to-Protein Ratio</div>
+      <p class="mini">Shown once today’s log has at least 1 g of recorded protein alongside phosphorus.</p>
+    </div>`;
+  }
+  const absorptionBlock=`<div class="today-absorb-box">
+    <div class="today-detail-kicker">Phosphorus Absorption Context</div>
+    <p class="mini">How much phosphorus your body absorbs depends on where it comes from. General estimates: plant foods about 30–50% (some is bound by phytate), animal foods about 40–60%, dairy about 50–70%, and phosphate additives in processed foods about 90–100%. These ranges are approximate and vary by person and food.</p>
+  </div>`;
+  box.innerHTML=`<div class="macro-detail-grid">${rows}</div>${partialNote}${ratioBlock}${absorptionBlock}`;
+}
+function renderTodayLogItem(it){
+  const mealBadge=it.meal&&MEAL_LABELS[it.meal]?`<span class="meal-chip">${escapeHTML(MEAL_LABELS[it.meal])}</span>`:'';
+  const hasMacros=it.macro_format===FOOD_MACRO_FORMAT&&num(it.kcal)!==null&&num(it.protein_g)!==null;
+  const macroLine=hasMacros?`<div class="mini macro-subline">${fmt(it.kcal)} kcal · Pro ${fmt1(it.protein_g)}g · Carb ${fmt1(it.carbs_g)}g · Fat ${fmt1(it.fat_g)}g · Fiber ${fmt1(it.fiber_g)}g</div>`:'';
+  return `<div class="logitem"><span class="badge ${escapeHTML(it.verdict)}">${escapeHTML(it.verdict)}</span><div class="n"><div class="logitem-head"><span>${escapeHTML(it.name)}</span>${mealBadge}</div><div class="mini">K ${nutrientText(it.k)} · P ${nutrientText(it.p)} · Na ${nutrientText(it.na)} · Fluid ${nutrientText(it.fluid_ml)}${it.nutrient_format!==FOOD_NUTRIENT_FORMAT?'<br>Legacy entry · completeness unverified; saved zeros may be true zero or previously unknown.':''}</div>${macroLine}</div><button class="del" data-del-item="${it.id}" type="button" aria-label="Delete ${escapeHTML(it.name)} from today">×</button></div>`;
+}
 async function loadToday(){
   const d=localToday();$('t_day').textContent=d.day;
   $('t_meters').innerHTML=meter('Potassium',d.totals.k,d.limits?.k,'mg',d.completeness.k)+meter('Phosphorus',d.totals.p,d.limits?.p,'mg',d.completeness.p)+meter('Sodium',d.totals.na,d.limits?.na,'mg',d.completeness.na)+meter('Fluid',d.totals.fluid,d.limits?.fluid,'ml',d.completeness.fluid);
-  $('t_items').innerHTML=d.items.length?d.items.map(it=>`<div class="logitem"><span class="badge ${escapeHTML(it.verdict)}">${escapeHTML(it.verdict)}</span><div class="n">${escapeHTML(it.name)}<div class="mini">K ${nutrientText(it.k)} · P ${nutrientText(it.p)} · Na ${nutrientText(it.na)} · Fluid ${nutrientText(it.fluid_ml)}${it.nutrient_format!==FOOD_NUTRIENT_FORMAT?'<br>Legacy entry · completeness unverified; saved zeros may be true zero or previously unknown.':''}</div></div><button class="del" data-del-item="${it.id}" type="button" aria-label="Delete ${escapeHTML(it.name)} from today">×</button></div>`).join(''):'<div class="empty">Nothing logged yet today.</div>';
+  renderTodayMacrosDetail(d);
+  if(!d.items.length){
+    $('t_items').innerHTML='<div class="empty">Nothing logged yet today. Tap an everyday meal or search a food on the left.</div>';
+  }else{
+    const hasMealGroups=d.items.some(it=>it.meal&&VALID_MEALS.includes(it.meal));
+    if(hasMealGroups){
+      const order=['breakfast','lunch','dinner','snacks','drinks','plate','other'];
+      const groups={};
+      for(const it of d.items){
+        const g=it.meal&&VALID_MEALS.includes(it.meal)?it.meal:'other';
+        (groups[g]=groups[g]||[]).push(it);
+      }
+      $('t_items').innerHTML=order.filter(g=>groups[g]&&groups[g].length).map(g=>`<div class="log-group-head">${escapeHTML(MEAL_LABELS[g]||g)}</div>${groups[g].map(renderTodayLogItem).join('')}`).join('');
+    }else{
+      $('t_items').innerHTML=d.items.map(renderTodayLogItem).join('');
+    }
+  }
   $('t_items').querySelectorAll('[data-del-item]').forEach(button=>button.addEventListener('click',()=>delItem(button.dataset.delItem)));
 }
+function computeTodayMenuTotals(menu,scale=1){
+  const t={k:0,p:0,na:0,fluid:0,kcal:0,protein_g:0,carbs_g:0,fat_g:0,fiber_g:0};
+  for(const [key,qty] of menu.items||[]){
+    const f=WHOLE_FOODS[key]; if(!f)continue;
+    const m=qty*scale;
+    t.k+=Number(f.k||0)*m; t.p+=Number(f.p||0)*m; t.na+=Number(f.na||0)*m; t.fluid+=Number(f.fluid||0)*m;
+    t.kcal+=Number(f.kcal||0)*m; t.protein_g+=Number(f.protein_g||0)*m;
+    t.carbs_g+=Number(f.carbs_g||0)*m; t.fat_g+=Number(f.fat_g||0)*m; t.fiber_g+=Number(f.fiber_g||0)*m;
+  }
+  return t;
+}
+function renderTodayMenuTiles(){
+  const wrap=$('t_menu_tiles'); if(!wrap)return;
+  document.querySelectorAll('#t_meal_tabs button[data-t-meal]').forEach(btn=>{
+    const on=btn.dataset.tMeal===todayMealTab;
+    btn.classList.toggle('on',on);
+    btn.setAttribute('aria-selected',on?'true':'false');
+  });
+  const list=EVERYDAY_MENUS.filter(m=>m.meal===todayMealTab);
+  if(!list.length){wrap.innerHTML='<div class="empty">Loading everyday meals…</div>';return;}
+  wrap.innerHTML=list.map(m=>{
+    const t=computeTodayMenuTotals(m,1);
+    return `<button type="button" class="today-menu-tile" data-today-menu="${escapeHTML(m.id)}">
+      <b>${escapeHTML(m.name)}</b>
+      <small>K ${fmt(t.k)} · P ${fmt(t.p)} · Na ${fmt(t.na)} · ${fmt(t.kcal)} kcal</small>
+    </button>`;
+  }).join('');
+}
+function showTodayMenuUndoBar(menu,entryId,scale){
+  const bar=$('t_menu_undo'); if(!bar)return;
+  lastTodayMenuUndo={menu,entryId,scale};
+  bar.hidden=false;
+  const scaleTag=scale===1?'':` (${FRAC_LABELS[scale]||scale}×)`;
+  bar.innerHTML=`<span>Logged <strong>${escapeHTML(menu.name)}${scaleTag}</strong>.</span>
+    <span class="undo-actions">
+      <button type="button" class="undo-chip${scale===0.5?' on':''}" data-menu-rescale="0.5">½×</button>
+      <button type="button" class="undo-chip${scale===1?' on':''}" data-menu-rescale="1">1×</button>
+      <button type="button" class="undo-chip${scale===1.5?' on':''}" data-menu-rescale="1.5">1½×</button>
+      <button type="button" class="undo-chip undo-cancel" data-menu-undo="1">Undo</button>
+    </span>`;
+  clearTimeout(todayUndoTimer);
+  todayUndoTimer=setTimeout(()=>{bar.hidden=true;bar.innerHTML='';lastTodayMenuUndo=null;},6500);
+}
+function logEverydayMenuToday(menuId){
+  const menu=EVERYDAY_MENUS.find(m=>m.id===menuId); if(!menu)return;
+  const t=computeTodayMenuTotals(menu,1);
+  const id=addLocalFood({
+    name:menu.name,k:Math.round(t.k),p:Math.round(t.p),na:Math.round(t.na),fluid_ml:Math.round(t.fluid),
+    servings:1,meal:menu.meal,macro_format:FOOD_MACRO_FORMAT,
+    kcal:Math.round(t.kcal),protein_g:Math.round(t.protein_g*10)/10,
+    carbs_g:Math.round(t.carbs_g*10)/10,fat_g:Math.round(t.fat_g*10)/10,fiber_g:Math.round(t.fiber_g*10)/10
+  });
+  if(!id){todayStatus('Meal could not be saved in this browser.');return;}
+  loadToday();
+  todayStatus(`${menu.name} logged to Today (${fmt(t.kcal)} kcal, ${fmt1(t.protein_g)} g protein).`);
+  showTodayMenuUndoBar(menu,id,1);
+}
+function rescaleOrUndoMenu(action,newScale){
+  if(!lastTodayMenuUndo)return;
+  const {menu,entryId}=lastTodayMenuUndo;
+  const state=healthState();
+  if(action==='undo'){
+    state.food_log=state.food_log.filter(x=>Number(x.id)!==Number(entryId));
+    saveHealthState(state);
+    clearTimeout(todayUndoTimer);
+    const bar=$('t_menu_undo'); if(bar){bar.hidden=true;bar.innerHTML='';}
+    lastTodayMenuUndo=null;
+    loadToday();
+    todayStatus(`Removed ${menu.name} from Today's log.`);
+    return;
+  }
+  const idx=state.food_log.findIndex(x=>Number(x.id)===Number(entryId));
+  if(idx<0)return;
+  const t=computeTodayMenuTotals(menu,newScale);
+  const tag=newScale===1?'':` (${FRAC_LABELS[newScale]||newScale}×)`;
+  state.food_log[idx]={
+    ...state.food_log[idx],
+    name:`${menu.name}${tag}`.slice(0,200),
+    k:Math.round(t.k),p:Math.round(t.p),na:Math.round(t.na),fluid_ml:Math.round(t.fluid),
+    servings:newScale,macro_format:FOOD_MACRO_FORMAT,
+    kcal:Math.round(t.kcal),protein_g:Math.round(t.protein_g*10)/10,
+    carbs_g:Math.round(t.carbs_g*10)/10,fat_g:Math.round(t.fat_g*10)/10,fiber_g:Math.round(t.fiber_g*10)/10
+  };
+  saveHealthState(state);
+  loadToday();
+  todayStatus(`Adjusted ${menu.name} to ${FRAC_LABELS[newScale]||newScale}× (${fmt(t.kcal)} kcal, ${fmt1(t.protein_g)} g protein).`);
+  showTodayMenuUndoBar(menu,entryId,newScale);
+}
+function renderTodayFoodResults(){
+  const input=$('t_food_search'),wrap=$('t_food_results');
+  if(!input||!wrap)return;
+  const q=(input.value||'').trim().toLowerCase();
+  if(!q){wrap.hidden=true;wrap.innerHTML='';return;}
+  const matches=WHOLE_FOOD_LIST.filter(f=>f.key.includes(q)||(f.note||'').toLowerCase().includes(q)).slice(0,12);
+  wrap.hidden=false;
+  if(!matches.length){wrap.innerHTML='<div class="today-food-opt empty-opt">No matching food in the 156-item table. Use custom entry below.</div>';return;}
+  wrap.innerHTML=matches.map(f=>`<button type="button" class="today-food-opt" data-pick-food="${escapeHTML(f.key)}">
+    <span><strong>${escapeHTML(f.key)}</strong><small>${escapeHTML(f.serving)} · K ${fmt(f.k)} · P ${fmt(f.p)} · Na ${fmt(f.na)}${f.kcal!==null?` · ${fmt(f.kcal)} kcal`:''}</small></span>
+    <span class="pick-tag">Choose</span>
+  </button>`).join('');
+}
+function renderTodayFoodConfirm(){
+  const box=$('t_food_picker_confirm'); if(!box)return;
+  if(!selectedTodayFood){box.hidden=true;box.innerHTML='';return;}
+  const f=selectedTodayFood,q=selectedTodayQty;
+  const portions=Array.isArray(f.portions)?f.portions:[0.25,0.5,1,1.5];
+  const chips=portions.map(p=>`<button type="button" class="portion-chip${q===p?' on':''}" data-pick-qty="${p}">${FRAC_LABELS[p]||p}×</button>`).join('');
+  const macroBit=f.kcal!==null?`${fmt(f.kcal*q)} kcal · Pro ${fmt1(f.protein_g*q)}g · Carb ${fmt1(f.carbs_g*q)}g · Fat ${fmt1(f.fat_g*q)}g · Fiber ${fmt1(f.fiber_g*q)}g`:'Macros unknown';
+  box.hidden=false;
+  box.innerHTML=`<div class="picker-confirm-head">
+    <strong>${escapeHTML(f.key)}</strong> <span class="mini">(${escapeHTML(FRAC_LABELS[q]||String(q))} × ${escapeHTML(f.serving)})</span>
+    <button type="button" class="picker-close" data-clear-pick="1" aria-label="Close food picker">×</button>
+  </div>
+  <div class="portion-row" role="group" aria-label="Portion size"><span>Portion:</span>${chips}</div>
+  <div class="mini picker-preview">K ${fmt(f.k*q)} mg · P ${fmt(f.p*q)} mg · Na ${fmt(f.na*q)} mg${f.fluid?` · Fluid ${fmt(f.fluid*q)} mL`:''}</div>
+  <div class="mini picker-preview-macros">${escapeHTML(macroBit)}</div>
+  <button type="button" class="btn picker-add-btn" id="t_picker_add_btn">Add ${escapeHTML(FRAC_LABELS[q]||String(q))}× ${escapeHTML(f.key)} to Today</button>`;
+}
+function commitPickedFoodThroughAdd(){
+  if(!selectedTodayFood)return;
+  const f=selectedTodayFood,q=selectedTodayQty;
+  const qTag=q===1?'':`${FRAC_LABELS[q]||q}× `;
+  $('t_name').value=`${qTag}${f.key}`;
+  $('t_k').value=Math.round(f.k*q);
+  $('t_p').value=Math.round(f.p*q);
+  $('t_na').value=Math.round(f.na*q);
+  $('t_fl').value=Math.round(f.fluid*q);
+  pendingMacros=f.kcal!==null?{
+    macro_format:FOOD_MACRO_FORMAT,
+    kcal:Math.round(f.kcal*q),
+    protein_g:Math.round(f.protein_g*q*10)/10,
+    carbs_g:Math.round(f.carbs_g*q*10)/10,
+    fat_g:Math.round(f.fat_g*q*10)/10,
+    fiber_g:Math.round(f.fiber_g*q*10)/10
+  }:null;
+  pendingMeta={meal:todayMealTab,p_source:f.p_source||null,servings:q};
+  selectedTodayFood=null;selectedTodayQty=1;
+  if($('t_food_search'))$('t_food_search').value='';
+  renderTodayFoodResults();renderTodayFoodConfirm();
+  $('t_add').click();
+}
+async function loadTodayCatalog(){
+  try{
+    const [wf,menus]=await Promise.all([API('/api/wholefoods'),API('/api/everyday-menus')]);
+    WHOLE_FOODS=wf&&typeof wf==='object'?wf:{};
+    WHOLE_FOOD_LIST=Object.entries(WHOLE_FOODS).map(([key,v])=>({
+      key,serving:v.serving||'1 serving',k:Number(v.k||0),p:Number(v.p||0),na:Number(v.na||0),fluid:Number(v.fluid||0),
+      kcal:num(v.kcal),protein_g:num(v.protein_g),carbs_g:num(v.carbs_g),fat_g:num(v.fat_g),fiber_g:num(v.fiber_g),
+      p_source:v.p_source||null,portions:Array.isArray(v.portions)?v.portions:null,alias_of:v.alias_of||null,note:v.note||''
+    })).sort((a,b)=>a.key.replace(/^\d+\s+/,'').localeCompare(b.key.replace(/^\d+\s+/,'')));
+    EVERYDAY_MENUS=Array.isArray(menus)?menus:[];
+    renderTodayMenuTiles();
+  }catch(_){}
+}
+function clearPendingMacros(){pendingMacros=null;pendingMeta=null;}
+for(const id of ['t_name','t_k','t_p','t_na','t_fl']){if($(id))$(id).addEventListener('input',clearPendingMacros);}
+if($('t_preset'))$('t_preset').addEventListener('change',clearPendingMacros);
+if($('t_meal_tabs'))$('t_meal_tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t-meal]');if(!b)return;todayMealTab=b.dataset.tMeal;renderTodayMenuTiles();});
+if($('t_menu_tiles'))$('t_menu_tiles').addEventListener('click',e=>{const b=e.target.closest('button[data-today-menu]');if(b)logEverydayMenuToday(b.dataset.todayMenu);});
+if($('t_menu_undo'))$('t_menu_undo').addEventListener('click',e=>{
+  if(e.target.closest('[data-menu-undo]')){rescaleOrUndoMenu('undo');return;}
+  const rs=e.target.closest('[data-menu-rescale]');if(rs)rescaleOrUndoMenu('rescale',Number(rs.dataset.menuRescale));
+});
+if($('t_food_search'))$('t_food_search').addEventListener('input',renderTodayFoodResults);
+if($('t_food_results'))$('t_food_results').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-pick-food]');if(!b)return;
+  const f=WHOLE_FOOD_LIST.find(x=>x.key===b.dataset.pickFood);if(!f)return;
+  selectedTodayFood=f;selectedTodayQty=Array.isArray(f.portions)?f.portions[0]:1;
+  renderTodayFoodConfirm();
+});
+if($('t_food_picker_confirm'))$('t_food_picker_confirm').addEventListener('click',e=>{
+  if(e.target.closest('[data-clear-pick]')){selectedTodayFood=null;renderTodayFoodConfirm();return;}
+  const pq=e.target.closest('[data-pick-qty]');if(pq){selectedTodayQty=Number(pq.dataset.pickQty);renderTodayFoodConfirm();return;}
+  if(e.target.closest('#t_picker_add_btn'))commitPickedFoodThroughAdd();
+});
 function todayStatus(message){const status=$('today_status');status.textContent=message;revealActionStatus(status);}
 async function delItem(id){
   const state=healthState(),item=state.food_log.find(entry=>Number(entry.id)===Number(id));
@@ -342,8 +647,11 @@ $('t_add').onclick=async()=>{
   if(invalidNutrientFields(['t_k','t_p','t_na','t_fl'])){todayStatus('Enter a valid number for each amount, or leave it blank when unknown. Nothing was saved.');return;}
   let k=num($('t_k').value),p=num($('t_p').value),na=num($('t_na').value),fl=num($('t_fl').value);
   if(hasNegativeValue([k,p,na,fl])){todayStatus('Nutrient and fluid amounts cannot be negative. Nothing was saved.');return;}
-  if(k===null&&p===null&&na===null&&fl===null){try{const wf=await API('/api/wholefood?name='+encodeURIComponent(name));name=String(wf.food?.name||name).trim().slice(0,200)||name;k=num(wf.food?.k);p=num(wf.food?.p);na=num(wf.food?.na);fl=num(wf.food?.fluid);if([k,p,na,fl].some(value=>value===null)||hasNegativeValue([k,p,na,fl]))throw new Error('The built-in food record is incomplete');$('t_name').value=name;}catch(error){const reason=String(error?.message||'lookup unavailable').replace(/[.\s]+$/,'');todayStatus(`Automatic lookup could not add this item: ${reason}. Nothing was saved.`);return;}}
-  if(!addLocalFood({name,k,p,na,fluid_ml:fl,servings:1})){todayStatus('Food could not be saved in this browser.');return;}
+  let macros=pendingMacros,meta=pendingMeta;
+  if(k===null&&p===null&&na===null&&fl===null){try{const wf=await API('/api/wholefood?name='+encodeURIComponent(name));name=String(wf.food?.name||name).trim().slice(0,200)||name;k=num(wf.food?.k);p=num(wf.food?.p);na=num(wf.food?.na);fl=num(wf.food?.fluid);if([k,p,na,fl].some(value=>value===null)||hasNegativeValue([k,p,na,fl]))throw new Error('The built-in food record is incomplete');if(num(wf.food?.kcal)!==null&&num(wf.food?.protein_g)!==null){macros={macro_format:FOOD_MACRO_FORMAT,kcal:num(wf.food.kcal),protein_g:num(wf.food.protein_g),carbs_g:num(wf.food.carbs_g),fat_g:num(wf.food.fat_g),fiber_g:num(wf.food.fiber_g)};}meta={p_source:wf.food?.p_source||null};$('t_name').value=name;}catch(error){const reason=String(error?.message||'lookup unavailable').replace(/[.\s]+$/,'');todayStatus(`Automatic lookup could not add this item: ${reason}. Nothing was saved.`);return;}}
+  const entryPayload={name,k,p,na,fluid_ml:fl,servings:meta?.servings||1,...(meta?.meal?{meal:meta.meal}:{}),...(meta?.p_source?{p_source:meta.p_source}:{}),...(macros||{})};
+  clearPendingMacros();
+  if(!addLocalFood(entryPayload)){todayStatus('Food could not be saved in this browser.');return;}
   $('t_name').value=$('t_k').value=$('t_p').value=$('t_na').value=$('t_fl').value='';$('t_preset').value='';loadToday();
   todayStatus(foodLogMessage(name,{k,p,na,fluid_ml:fl}));
 };
@@ -484,7 +792,28 @@ function normalizePrivateBackup(payload){
   const food_log=source.food_log.map(item=>{
     if(!item||typeof item!=='object'||Array.isArray(item))throw new Error('The backup contains an invalid food entry.');
     const verdict=['avoid','caution','ok','logged'].includes(item.verdict)?item.verdict:'logged';
-    return {id:recordId(item.id),day:importedRecordDay(item.day,item.ts,'food date'),ts:importedTimestamp(item.ts,'food timestamp',{optional:true})??'',name:importedRequiredText(item.name,'food name',200),verdict,score:importedNumber(item.score,'food score',{optional:true})??0,k:importedNutrient(item.k,'food potassium',payload.format_version===3),p:importedNutrient(item.p,'food phosphorus',payload.format_version===3),na:importedNutrient(item.na,'food sodium',payload.format_version===3),fluid_ml:importedNutrient(item.fluid_ml,'food fluid',payload.format_version===3),servings:importedNumber(item.servings,'food servings',{optional:true,min:0,max:1000})??1,...(payload.format_version===3&&source.version===2&&item.nutrient_format===FOOD_NUTRIENT_FORMAT?{nutrient_format:FOOD_NUTRIENT_FORMAT}:{})};
+    const strict=payload.format_version===3;
+    const meal=VALID_MEALS.includes(item.meal)?item.meal:null;
+    const pSource=VALID_P_SOURCES.includes(item.p_source)?item.p_source:null;
+    const hasMacros=item.macro_format===FOOD_MACRO_FORMAT;
+    return {
+      id:recordId(item.id),day:importedRecordDay(item.day,item.ts,'food date'),ts:importedTimestamp(item.ts,'food timestamp',{optional:true})??'',
+      name:importedRequiredText(item.name,'food name',200),verdict,score:importedNumber(item.score,'food score',{optional:true})??0,
+      k:importedNutrient(item.k,'food potassium',strict),p:importedNutrient(item.p,'food phosphorus',strict),
+      na:importedNutrient(item.na,'food sodium',strict),fluid_ml:importedNutrient(item.fluid_ml,'food fluid',strict),
+      servings:importedNumber(item.servings,'food servings',{optional:true,min:0,max:1000})??1,
+      ...(strict&&source.version===2&&item.nutrient_format===FOOD_NUTRIENT_FORMAT?{nutrient_format:FOOD_NUTRIENT_FORMAT}:{}),
+      ...(meal?{meal}:{}),
+      ...(pSource?{p_source:pSource}:{}),
+      ...(hasMacros?{
+        macro_format:FOOD_MACRO_FORMAT,
+        kcal:importedNutrient(item.kcal,'food calories',strict),
+        protein_g:importedNutrient(item.protein_g,'food protein',strict),
+        carbs_g:importedNutrient(item.carbs_g,'food carbs',strict),
+        fat_g:importedNutrient(item.fat_g,'food fat',strict),
+        fiber_g:importedNutrient(item.fiber_g,'food fiber',strict)
+      }:{})
+    };
   });
   const symptoms=source.symptoms.map(item=>{
     if(!item||typeof item!=='object'||Array.isArray(item))throw new Error('The backup contains an invalid check-in entry.');
@@ -859,6 +1188,7 @@ function boot(){
   activateView(requestedView()||'screen');
   loadSettings();loadToday();
   loadPresets();
+  loadTodayCatalog();
 }
 
 $('screen_food_link').addEventListener('click',()=>setTimeout(()=>$('s_name').focus(),0));

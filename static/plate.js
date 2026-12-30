@@ -25,14 +25,41 @@
     [/\b(coconut|coco) water\b/i, "Coconut water is very high in potassium and is not a safe water substitute on a potassium limit."],
     [/\b(grapefruit|pomelo|seville orange)\b/i, "Grapefruit interacts with several medicines, including transplant medicines (e.g., tacrolimus, cyclosporine) and some statins/BP tablets. Ask your pharmacist."]
   ];
+  const P_SOURCE_LABELS = {
+    plant: "Plant whole food (approx. 30–50% absorbed)",
+    animal: "Animal whole food (approx. 40–60% absorbed)",
+    dairy: "Natural dairy (approx. 50–70% absorbed)",
+    mixed: "Mixed / restaurant dish (natural + possible added phosphates)",
+    processed: "Processed / additive-prone item (phosphate additives approx. 90–100% absorbed)",
+    minimal: "Minimal phosphorus"
+  };
+  const NUTRIENT_NAMES = { k: "potassium", p: "phosphorus", na: "sodium" };
 
   let bundle = null;
   let foodList = [];
+  let everydayMenus = [];
+  let activeMealTab = "lunch";
+  let activeMenuId = "";
+  let activeMealContext = "plate";
   let plate = [];
+  let openSwapIdx = -1;
+  let lastSwapUndo = null;
+  let swapUndoTimer = null;
   const ownLimits = { k: 0, p: 0, na: 0, fluid: 0 };
 
   function escapeHTML(s) {
     return String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
+  function numOrNull(v) {
+    if (v === null || v === undefined || v === "") return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function fmt1(v) {
+    const n = Number(v || 0);
+    return n >= 10 || Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1);
   }
 
   function inferCat(name) {
@@ -48,25 +75,43 @@
     return PALETTE[idx % PALETTE.length];
   }
 
+  function makePlateItem(key, qty, color) {
+    const f = bundle && bundle.whole_foods && bundle.whole_foods[key];
+    if (!f) return null;
+    return {
+      key,
+      name: key,
+      serving: f.serving || "1 serving",
+      k: Number(f.k || 0),
+      p: Number(f.p || 0),
+      na: Number(f.na || 0),
+      fluid: Number(f.fluid || 0),
+      kcal: numOrNull(f.kcal),
+      protein_g: numOrNull(f.protein_g),
+      carbs_g: numOrNull(f.carbs_g),
+      fat_g: numOrNull(f.fat_g),
+      fiber_g: numOrNull(f.fiber_g),
+      p_source: f.p_source || null,
+      p_additive_check: Boolean(f.p_additive_check),
+      portions: Array.isArray(f.portions) ? f.portions : null,
+      note: f.note || "",
+      q: qty,
+      color: color || colorForIndex(plate.length)
+    };
+  }
+
   function addFoodToPlate(key, qty = 1) {
     const f = bundle && bundle.whole_foods && bundle.whole_foods[key];
     if (!f) return;
+    openSwapIdx = -1;
     const existing = plate.find((item) => item.key === key);
     if (existing) {
-      existing.q = Math.min(3, existing.q + 0.25);
+      const step = existing.portions ? 1 : 0.25;
+      const maxQ = existing.portions ? Math.max(...existing.portions) : 3;
+      existing.q = Math.min(maxQ, Math.round((existing.q + step) * 4) / 4);
     } else {
-      plate.push({
-        key,
-        name: key,
-        serving: f.serving || "1 serving",
-        k: Number(f.k || 0),
-        p: Number(f.p || 0),
-        na: Number(f.na || 0),
-        fluid: Number(f.fluid || 0),
-        note: f.note || "",
-        q: qty,
-        color: colorForIndex(plate.length)
-      });
+      const item = makePlateItem(key, qty, colorForIndex(plate.length));
+      if (item) plate.push(item);
     }
     renderAll();
   }
@@ -74,34 +119,194 @@
   function loadStarter(id) {
     const items = STARTERS[id];
     if (!items || !bundle) return;
+    openSwapIdx = -1;
+    activeMenuId = "";
+    activeMealContext = "plate";
     plate = [];
     for (const [key, q] of items) {
-      if (bundle.whole_foods[key]) addFoodToPlate(key, q);
+      if (bundle.whole_foods[key]) {
+        const it = makePlateItem(key, q, colorForIndex(plate.length));
+        if (it) plate.push(it);
+      }
     }
+    renderMenuTiles();
     renderAll();
+  }
+
+  function loadEverydayMenu(menuId) {
+    const menu = everydayMenus.find((m) => m.id === menuId);
+    if (!menu || !bundle) return;
+    openSwapIdx = -1;
+    activeMenuId = menu.id;
+    activeMealContext = menu.meal || "plate";
+    if ($("quick_meal")) $("quick_meal").value = "";
+    plate = [];
+    for (const [key, q] of menu.items || []) {
+      if (bundle.whole_foods[key]) {
+        const it = makePlateItem(key, q, colorForIndex(plate.length));
+        if (it) plate.push(it);
+      }
+    }
+    renderMenuTiles();
+    renderAll();
+    $("log_status").textContent = `Loaded "${menu.name}". Adjust any portion or tap Swap below.`;
+  }
+
+  function computeMenuTotals(menu) {
+    const t = { k: 0, p: 0, na: 0, fluid: 0, kcal: 0, protein_g: 0 };
+    if (!bundle || !bundle.whole_foods) return t;
+    for (const [key, qty] of menu.items || []) {
+      const f = bundle.whole_foods[key];
+      if (!f) continue;
+      t.k += Number(f.k || 0) * qty;
+      t.p += Number(f.p || 0) * qty;
+      t.na += Number(f.na || 0) * qty;
+      t.fluid += Number(f.fluid || 0) * qty;
+      t.kcal += Number(f.kcal || 0) * qty;
+      t.protein_g += Number(f.protein_g || 0) * qty;
+    }
+    return t;
+  }
+
+  function renderMenuTiles() {
+    const wrap = $("plate_menu_tiles");
+    if (!wrap) return;
+    const tabs = document.querySelectorAll("#plate_meal_tabs button[data-meal-tab]");
+    tabs.forEach((btn) => {
+      const on = btn.dataset.mealTab === activeMealTab;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const list = everydayMenus.filter((m) => m.meal === activeMealTab);
+    if (!list.length) {
+      wrap.innerHTML = '<p class="note">No ready-made meals in this tab yet.</p>';
+      return;
+    }
+    wrap.innerHTML = list.map((m) => {
+      const t = computeMenuTotals(m);
+      const isSelected = m.id === activeMenuId;
+      return `
+        <button type="button" class="menu-tile${isSelected ? " active" : ""}" data-menu-id="${escapeHTML(m.id)}">
+          <strong>${escapeHTML(m.name)}</strong>
+          <small class="menu-sub">${escapeHTML(m.subtitle)}</small>
+          <span class="menu-nums">K ${Math.round(t.k)} · P ${Math.round(t.p)} · Na ${Math.round(t.na)} · ${Math.round(t.kcal)}&nbsp;kcal · ${fmt1(t.protein_g)}g&nbsp;pro</span>
+        </button>`;
+    }).join("");
   }
 
   function renderFoodResults() {
     const q = ($("food_search").value || "").trim().toLowerCase();
     const cat = $("food_cat").value || "";
     const matches = foodList.filter((item) => {
+      if (!q && item.alias_of) return false;
       if (cat && item.cat !== cat) return false;
       if (!q) return true;
       return item.key.includes(q) || (item.note || "").toLowerCase().includes(q);
-    }).slice(0, 30);
+    }).slice(0, 32);
 
     if (!matches.length) {
       $("food_results").innerHTML = '<div class="food-option"><span>No matching foods in the built-in table.</span></div>';
       return;
     }
-    $("food_results").innerHTML = matches.map((f) => `
+    $("food_results").innerHTML = matches.map((f) => {
+      const macroBit = f.kcal !== null ? ` · ${Math.round(f.kcal)} kcal · ${fmt1(f.protein_g)}g pro` : "";
+      return `
       <button type="button" class="food-option" data-add-key="${escapeHTML(f.key)}">
         <span>
           <strong>${escapeHTML(f.key)}</strong>
-          <small>${escapeHTML(f.serving)} · K ${Math.round(f.k)} mg · P ${Math.round(f.p)} mg · Na ${Math.round(f.na)} mg</small>
+          <small>${escapeHTML(f.serving)} · K ${Math.round(f.k)} · P ${Math.round(f.p)} · Na ${Math.round(f.na)}${macroBit}</small>
         </span>
         <span class="add-tag">+ Add</span>
-      </button>`).join("");
+      </button>`;
+    }).join("");
+  }
+
+  function itemNeedsSwap(item) {
+    const th = (bundle && bundle.screener_rules && bundle.screener_rules.swap_thresholds) || { k: 250, p: 150, na: 250 };
+    return (item.k * item.q) >= th.k || (item.p * item.q) >= th.p || (item.na * item.q) >= th.na;
+  }
+
+  function getSwapInfo(item) {
+    if (!bundle || !window.RenalStaticApi || typeof window.RenalStaticApi.suggestSwaps !== "function") return null;
+    return window.RenalStaticApi.suggestSwaps(bundle, item.key, 3);
+  }
+
+  function renderSwapPopover(item, idx) {
+    const info = getSwapInfo(item);
+    if (!info) return '<div class="swap-popover"><p class="note">Swap lookup is unavailable right now.</p></div>';
+    if (info.message_only || !(info.swaps || []).length) {
+      return `<div class="swap-popover" role="region" aria-label="Swap options for ${escapeHTML(item.name)}">
+        <p class="note">${escapeHTML(info.note || "No clearly lower swap in this category.")}</p>
+      </div>`;
+    }
+    const worst = info.worst_nutrient || "k";
+    const worstName = NUTRIENT_NAMES[worst] || worst;
+    const rows = info.swaps.map((cand) => {
+      const deltaN = Math.round((Number(cand[worst] || 0) - Number(item[worst] || 0)) * item.q);
+      const deltaNSign = deltaN <= 0 ? `−${Math.abs(deltaN)}` : `+${deltaN}`;
+      let proBit = "";
+      if (item.protein_g !== null && cand.protein_g !== null && cand.protein_g !== undefined) {
+        const dp = (Number(cand.protein_g) - Number(item.protein_g)) * item.q;
+        if (Math.abs(dp) >= 0.5) {
+          proBit = ` · protein ${dp < 0 ? "−" : "+"}${fmt1(Math.abs(dp))} g`;
+        } else {
+          proBit = " · similar protein";
+        }
+      }
+      return `
+        <button type="button" class="swap-choice" data-swap-idx="${idx}" data-swap-to="${escapeHTML(cand.name)}">
+          <span>
+            <strong>${escapeHTML(cand.name)}</strong>
+            <small>${deltaNSign} mg ${worst.toUpperCase()}${proBit} · lower in ${worstName} per serving</small>
+          </span>
+          <span class="swap-apply-tag">Use swap</span>
+        </button>`;
+    }).join("");
+    return `<div class="swap-popover" role="region" aria-label="Lower-${worstName} swap options for ${escapeHTML(item.name)}">
+      <div class="swap-popover-head">
+        <span>Lower in ${escapeHTML(worstName)} per serving (educational comparison):</span>
+        <button type="button" class="text-btn" data-close-swap="1">Close</button>
+      </div>
+      ${rows}
+    </div>`;
+  }
+
+  function applySwap(idx, newKey) {
+    const oldItem = plate[idx];
+    if (!oldItem || !bundle || !bundle.whole_foods[newKey]) return;
+    const replacement = makePlateItem(newKey, oldItem.q, oldItem.color);
+    if (!replacement) return;
+    lastSwapUndo = { idx, prevItem: { ...oldItem }, newName: newKey };
+    plate[idx] = replacement;
+    openSwapIdx = -1;
+    renderAll();
+    const bar = $("swap_undo_bar");
+    if (bar) {
+      bar.hidden = false;
+      bar.innerHTML = `<span>Swapped <strong>${escapeHTML(oldItem.name)}</strong> → <strong>${escapeHTML(newKey)}</strong> (same portion).</span> <button type="button" class="undo-btn" id="undo_swap_btn">Undo</button>`;
+      clearTimeout(swapUndoTimer);
+      swapUndoTimer = setTimeout(() => {
+        bar.hidden = true;
+        bar.innerHTML = "";
+        lastSwapUndo = null;
+      }, 6000);
+    }
+  }
+
+  function undoLastSwap() {
+    if (!lastSwapUndo) return;
+    const { idx, prevItem } = lastSwapUndo;
+    if (idx >= 0 && idx < plate.length) {
+      plate[idx] = prevItem;
+    }
+    lastSwapUndo = null;
+    clearTimeout(swapUndoTimer);
+    const bar = $("swap_undo_bar");
+    if (bar) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+    }
+    renderAll();
   }
 
   function renderPlateSvg() {
@@ -133,7 +338,7 @@
       </g>`;
     });
     if (!plate.length) {
-      svg += `<text x="170" y="124" text-anchor="middle" fill="#6b7f85" font-size="13">Pick foods on the left</text>`;
+      svg += `<text x="170" y="124" text-anchor="middle" fill="#6b7f85" font-size="13">Tap a meal or add foods</text>`;
     }
     $("plate_svg").innerHTML = svg;
   }
@@ -144,22 +349,119 @@
     $("log_plate_btn").disabled = plate.length === 0;
 
     if (!plate.length) {
-      $("plate_items").innerHTML = '<p class="note">Your plate is empty. Choose a starter plate above or click "+ Add" on any food.</p>';
+      $("plate_items").innerHTML = '<p class="note">Your plate is empty. Tap an everyday meal above or click "+ Add" on any food.</p>';
       return;
     }
-    $("plate_items").innerHTML = plate.map((item, idx) => `
-      <div class="plate-row">
-        <span class="swatch" style="background:${item.color}"></span>
-        <div>
-          <strong>${escapeHTML(item.name)}</strong>
-          <small>${escapeHTML(item.serving)} · K ${Math.round(item.k * item.q)} mg · P ${Math.round(item.p * item.q)} mg · Na ${Math.round(item.na * item.q)} mg${item.fluid ? ` · ${Math.round(item.fluid * item.q)} mL` : ""}</small>
+    $("plate_items").innerHTML = plate.map((item, idx) => {
+      const canSwap = itemNeedsSwap(item);
+      const stepDelta = item.portions ? 1 : 0.25;
+      const maxQ = item.portions ? Math.max(...item.portions) : 3;
+      const macroBit = item.kcal !== null ? ` · ${Math.round(item.kcal * item.q)} kcal · ${fmt1(item.protein_g * item.q)}g pro` : "";
+      const swapOpen = openSwapIdx === idx;
+      return `
+      <div class="plate-row-wrap">
+        <div class="plate-row">
+          <span class="swatch" style="background:${item.color}"></span>
+          <div>
+            <strong>${escapeHTML(item.name)}</strong>
+            <small>${escapeHTML(item.serving)} · K ${Math.round(item.k * item.q)} · P ${Math.round(item.p * item.q)} · Na ${Math.round(item.na * item.q)}${item.fluid ? ` · ${Math.round(item.fluid * item.q)} mL` : ""}${macroBit}</small>
+          </div>
+          <div class="row-controls">
+            ${canSwap ? `<button type="button" class="swap-btn${swapOpen ? " on" : ""}" data-open-swap="${idx}" aria-expanded="${swapOpen ? "true" : "false"}">Swap</button>` : ""}
+            <div class="step">
+              <button type="button" data-idx="${idx}" data-delta="-${stepDelta}" aria-label="Decrease ${escapeHTML(item.name)}">−</button>
+              <output>${FRACTIONS[item.q] || item.q}</output>
+              <button type="button" data-idx="${idx}" data-delta="${stepDelta}" aria-label="Increase ${escapeHTML(item.name)}" ${item.q >= maxQ ? "disabled" : ""}>+</button>
+            </div>
+          </div>
         </div>
-        <div class="step">
-          <button type="button" data-idx="${idx}" data-delta="-0.25" aria-label="Decrease ${escapeHTML(item.name)}">−</button>
-          <output>${FRACTIONS[item.q] || item.q}</output>
-          <button type="button" data-idx="${idx}" data-delta="0.25" aria-label="Increase ${escapeHTML(item.name)}" ${item.q >= 3 ? "disabled" : ""}>+</button>
-        </div>
-      </div>`).join("");
+        ${swapOpen ? renderSwapPopover(item, idx) : ""}
+      </div>`;
+    }).join("");
+  }
+
+  function computePlateMacros() {
+    let kcal = 0, protein = 0, carbs = 0, fat = 0, fiber = 0, pKnown = 0, proKnown = 0;
+    let missingMacros = 0;
+    const sources = new Set();
+    const labelChecks = [];
+    for (const item of plate) {
+      if (item.p_source) sources.add(item.p_source);
+      if (item.p_additive_check) labelChecks.push(item.name);
+      if (item.kcal === null || item.protein_g === null || item.carbs_g === null || item.fat_g === null || item.fiber_g === null) {
+        missingMacros += 1;
+        continue;
+      }
+      kcal += item.kcal * item.q;
+      protein += item.protein_g * item.q;
+      carbs += item.carbs_g * item.q;
+      fat += item.fat_g * item.q;
+      fiber += item.fiber_g * item.q;
+      pKnown += item.p * item.q;
+      proKnown += item.protein_g * item.q;
+    }
+    const allMinimal = plate.length > 0 && plate.every((i) => i.p_source === "minimal");
+    return { kcal, protein, carbs, fat, fiber, pKnown, proKnown, missingMacros, sources: [...sources], labelChecks, allMinimal };
+  }
+
+  function renderMacrosAndDetail() {
+    const strip = $("plate_macro_strip");
+    const detail = $("plate_dietitian_detail");
+    if (!strip || !detail) return;
+    if (!plate.length) {
+      strip.innerHTML = '<span class="macro-empty">Calories, protein, carbs, fat, and fiber fill in automatically when you add foods.</span>';
+      detail.innerHTML = '<p class="note">Add foods to inspect macros, phosphorus-to-protein ratio, and phosphorus absorption context.</p>';
+      return;
+    }
+    const m = computePlateMacros();
+    const suffix = m.missingMacros > 0 ? " (partial)" : "";
+    strip.innerHTML = `
+      <div class="macro-cell"><span>Calories</span><b>${Math.round(m.kcal)}</b></div>
+      <div class="macro-cell"><span>Protein</span><b>${fmt1(m.protein)} g</b></div>
+      <div class="macro-cell"><span>Carbs</span><b>${fmt1(m.carbs)} g</b></div>
+      <div class="macro-cell"><span>Fat</span><b>${fmt1(m.fat)} g</b></div>
+      <div class="macro-cell"><span>Fiber</span><b>${fmt1(m.fiber)} g</b></div>
+      ${suffix ? `<p class="macro-partial-note">${m.missingMacros} item(s) missing macro data; totals above are known subtotals.</p>` : ""}
+    `;
+
+    // P:Protein Ratio (Claude Sonnet exact clinical rule)
+    let ratioHtml = "";
+    if (!m.allMinimal && m.proKnown >= 1) {
+      const ratio = (m.pKnown / m.proKnown).toFixed(1);
+      const lowProNote = m.proKnown < 5
+        ? ' <span class="detail-muted">Low-protein plate — this ratio is less meaningful.</span>'
+        : "";
+      ratioHtml = `
+        <div class="detail-block">
+          <div class="detail-kicker">Phosphorus-to-Protein Ratio</div>
+          <p class="ratio-line"><strong>About ${ratio} mg phosphorus per gram of protein</strong> on this plate.${lowProNote}</p>
+          <p class="note">This is a way to compare foods, not a target. Your care team decides what is right for you.</p>
+        </div>`;
+    } else {
+      ratioHtml = `
+        <div class="detail-block">
+          <div class="detail-kicker">Phosphorus-to-Protein Ratio</div>
+          <p class="note">Not shown for very low-protein plates or drinks (under 1 g protein).</p>
+        </div>`;
+    }
+
+    // Phosphorus absorption & additive context
+    const sourceItems = m.sources.filter((s) => s !== "minimal").map((s) => `<li>${escapeHTML(P_SOURCE_LABELS[s] || s)}</li>`).join("");
+    const checkCallout = m.labelChecks.length
+      ? `<p class="check-callout"><strong>Label check:</strong> Commercial versions of <em>${escapeHTML(m.labelChecks.join(", "))}</em> sometimes contain added phosphates. Check package ingredients for words containing <strong>"phos"</strong>.</p>`
+      : "";
+    const meatNotes = plate.filter((i) => i.note).map((i) => `<li><strong>${escapeHTML(i.name)}:</strong> ${escapeHTML(i.note)}</li>`).join("");
+
+    detail.innerHTML = `
+      ${ratioHtml}
+      <div class="detail-block">
+        <div class="detail-kicker">Phosphorus Source &amp; Absorption Context</div>
+        ${sourceItems ? `<ul class="detail-list">${sourceItems}</ul>` : '<p class="note">Only minimal-phosphorus items on this plate.</p>'}
+        ${checkCallout}
+        ${meatNotes ? `<ul class="detail-list">${meatNotes}</ul>` : ""}
+        <p class="note">How much phosphorus your body absorbs depends on where it comes from. General estimates: plant foods about 30–50% (some is bound by phytate), animal foods about 40–60%, dairy about 50–70%, and phosphate additives in processed foods about 90–100%. These ranges are approximate and vary by person and food.</p>
+      </div>
+    `;
   }
 
   function renderTotals() {
@@ -202,6 +504,8 @@
         </div>`;
     }).join("");
 
+    renderMacrosAndDetail();
+
     if (!plate.length) {
       $("plate_insight").textContent = "Add foods to see which item contributes the most potassium, phosphorus, or sodium on the plate.";
     } else {
@@ -215,8 +519,8 @@
     }
 
     $("plate_sources_table").innerHTML = plate.length
-      ? `<table><tr><th>Food</th><th>Portion</th><th>Potassium</th><th>Phosphorus</th><th>Sodium</th><th>Fluid</th></tr>` +
-        plate.map((i) => `<tr><td>${escapeHTML(i.name)}</td><td>${FRACTIONS[i.q] || i.q} × ${escapeHTML(i.serving)}</td><td>${Math.round(i.k * i.q)} mg</td><td>${Math.round(i.p * i.q)} mg</td><td>${Math.round(i.na * i.q)} mg</td><td>${Math.round(i.fluid * i.q)} mL</td></tr>`).join("") +
+      ? `<table><tr><th>Food</th><th>Portion</th><th>K</th><th>P</th><th>Na</th><th>Fluid</th><th>kcal</th><th>Pro</th><th>Carb</th><th>Fat</th><th>Fiber</th></tr>` +
+        plate.map((i) => `<tr><td>${escapeHTML(i.name)}</td><td>${FRACTIONS[i.q] || i.q} × ${escapeHTML(i.serving)}</td><td>${Math.round(i.k * i.q)} mg</td><td>${Math.round(i.p * i.q)} mg</td><td>${Math.round(i.na * i.q)} mg</td><td>${Math.round(i.fluid * i.q)} mL</td><td>${i.kcal !== null ? Math.round(i.kcal * i.q) : "—"}</td><td>${i.protein_g !== null ? fmt1(i.protein_g * i.q) + "g" : "—"}</td><td>${i.carbs_g !== null ? fmt1(i.carbs_g * i.q) + "g" : "—"}</td><td>${i.fat_g !== null ? fmt1(i.fat_g * i.q) + "g" : "—"}</td><td>${i.fiber_g !== null ? fmt1(i.fiber_g * i.q) + "g" : "—"}</td></tr>`).join("") +
         `</table>`
       : "";
   }
@@ -252,7 +556,7 @@
     try {
       const key = "renalshield_private_health_v1";
       const parsed = JSON.parse(localStorage.getItem(key) || "null");
-      const state = window.RenalLimitState ? window.RenalLimitState.normalizeState(parsed) : { version: 2, next_id: 1, food_log: [], checkins: [], labs: [], limits: null };
+      const state = window.RenalLimitState ? window.RenalLimitState.normalizeState(parsed) : { version: 2, next_id: 1, food_log: [], symptoms: [], labs: [], limits: null };
       const id = Math.max(1, Number(state.next_id) || 1);
       state.next_id = id + 1;
       const tot = { k: 0, p: 0, na: 0, fluid: 0 };
@@ -262,8 +566,10 @@
         tot.na += item.na * item.q;
         tot.fluid += item.fluid * item.q;
       }
+      const m = computePlateMacros();
+      const allMacrosComplete = m.missingMacros === 0;
       const label = "Plate: " + plate.map((i) => `${FRACTIONS[i.q] || i.q} ${i.name}`).join(" + ");
-      state.food_log.unshift({
+      const entry = {
         id,
         day: new Date().toLocaleDateString("en-CA"),
         ts: new Date().toISOString(),
@@ -275,11 +581,29 @@
         na: Math.round(tot.na),
         fluid_ml: Math.round(tot.fluid),
         servings: 1,
-        nutrient_format: "explicit-null-v1"
-      });
+        nutrient_format: "explicit-null-v1",
+        meal: activeMealContext || "plate",
+        ...(allMacrosComplete ? {
+          macro_format: "macros-v1",
+          kcal: Math.round(m.kcal),
+          protein_g: Math.round(m.protein * 10) / 10,
+          carbs_g: Math.round(m.carbs * 10) / 10,
+          fat_g: Math.round(m.fat * 10) / 10,
+          fiber_g: Math.round(m.fiber * 10) / 10,
+        } : {
+          macro_format: "macros-v1",
+          kcal: null,
+          protein_g: null,
+          carbs_g: null,
+          fat_g: null,
+          fiber_g: null,
+        })
+      };
+      state.food_log.unshift(entry);
       state.food_log = state.food_log.slice(0, 500);
       localStorage.setItem(key, JSON.stringify(state));
-      $("log_status").textContent = `Saved to Today's browser-local log (K ${Math.round(tot.k)} mg, P ${Math.round(tot.p)} mg, Na ${Math.round(tot.na)} mg).`;
+      const macroMsg = allMacrosComplete ? ` · ${Math.round(m.kcal)} kcal, ${fmt1(m.protein)} g protein` : "";
+      $("log_status").textContent = `Saved to Today's browser-local log (K ${Math.round(tot.k)} mg, P ${Math.round(tot.p)} mg, Na ${Math.round(tot.na)} mg${macroMsg}).`;
     } catch (e) {
       $("log_status").textContent = "Could not save to browser storage on this device.";
     }
@@ -291,6 +615,7 @@
     try {
       const r = await fetch("/static/data/static_bundle.json");
       bundle = await r.json();
+      everydayMenus = Array.isArray(bundle.everyday_menus) ? bundle.everyday_menus : [];
       foodList = Object.entries(bundle.whole_foods || {}).map(([key, v]) => ({
         key,
         cat: inferCat(key),
@@ -299,14 +624,28 @@
         p: Number(v.p || 0),
         na: Number(v.na || 0),
         fluid: Number(v.fluid || 0),
+        kcal: numOrNull(v.kcal),
+        protein_g: numOrNull(v.protein_g),
+        carbs_g: numOrNull(v.carbs_g),
+        fat_g: numOrNull(v.fat_g),
+        fiber_g: numOrNull(v.fiber_g),
+        p_source: v.p_source || null,
+        alias_of: v.alias_of || null,
+        portions: Array.isArray(v.portions) ? v.portions : null,
         note: v.note || ""
       })).sort((a, b) => {
-        const aNum = /^\d/.test(a.key) ? 1 : 0;
-        const bNum = /^\d/.test(b.key) ? 1 : 0;
-        return aNum - bNum || a.key.localeCompare(b.key);
+        const aName = a.key.replace(/^\d+\s+/, "");
+        const bName = b.key.replace(/^\d+\s+/, "");
+        return aName.localeCompare(bName) || a.key.localeCompare(b.key);
       });
+      renderMenuTiles();
       renderFoodResults();
-      loadStarter("chicken_rice");
+      if (everydayMenus.some((m) => m.id === "l_chicken_rice_beans")) {
+        loadEverydayMenu("l_chicken_rice_beans");
+        $("log_status").textContent = "";
+      } else {
+        loadStarter("chicken_rice");
+      }
     } catch (_) {
       $("food_results").innerHTML = '<div class="food-option"><span>Could not load food table.</span></div>';
     }
@@ -314,29 +653,76 @@
 
   $("food_search").addEventListener("input", renderFoodResults);
   $("food_cat").addEventListener("change", renderFoodResults);
-  $("quick_meal").addEventListener("change", (e) => {
-    if (e.target.value) loadStarter(e.target.value);
-  });
+  if ($("quick_meal")) {
+    $("quick_meal").addEventListener("change", (e) => {
+      if (e.target.value) loadStarter(e.target.value);
+    });
+  }
+  if ($("plate_meal_tabs")) {
+    $("plate_meal_tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-meal-tab]");
+      if (!btn) return;
+      activeMealTab = btn.dataset.mealTab;
+      renderMenuTiles();
+    });
+  }
+  if ($("plate_menu_tiles")) {
+    $("plate_menu_tiles").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-menu-id]");
+      if (btn) loadEverydayMenu(btn.dataset.menuId);
+    });
+  }
   $("food_results").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-add-key]");
     if (btn) addFoodToPlate(btn.dataset.addKey, 1);
   });
   $("plate_items").addEventListener("click", (e) => {
+    const swapOpenBtn = e.target.closest("button[data-open-swap]");
+    if (swapOpenBtn) {
+      const idx = Number(swapOpenBtn.dataset.openSwap);
+      openSwapIdx = openSwapIdx === idx ? -1 : idx;
+      renderPlateItems();
+      return;
+    }
+    if (e.target.closest("button[data-close-swap]")) {
+      openSwapIdx = -1;
+      renderPlateItems();
+      return;
+    }
+    const swapChoice = e.target.closest("button[data-swap-to]");
+    if (swapChoice) {
+      applySwap(Number(swapChoice.dataset.swapIdx), swapChoice.dataset.swapTo);
+      return;
+    }
     const btn = e.target.closest("button[data-idx]");
     if (!btn) return;
     const idx = Number(btn.dataset.idx);
     const delta = Number(btn.dataset.delta);
     const item = plate[idx];
     if (!item) return;
+    const maxQ = item.portions ? Math.max(...item.portions) : 3;
     item.q = Math.round((item.q + delta) * 4) / 4;
-    if (item.q <= 0) plate.splice(idx, 1);
-    else if (item.q > 3) item.q = 3;
+    if (item.q <= 0) {
+      plate.splice(idx, 1);
+      if (openSwapIdx === idx) openSwapIdx = -1;
+    } else if (item.q > maxQ) {
+      item.q = maxQ;
+    }
     renderAll();
   });
+  if ($("swap_undo_bar")) {
+    $("swap_undo_bar").addEventListener("click", (e) => {
+      if (e.target.closest("#undo_swap_btn")) undoLastSwap();
+    });
+  }
   $("clear_plate").addEventListener("click", () => {
     plate = [];
-    $("quick_meal").value = "";
+    openSwapIdx = -1;
+    activeMenuId = "";
+    activeMealContext = "plate";
+    if ($("quick_meal")) $("quick_meal").value = "";
     $("log_status").textContent = "";
+    renderMenuTiles();
     renderAll();
   });
   $("own_limits").addEventListener("input", (e) => {
